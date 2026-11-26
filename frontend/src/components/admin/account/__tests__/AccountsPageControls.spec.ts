@@ -15,7 +15,7 @@ vi.mock('@/api/admin', () => ({ adminAPI: {
     getUpstreamBillingRatesWithEtag: vi.fn().mockResolvedValue({ notModified: true, data: null }),
     listWithEtag: vi.fn().mockResolvedValue({ notModified: true, data: null })
   },
-  proxies: { getAll: vi.fn().mockResolvedValue([]) }, groups: { getAll: vi.fn().mockResolvedValue([]) }
+  proxies: { getAllWithCount: vi.fn().mockResolvedValue([]) }, groups: { getAll: vi.fn().mockResolvedValue([]) }
 } }))
 vi.mock('@/api/admin/externalSubscriptions', () => ({ default: {
   getDisplayStatuses: vi.fn().mockResolvedValue([]), subscribeDisplayStatuses: () => () => {}

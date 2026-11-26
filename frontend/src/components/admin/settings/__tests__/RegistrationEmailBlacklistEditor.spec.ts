@@ -106,7 +106,7 @@ describe('RegistrationEmailBlacklistEditor', () => {
     expect(mocks.showSuccess).toHaveBeenLastCalledWith(
       'admin.settings.registration.emailBlacklist.disabled:{"count":"1"}'
     )
-    expect(wrapper.find('[data-testid="email-blacklist-matched-users"]').exists()).toBe(false)
+    await vi.waitFor(() => expect(wrapper.find('[data-testid="email-blacklist-matched-users"]').exists()).toBe(false))
   })
 
   it('保存后没有新增项时不查询用户，没有命中时也不弹窗', async () => {
@@ -170,7 +170,7 @@ describe('RegistrationEmailBlacklistEditor', () => {
 
     await findButton('common.cancel')!.trigger('click')
     await findButton('admin.settings.registration.emailBlacklist.discardConfirm')!.trigger('click')
-    expect(wrapper.find('[data-testid="email-blacklist-bulk-input"]').exists()).toBe(false)
+    await vi.waitFor(() => expect(wrapper.find('[data-testid="email-blacklist-bulk-input"]').exists()).toBe(false))
     expect(mocks.updateBlacklist).not.toHaveBeenCalled()
   })
 
@@ -196,7 +196,7 @@ describe('RegistrationEmailBlacklistEditor', () => {
     const cancel = wrapper.findAll('button').find((button) => button.text() === 'common.cancel')!
     expect(cancel.attributes('disabled')).toBeUndefined()
     await cancel.trigger('click')
-    expect(wrapper.find('[data-testid="email-blacklist-bulk-input"]').exists()).toBe(false)
+    await vi.waitFor(() => expect(wrapper.find('[data-testid="email-blacklist-bulk-input"]').exists()).toBe(false))
   })
 
   it('命中用户超过单批上限时分批禁用并汇总人数', async () => {
@@ -240,6 +240,6 @@ describe('RegistrationEmailBlacklistEditor', () => {
     await wrapper.get('[data-testid="email-blacklist-disable-confirm"]').trigger('click')
     await flushPromises()
     expect(mocks.batchDisable.mock.calls[2]![0]).toEqual(users.slice(1000).map((user) => user.id))
-    expect(wrapper.find('[data-testid="email-blacklist-matched-users"]').exists()).toBe(false)
+    await vi.waitFor(() => expect(wrapper.find('[data-testid="email-blacklist-matched-users"]').exists()).toBe(false))
   })
 })
