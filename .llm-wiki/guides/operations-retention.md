@@ -50,4 +50,4 @@ sudo python3 /usr/local/lib/kreeper-oci-operations/recovery.py sub2api --apply
 
 # 当前验收入口
 
-独立原生应用的当前版本、源码、镜像、恢复点、回滚与验收归[项目权威](../../agent.md#上游-main-合并与-oci-发布2026-11-18)。Console AI 的嵌入产物独立发布，不能从原生应用更新推断两者同源。SF限定侧栏/顶栏，其他业务SVG原式；历史侧栏发布回执保留为回归来源。
+独立原生应用的当前版本、源码、镜像、恢复点、回滚与验收归[项目权威](../../agent.md)。0.2.25 由相同干净源码独立构建原生与 Console MFE，按原生健康、Console 原子切换的顺序协调发布，实况见[双端发布回执](/Users/hinaw/console-kreeper/.llm-wiki/guides/console-20261126-kreepai-v025-release.json)。Console MFE 仍独立发布，不能单凭原生镜像更新推断两端同源。SF 限定侧栏/顶栏，其他业务 SVG 保留原式。
