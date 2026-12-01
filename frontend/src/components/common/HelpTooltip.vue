@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, useTemplateRef, nextTick } from 'vue'
+import { vFloatingPanel } from '@/directives/floatingPanel'
+import { onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
 
 const props = withDefaults(defineProps<{
   content?: string
@@ -13,11 +14,13 @@ const props = withDefaults(defineProps<{
 const show = ref(false)
 const triggerRef = useTemplateRef<HTMLElement>('trigger')
 const tooltipRef = useTemplateRef<HTMLElement>('tooltip')
-const tooltipStyle = ref({ top: '0px', left: '0px' })
+let leaveTimer: number | undefined
+
+function cancelLeave() { window.clearTimeout(leaveTimer) }
 
 function openTooltip() {
+  cancelLeave()
   show.value = true
-  nextTick(updatePosition)
 }
 
 function closeTooltip() {
@@ -37,7 +40,14 @@ function isInside(container: HTMLElement | null, target: EventTarget | null): bo
 function onLeave(event: MouseEvent) {
   if (props.trigger !== 'hover') return
   if (isInside(tooltipRef.value, event.relatedTarget)) return
-  closeTooltip()
+  // 移往相隔8px的面板时留出过桥时间；确实移往其他控件立即关闭。
+  const el = tooltipRef.value
+  const rect = el?.getBoundingClientRect()
+  if (rect && el?.dataset.placement && (event.clientX || event.clientY) &&
+    event.clientX >= rect.left - 8 && event.clientX <= rect.right + 8 &&
+    event.clientY >= rect.top - 10 && event.clientY <= rect.bottom + 10) {
+    leaveTimer = window.setTimeout(closeTooltip, 120)
+  } else closeTooltip()
 }
 
 function onTooltipLeave(event: MouseEvent) {
@@ -71,33 +81,15 @@ function onDocumentKeydown(event: KeyboardEvent) {
   }
 }
 
-function onViewportChange() {
-  if (!show.value) return
-  updatePosition()
-}
-
-function updatePosition() {
-  const el = triggerRef.value
-  if (!el) return
-  const rect = el.getBoundingClientRect()
-  tooltipStyle.value = {
-    top: `${rect.top}px`,
-    left: `${rect.left + rect.width / 2}px`,
-  }
-}
-
 onMounted(() => {
   document.addEventListener('click', onDocumentClick, true)
   document.addEventListener('keydown', onDocumentKeydown)
-  window.addEventListener('resize', onViewportChange)
-  window.addEventListener('scroll', onViewportChange, true)
 })
 
 onBeforeUnmount(() => {
+  cancelLeave()
   document.removeEventListener('click', onDocumentClick, true)
   document.removeEventListener('keydown', onDocumentKeydown)
-  window.removeEventListener('resize', onViewportChange)
-  window.removeEventListener('scroll', onViewportChange, true)
 })
 </script>
 
@@ -128,16 +120,17 @@ onBeforeUnmount(() => {
 
     <!-- Teleport to body to escape modal overflow clipping -->
     <Teleport to="body">
-      <!-- before: 伪元素向下延伸一段透明区域，盖住提示框与触发图标之间的空隙，让指针能连续移入提示框。 -->
+      <!-- 浮层和反馈：实测定位，指针从触发器移入浮层时保留原阅读/复制操作。 -->
       <div
         ref="tooltip"
         v-show="show"
         role="tooltip"
         :class="[
-          'fixed z-[99999] -translate-x-1/2 -translate-y-full rounded-lg bg-gray-900 p-3 text-xs leading-relaxed text-white shadow-xl ring-1 ring-white/10 selection:bg-primary-200 selection:text-gray-900 before:absolute before:inset-x-0 before:top-full before:h-3 dark:bg-gray-800 dark:selection:bg-primary-200 dark:selection:text-gray-900',
+          'kreepai-help-tooltip fixed z-[99999] rounded-[18px] bg-gray-900 p-3 text-xs leading-relaxed text-white shadow-xl ring-1 ring-white/10 selection:bg-primary-200 selection:text-gray-900 dark:bg-gray-800 dark:selection:bg-primary-200 dark:selection:text-gray-900',
           props.widthClass,
         ]"
-        :style="{ top: `calc(${tooltipStyle.top} - 8px)`, left: tooltipStyle.left }"
+        v-floating-panel="{ anchor: triggerRef, enabled: show, dismiss: closeTooltip }"
+        @mouseenter="cancelLeave"
         @mouseleave="onTooltipLeave"
       >
         <button

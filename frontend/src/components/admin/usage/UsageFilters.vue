@@ -26,7 +26,8 @@
           </button>
           <div
             v-if="showUserDropdown && (userResults.length > 0 || userKeyword)"
-            class="absolute z-50 mt-1 max-h-60 w-full overflow-auto rounded-lg border bg-white shadow-lg dark:bg-dark-800"
+                v-floating-panel="{ trigger: 'input', matchWidth: true, dismiss: () => (showUserDropdown = false) }"
+            class="dropdown absolute z-50 mt-1 max-h-60 w-full overflow-auto rounded-lg border bg-white shadow-lg dark:bg-dark-800"
           >
             <button
               v-for="u in userResults"
@@ -63,7 +64,8 @@
           </button>
           <div
             v-if="showApiKeyDropdown && apiKeyResults.length > 0"
-            class="absolute z-50 mt-1 max-h-60 w-full overflow-auto rounded-lg border bg-white shadow-lg dark:bg-dark-800"
+                v-floating-panel="{ trigger: 'input', matchWidth: true, dismiss: () => (showApiKeyDropdown = false) }"
+            class="dropdown absolute z-50 mt-1 max-h-60 w-full overflow-auto rounded-lg border bg-white shadow-lg dark:bg-dark-800"
           >
             <button
               v-for="k in apiKeyResults"
@@ -106,7 +108,8 @@
           </button>
           <div
             v-if="showAccountDropdown && (accountResults.length > 0 || accountKeyword)"
-            class="absolute z-50 mt-1 max-h-60 w-full overflow-auto rounded-lg border bg-white shadow-lg dark:bg-dark-800"
+                v-floating-panel="{ trigger: 'input', matchWidth: true, dismiss: () => (showAccountDropdown = false) }"
+            class="dropdown absolute z-50 mt-1 max-h-60 w-full overflow-auto rounded-lg border bg-white shadow-lg dark:bg-dark-800"
           >
             <button
               v-for="a in accountResults"
@@ -199,6 +202,7 @@
 </template>
 
 <script setup lang="ts">
+import { vFloatingPanel } from '@/directives/floatingPanel'
 import { ref, onMounted, onUnmounted, toRef, watch, computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { adminAPI } from '@/api/admin'

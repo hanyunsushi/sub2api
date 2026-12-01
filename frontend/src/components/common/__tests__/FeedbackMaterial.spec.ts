@@ -14,8 +14,8 @@ describe('feedback surface material', () => {
   })
   it('uses the current 300ms surface feedback and emphasis ring without the retired inset layer', () => {
     expect(designSystemCss).toContain('--button-hover-duration: .3s;')
-    expect(designSystemCss).toContain('background: var(--button-surface); color: var(--text-2)')
-    expect(designSystemCss).toContain('background: var(--card-hover); color: var(--text-2); box-shadow: 0 0 0 1px var(--border)')
+    expect(designSystemCss).toMatch(/:is\(\.btn-secondary, \.kreepai-confirm-cancel, \.btn-text\) \{[^}]*background: transparent; border: 0; box-shadow: none;/)
+    expect(designSystemCss).toMatch(/:is\(\.btn-secondary, \.kreepai-confirm-cancel, \.btn-text--hover-surface\):not\(:disabled, \[aria-disabled=true\]\):hover \{ background: var\(--card-hover\); \}/)
     expect(designSystemCss).toContain('box-shadow: 0 0 0 2px var(--accent-button-hover)')
     expect(designSystemCss).not.toContain('--button-hover-fill')
     expect(designSystemCss).toMatch(/\.btn:focus-visible\s*\{[^}]*outline: 2px solid var\(--accent\)/)

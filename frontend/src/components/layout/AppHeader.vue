@@ -41,7 +41,7 @@
           <span class="hidden sm:inline">{{ t('nav.docs') }}</span>
         </a>
 
-        <!-- Model Plaza Entry (icon only below sm) -->
+        <!-- 顶栏：模型广场使用 SF Regular，实际进入路由时切换 Fill。 -->
         <router-link
           v-if="user && modelPlazaEnabled"
           :to="{ path: '/model-plaza', query: { embedded: '1' } }"
@@ -49,7 +49,7 @@
           :aria-label="t('nav.modelPlaza')"
           class="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:text-dark-400 dark:hover:bg-dark-800 dark:hover:text-white"
         >
-          <Icon name="grid" size="sm" :filled="route.path === '/model-plaza'" />
+          <Icon name="modelPlaza" size="sm" :filled="route.path === '/model-plaza'" />
           <span class="hidden sm:inline">{{ t('nav.modelPlaza') }}</span>
         </router-link>
 
@@ -62,7 +62,8 @@
         <!-- Balance Display -->
         <div
           v-if="user"
-          class="kreepai-header-balance group relative hidden items-center gap-2 rounded-xl bg-primary-50 px-3 py-1.5 dark:bg-primary-900/20 sm:flex"
+          ref="balanceAnchor" @mouseenter="balanceOpen = true" @mouseleave="balanceOpen = false"
+          class="kreepai-header-balance relative hidden items-center gap-2 rounded-xl bg-primary-50 px-3 py-1.5 dark:bg-primary-900/20 sm:flex"
         >
           <Icon name="banknote" class="h-4 w-4 text-primary-600 dark:text-primary-400" />
           <span class="kreepai-header-balance-value text-sm font-medium text-gray-900 dark:text-white">
@@ -75,7 +76,9 @@
             {{ balanceFrozenLabel }}
           </span>
           <div
-            class="pointer-events-none absolute right-0 top-full mt-2 hidden w-56 rounded-lg border border-gray-200 bg-white p-3 text-xs shadow-lg group-hover:block dark:border-dark-700 dark:bg-dark-800"
+            v-if="balanceOpen"
+            v-floating-panel="{ anchor: balanceAnchor, dismiss: () => (balanceOpen = false) }"
+            class="kreepai-anchored-info pointer-events-none w-56 text-xs"
           >
             <div class="flex items-center justify-between">
               <span class="text-gray-500 dark:text-dark-400">{{ balanceAvailableText }}</span>
@@ -97,8 +100,8 @@
         <!-- User Dropdown -->
         <!-- 悬浮下拉菜单：共用设计系统悬浮/焦点/Esc及原账户内容。 -->
         <div v-if="user" class="relative kreepai-header-account" ref="dropdownRef"
-          @pointerenter="($event.pointerType !== 'touch') && (dropdownOpen = true)"
-          @pointerleave="($event.pointerType !== 'touch') && closeDropdown()"
+          @pointerenter="enterAccountMenu"
+          @pointerleave="leaveAccountMenu"
           @focusin="dropdownOpen = true"
           @focusout="!dropdownRef?.contains($event.relatedTarget as Node) && closeDropdown()"
           @keydown.esc="closeDropdown"
@@ -131,8 +134,7 @@
           </button>
 
           <!-- Dropdown Menu -->
-          <transition name="dropdown">
-            <div v-if="dropdownOpen" class="dropdown right-0 mt-2 w-56" role="menu">
+          <div v-if="dropdownOpen" v-floating-panel="{ dismiss: closeDropdown }" class="dropdown w-56" role="menu" @pointerenter="cancelAccountLeave">
               <!-- User Info -->
               <div class="border-b border-gray-100 px-4 py-3 dark:border-dark-700">
                 <div class="text-sm font-medium text-gray-900 dark:text-white">
@@ -208,8 +210,7 @@
                   {{ t('nav.logout') }}
                 </button>
               </div>
-            </div>
-          </transition>
+          </div>
         </div>
       </div>
     </div>
@@ -218,6 +219,7 @@
 </template>
 
 <script setup lang="ts">
+import { vFloatingPanel } from '@/directives/floatingPanel'
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { provideHeaderMenu } from '@/composables/useHeaderMenu'
 import { useRouter, useRoute } from 'vue-router'
@@ -247,6 +249,9 @@ const activeHeaderMenu = provideHeaderMenu()
 const dropdownOpen = computed({ get: () => activeHeaderMenu.value === 'account', set: (open: boolean) => { if (open) activeHeaderMenu.value = 'account'; else if (activeHeaderMenu.value === 'account') activeHeaderMenu.value = null } })
 const dropdownTouchWasOpen = ref(false)
 const dropdownRef = ref<HTMLElement | null>(null)
+const balanceAnchor = ref<HTMLElement | null>(null)
+const balanceOpen = ref(false)
+let accountLeaveTimer: number | undefined
 const contactInfo = computed(() => appStore.contactInfo)
 const docUrl = computed(() => sanitizeUrl(appStore.docUrl))
 const modelPlazaEnabled = computed(() => isFeatureFlagEnabled(FeatureFlags.modelPlaza))
@@ -335,7 +340,24 @@ function toggleDropdown(event?: MouseEvent) {
   dropdownOpen.value = event?.detail === 0 || !dropdownTouchWasOpen.value
 }
 
+function cancelAccountLeave() {
+  window.clearTimeout(accountLeaveTimer)
+}
+
+function enterAccountMenu(event: PointerEvent) {
+  if (event.pointerType === 'touch') return
+  cancelAccountLeave()
+  dropdownOpen.value = true
+}
+
+function leaveAccountMenu(event: PointerEvent) {
+  if (event.pointerType === 'touch') return
+  cancelAccountLeave()
+  accountLeaveTimer = window.setTimeout(closeDropdown, 120)
+}
+
 function closeDropdown() {
+  cancelAccountLeave()
   dropdownOpen.value = false
 }
 
@@ -368,19 +390,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  cancelAccountLeave()
   document.removeEventListener('click', handleClickOutside)
 })
 </script>
-
-<style scoped>
-.dropdown-enter-active,
-.dropdown-leave-active {
-  transition: all 0.2s ease;
-}
-
-.dropdown-enter-from,
-.dropdown-leave-to {
-  opacity: 0;
-  transform: scale(0.95) translateY(-4px);
-}
-</style>

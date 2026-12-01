@@ -143,6 +143,7 @@
                 <!-- Dropdown menu -->
                 <div
                   v-if="showFilterDropdown"
+                v-floating-panel="{ dismiss: () => (showFilterDropdown = false) }"
                   class="dropdown absolute right-0 top-full z-50 mt-1 w-48 rounded-lg border border-gray-200 bg-white py-1 shadow-lg dark:border-dark-600 dark:bg-dark-800"
                 >
                   <!-- Built-in filters -->
@@ -199,6 +200,7 @@
                 <!-- Dropdown menu -->
                 <div
                   v-if="showColumnDropdown"
+                v-floating-panel="{ dismiss: () => (showColumnDropdown = false) }"
                   class="dropdown absolute right-0 top-full z-50 mt-1 max-h-80 w-48 overflow-y-auto rounded-lg border border-gray-200 bg-white py-1 shadow-lg dark:border-dark-600 dark:bg-dark-800"
                 >
                   <button
@@ -362,6 +364,7 @@
                 <!-- 点击展开分组操作菜单 -->
                 <div
                   v-if="expandedGroupUserId === row.id"
+                v-floating-panel="{ trigger: 'button', dismiss: () => (expandedGroupUserId = null) }"
                   class="dropdown absolute left-0 top-full z-50 mt-1.5 min-w-[160px] overflow-hidden rounded-lg border border-gray-200 bg-white py-1 text-xs shadow-xl dark:border-dark-600 dark:bg-dark-700"
                 >
                   <div class="border-b border-gray-100 px-3 py-1.5 text-[10px] font-medium uppercase tracking-wider text-gray-400 dark:border-dark-600 dark:text-dark-400">
@@ -509,6 +512,7 @@
                 <!-- 弹出菜单：今日 / 近30天，点击进行三态循环切换。 -->
                 <div
                   v-if="openUsageSortMenu === usageKey"
+                v-floating-panel="{ dismiss: () => (openUsageSortMenu = null) }"
                   class="dropdown absolute right-0 top-full z-50 mt-1 min-w-[120px] rounded-lg border border-gray-200 bg-white py-1 shadow-lg dark:border-dark-600 dark:bg-dark-800"
                 >
                   <button
@@ -672,9 +676,9 @@
     <!-- Action Menu (Teleported) -->
     <Teleport to="body">
       <div
-        v-if="activeMenuId !== null && menuPosition"
+        v-if="activeMenuId !== null && menuAnchor"
         class="dropdown action-menu-content fixed z-[9999] w-48 overflow-hidden rounded-xl bg-white shadow-lg ring-1 ring-black/5 dark:bg-dark-800 dark:ring-white/10"
-        :style="{ top: menuPosition.top + 'px', left: menuPosition.left + 'px' }"
+        v-floating-panel="{ anchor: menuAnchor, dismiss: closeActionMenu }"
       >
         <div class="py-1">
           <template v-for="user in users" :key="user.id">
@@ -788,6 +792,7 @@
 </template>
 
 <script setup lang="ts">
+import { vFloatingPanel } from '@/directives/floatingPanel'
 import RefreshButton from '@/components/common/RefreshButton.vue'
 import { avatarStyle, initial } from '@/utils/identity'
 import { ref, reactive, computed, onMounted, onUnmounted } from 'vue'
@@ -1449,64 +1454,21 @@ const refreshCurrentPageSecondaryData = () => {
 
 // Action Menu State
 const activeMenuId = ref<number | null>(null)
-const menuPosition = ref<{ top: number; left: number } | null>(null)
+const menuAnchor = ref<HTMLElement | null>(null)
 
 const openActionMenu = (user: AdminUser, e: MouseEvent) => {
-  if (activeMenuId.value === user.id) {
+  const target = e.currentTarget
+  if (activeMenuId.value === user.id || !(target instanceof HTMLElement)) {
     closeActionMenu()
-  } else {
-    const target = e.currentTarget as HTMLElement
-    if (!target) {
-      closeActionMenu()
-      return
-    }
-
-    const rect = target.getBoundingClientRect()
-    const menuWidth = 200
-    const menuHeight = 240
-    const padding = 8
-    const viewportWidth = window.innerWidth
-    const viewportHeight = window.innerHeight
-
-    let left, top
-
-    if (viewportWidth < 768) {
-      // 居中显示,水平位置
-      left = Math.max(padding, Math.min(
-        rect.left + rect.width / 2 - menuWidth / 2,
-        viewportWidth - menuWidth - padding
-      ))
-
-      // 优先显示在按钮下方
-      top = rect.bottom + 4
-
-      // 如果下方空间不够,显示在上方
-      if (top + menuHeight > viewportHeight - padding) {
-        top = rect.top - menuHeight - 4
-        // 如果上方也不够,就贴在视口顶部
-        if (top < padding) {
-          top = padding
-        }
-      }
-    } else {
-      left = Math.max(padding, Math.min(
-        e.clientX - menuWidth,
-        viewportWidth - menuWidth - padding
-      ))
-      top = e.clientY
-      if (top + menuHeight > viewportHeight - padding) {
-        top = viewportHeight - menuHeight - padding
-      }
-    }
-
-    menuPosition.value = { top, left }
-    activeMenuId.value = user.id
+    return
   }
+  menuAnchor.value = target
+  activeMenuId.value = user.id
 }
 
 const closeActionMenu = () => {
   activeMenuId.value = null
-  menuPosition.value = null
+  menuAnchor.value = null
 }
 
 // Close menu when clicking outside

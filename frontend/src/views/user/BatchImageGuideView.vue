@@ -553,12 +553,10 @@
 
           <div class="md:col-span-2">
             <label class="input-label">API Key</label>
-            <select v-model.number="form.apiKeyId" class="input" :disabled="loadingKeys">
-              <option :value="0">{{ loadingKeys ? t('batchImage.create.loadingKeys') : t('batchImage.create.selectKeyPlaceholder') }}</option>
-              <option v-for="key in geminiApiKeys" :key="key.id" :value="key.id">
-                {{ key.name }} · {{ key.group?.name || 'Gemini' }}
-              </option>
-            </select>
+            <Select :model-value="form.apiKeyId" @update:model-value="form.apiKeyId = Number($event ?? 0)"
+              :options="[{ value: 0, label: loadingKeys ? t('batchImage.create.loadingKeys') : t('batchImage.create.selectKeyPlaceholder') },
+                ...geminiApiKeys.map(key => ({ value: key.id, label: `${key.name} · ${key.group?.name || 'Gemini'}` }))]"
+              :disabled="loadingKeys" aria-label="API Key" />
             <p v-if="!loadingKeys && geminiApiKeys.length === 0" class="input-hint text-amber-600 dark:text-amber-400">
               {{ t('batchImage.create.noKeysHint') }}
             </p>
@@ -566,13 +564,10 @@
 
           <div>
             <label class="input-label">{{ t('batchImage.create.model') }}</label>
-            <select v-model="form.model" class="input" :disabled="loadingModels || availableBatchImageModels.length === 0">
-              <option v-if="loadingModels" value="">{{ batchImageText('loadingModels') }}</option>
-              <option v-else-if="availableBatchImageModels.length === 0" value="">{{ batchImageText('noModels') }}</option>
-              <option v-for="model in availableBatchImageModels" :key="model.value" :value="model.value">
-                {{ model.label }}
-              </option>
-            </select>
+            <Select :model-value="form.model" @update:model-value="form.model = String($event ?? '')"
+              :options="availableBatchImageModels" :aria-label="t('batchImage.create.model')"
+              :placeholder="batchImageText(loadingModels ? 'loadingModels' : 'noModels')"
+              :disabled="loadingModels || availableBatchImageModels.length === 0" />
             <p v-if="modelLoadError" class="input-hint text-amber-600 dark:text-amber-400">
               {{ modelLoadError }}
             </p>
@@ -591,11 +586,8 @@
 
           <div>
             <label class="input-label">{{ t('batchImage.create.outputFormat') }}</label>
-            <select v-model="form.responseMimeType" class="input">
-              <option value="image/png">PNG</option>
-              <option value="image/jpeg">JPEG</option>
-              <option value="image/webp">WebP</option>
-            </select>
+            <Select :model-value="form.responseMimeType" @update:model-value="form.responseMimeType = String($event ?? 'image/png')"
+              :options="outputFormatOptions" :aria-label="t('batchImage.create.outputFormat')" />
           </div>
 
           <div>
@@ -626,16 +618,9 @@
                 class="input h-9 text-sm"
                 :placeholder="t('batchImage.create.customIdPlaceholder')"
               />
-              <select
-                v-model.number="outputCountDraft"
-                class="batch-output-count-select input h-9 text-sm"
-                :title="t('batchImage.create.outputCountPerPrompt')"
-                :aria-label="t('batchImage.create.outputCountPerPrompt')"
-              >
-                <option v-for="count in outputCountOptions" :key="count" :value="count">
-                  {{ t('batchImage.create.outputCountOption', { n: count }, count) }}
-                </option>
-              </select>
+              <Select :model-value="outputCountDraft" @update:model-value="outputCountDraft = Number($event ?? 1)"
+                class="batch-output-count-select" :aria-label="t('batchImage.create.outputCountPerPrompt')"
+                :options="outputCountOptions.map(count => ({ value: count, label: t('batchImage.create.outputCountOption', { n: count }, count) }))" />
               <label
                 class="btn btn-secondary h-9 cursor-pointer justify-center text-sm"
                 :class="referenceImageDrafts.length >= selectedModelReferenceLimit ? 'pointer-events-none opacity-60' : ''"
@@ -914,6 +899,12 @@ const expandedParentIds = ref(new Set<string>())
 const promptRows = ref<PromptRow[]>([])
 const promptDraft = ref('')
 const customIdDraft = ref('')
+// 选择下拉菜单：保留 API 所需原 MIME 值。
+const outputFormatOptions = [
+  { value: 'image/png', label: 'PNG' },
+  { value: 'image/jpeg', label: 'JPEG' },
+  { value: 'image/webp', label: 'WebP' },
+]
 const outputCountDraft = ref(1)
 const referenceImageDrafts = ref<ReferenceImageDraft[]>([])
 const itemPreviewUrls = reactive<Record<string, string>>({})

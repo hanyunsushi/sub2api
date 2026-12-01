@@ -178,7 +178,7 @@ const settingsLoaded = computed(() => appStore.publicSettingsLoaded)
 function sidebarIcon(name: SfIconName) {
   return { render: () => h(SidebarIcon, { name }) }
 }
-const DashboardIcon = sidebarIcon('grid')
+const DashboardIcon = sidebarIcon('dashboard')
 const KeyIcon = sidebarIcon('key')
 const BatchImageIcon = sidebarIcon('photo')
 const ChartIcon = sidebarIcon('chart')

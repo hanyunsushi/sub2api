@@ -23,21 +23,15 @@ const setViewportWidth = (width: number) => {
 }
 
 const mockTriggerRect = (left: number, width: number) => {
-  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
-    x: left,
-    y: 20,
-    top: 20,
-    right: left + width,
-    bottom: 60,
-    left,
-    width,
-    height: 40,
-    toJSON: () => ({}),
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+    if (this.classList.contains('select-dropdown-portal')) return new DOMRect(0, 0, Number.parseFloat(this.style.width) || 200, 100)
+    return new DOMRect(left, 20, width, 40)
   })
 }
 
 const openSelect = async () => {
   const wrapper = mount(Select, {
+    attachTo: document.body,
     props: {
       modelValue: null,
       options: [
@@ -109,9 +103,9 @@ describe('Select dropdown viewport constraints', () => {
     expect(dropdown?.style.maxWidth).toBe('304px')
   })
 
-  it('clamps an offscreen-right trigger position to the viewport boundary', async () => {
+  it('aligns with the viewport boundary when the trigger is partially visible on the right', async () => {
     setViewportWidth(320)
-    mockTriggerRect(400, 80)
+    mockTriggerRect(300, 80)
 
     const dropdown = await openSelect()
 

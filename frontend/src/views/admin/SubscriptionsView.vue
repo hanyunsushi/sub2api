@@ -40,6 +40,7 @@
               <!-- 下拉选择菜单：面板复用共享16px圆角与中性表面。 -->
               <div
                 v-if="showFilterUserDropdown && (filterUserResults.length > 0 || filterUserKeyword)"
+                v-floating-panel="{ trigger: 'input', matchWidth: true, dismiss: () => (showFilterUserDropdown = false) }"
                 class="dropdown absolute z-50 mt-1 max-h-60 w-full overflow-auto rounded-lg border border-gray-200 bg-white shadow-lg dark:border-dark-700 dark:bg-dark-800"
               >
                 <div
@@ -115,6 +116,7 @@
               <!-- 下拉选择菜单：面板复用共享16px圆角与中性表面。 -->
               <div
                 v-if="showColumnDropdown"
+                v-floating-panel="{ dismiss: () => (showColumnDropdown = false) }"
                 class="dropdown absolute right-0 z-50 mt-2 w-48 origin-top-right rounded-lg border border-gray-200 bg-white shadow-lg dark:border-dark-700 dark:bg-dark-800"
               >
                 <div class="p-2">
@@ -538,6 +540,7 @@
             <!-- 下拉选择菜单：面板复用共享16px圆角与中性表面。 -->
             <div
               v-if="showUserDropdown && (userSearchResults.length > 0 || userSearchKeyword)"
+                v-floating-panel="{ trigger: 'input', matchWidth: true, dismiss: () => (showUserDropdown = false) }"
               class="dropdown absolute z-50 mt-1 max-h-60 w-full overflow-auto rounded-lg border border-gray-200 bg-white shadow-lg dark:border-dark-700 dark:bg-dark-800"
             >
               <div
@@ -834,6 +837,7 @@
 </template>
 
 <script setup lang="ts">
+import { vFloatingPanel } from '@/directives/floatingPanel'
 import RefreshButton from '@/components/common/RefreshButton.vue'
 import LoadingSpinner from '@/components/common/LoadingSpinner.vue'
 import { ref, reactive, computed, onMounted, onUnmounted } from 'vue'

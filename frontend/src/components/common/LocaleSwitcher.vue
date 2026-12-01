@@ -17,12 +17,11 @@
       />
     </button>
 
-    <transition name="dropdown">
-      <div
-        v-if="isOpen" role="menu"
-        data-testid="locale-menu"
-        class="absolute right-0 z-50 mt-1 w-32 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-lg dark:border-dark-700 dark:bg-dark-800"
-      >
+    <div
+      v-if="isOpen" role="menu" v-floating-panel="{ dismiss: () => (isOpen = false) }"
+      data-testid="locale-menu"
+      class="dropdown z-50 w-32 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-lg dark:border-dark-700 dark:bg-dark-800"
+    >
         <button
           v-for="locale in availableLocales"
           :key="locale.code" role="menuitem"
@@ -34,12 +33,12 @@
           <span>{{ locale.name }}</span>
           <Icon filled v-if="locale.code === currentLocaleCode" name="check" size="sm" class="ml-auto text-primary-500" />
         </button>
-      </div>
-    </transition>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { vFloatingPanel } from '@/directives/floatingPanel'
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Icon from '@/components/icons/SfIcon.vue'
@@ -89,16 +88,3 @@ onBeforeUnmount(() => {
   document.removeEventListener('click', handleClickOutside)
 })
 </script>
-
-<style scoped>
-.dropdown-enter-active,
-.dropdown-leave-active {
-  transition: all 0.15s ease;
-}
-
-.dropdown-enter-from,
-.dropdown-leave-to {
-  opacity: 0;
-  transform: scale(0.95) translateY(-4px);
-}
-</style>

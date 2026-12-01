@@ -120,14 +120,14 @@ describe('HelpTooltip', () => {
     const trigger = wrapper.get('.group')
     vi.spyOn(trigger.element, 'getBoundingClientRect').mockReturnValue(new DOMRect(80, 160, 24, 24))
 
+    const tooltip = getTooltipElement()
+    vi.spyOn(tooltip, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 128, 48))
     await trigger.trigger('mouseenter')
     await nextTick()
-
-    const tooltip = getTooltipElement()
     expect(tooltip.style.display).not.toBe('none')
     expect(tooltip.classList.contains('fixed')).toBe(true)
-    expect(tooltip.style.left).toBe('92px')
-    expect(tooltip.style.top).toBe('calc(152px)')
+    expect(tooltip.style.left).toBe('28px')
+    expect(tooltip.style.top).toBe('192px')
   })
 
   it.each(['window scroll', 'nested scroll', 'resize'] as const)(
@@ -143,12 +143,12 @@ describe('HelpTooltip', () => {
       const getBoundingClientRect = vi.spyOn(trigger.element, 'getBoundingClientRect')
         .mockReturnValue(new DOMRect(80, 160, 24, 24))
 
+      const tooltip = getTooltipElement()
+      vi.spyOn(tooltip, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 128, 48))
       await trigger.trigger('click')
       await nextTick()
-
-      const tooltip = getTooltipElement()
-      expect(tooltip.style.left).toBe('92px')
-      expect(tooltip.style.top).toBe('calc(152px)')
+      expect(tooltip.style.left).toBe('28px')
+      expect(tooltip.style.top).toBe('192px')
 
       vi.stubGlobal('scrollX', 120)
       vi.stubGlobal('scrollY', 240)
@@ -159,12 +159,12 @@ describe('HelpTooltip', () => {
       } else {
         window.dispatchEvent(new Event(change === 'resize' ? 'resize' : 'scroll'))
       }
-      await nextTick()
+      await new Promise<void>(resolve => requestAnimationFrame(() => resolve()))
 
       expect(tooltip.style.display).not.toBe('none')
-      expect(getBoundingClientRect).toHaveBeenCalledTimes(2)
-      expect(tooltip.style.left).toBe('56px')
-      expect(tooltip.style.top).toBe('calc(92px)')
+      expect(getBoundingClientRect.mock.calls.length).toBeGreaterThanOrEqual(2)
+      expect(tooltip.style.left).toBe('40px')
+      expect(tooltip.style.top).toBe('132px')
     },
   )
 })

@@ -24,7 +24,7 @@
             :class="{ 'rotate-180': menuOpen }"
           />
         </button>
-        <div v-if="menuOpen" class="dropdown right-0 mt-1 min-w-[10rem]">
+        <div v-if="menuOpen" v-floating-panel="{ minWidth: 160, dismiss: () => (menuOpen = false) }" class="dropdown">
           <button
             v-for="option in options"
             :key="option.code"
@@ -68,6 +68,7 @@
 </template>
 
 <script setup lang="ts">
+import { vFloatingPanel } from '@/directives/floatingPanel'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Icon from '@/components/icons/Icon.vue'

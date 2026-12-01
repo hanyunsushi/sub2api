@@ -22,8 +22,8 @@
           <div class="card p-4">
             <div class="flex items-center gap-3">
               <!-- 卡片SVG / 图标底框：嵌入摘要图标中性，状态继续由数值说明表达。 -->
-              <div class="kreepai-dashboard-icon rounded-lg bg-blue-100 p-2 dark:bg-blue-900/30">
-                <Icon name="key" size="md" class="text-blue-600 dark:text-blue-400" :stroke-width="2" />
+              <div class="kreepai-dashboard-icon">
+                <Icon name="key" size="md" :stroke-width="2" />
               </div>
               <div>
                 <p class="text-xs font-medium text-gray-500 dark:text-gray-400">
@@ -43,8 +43,8 @@
           <div class="card p-4">
             <div class="flex items-center gap-3">
               <!-- 卡片SVG / 图标底框：嵌入摘要图标中性，状态继续由数值说明表达。 -->
-              <div class="kreepai-dashboard-icon rounded-lg bg-purple-100 p-2 dark:bg-purple-900/30">
-                <Icon name="server" size="md" class="text-purple-600 dark:text-purple-400" :stroke-width="2" />
+              <div class="kreepai-dashboard-icon">
+                <Icon name="server" size="md" :stroke-width="2" />
               </div>
               <div>
                 <p class="text-xs font-medium text-gray-500 dark:text-gray-400">
@@ -69,8 +69,8 @@
           <div class="card p-4">
             <div class="flex items-center gap-3">
               <!-- 卡片SVG / 图标底框：嵌入摘要图标中性，状态继续由数值说明表达。 -->
-              <div class="kreepai-dashboard-icon rounded-lg bg-green-100 p-2 dark:bg-green-900/30">
-                <Icon name="chart" size="md" class="text-green-600 dark:text-green-400" :stroke-width="2" />
+              <div class="kreepai-dashboard-icon">
+                <Icon name="chart" size="md" :stroke-width="2" />
               </div>
               <div>
                 <p class="text-xs font-medium text-gray-500 dark:text-gray-400">
@@ -90,14 +90,14 @@
           <div class="card p-4">
             <div class="flex items-center gap-3">
               <!-- 卡片SVG / 图标底框：嵌入摘要图标中性，状态继续由数值说明表达。 -->
-              <div class="kreepai-dashboard-icon rounded-lg bg-emerald-100 p-2 dark:bg-emerald-900/30">
-                <Icon name="userPlus" size="md" class="text-emerald-600 dark:text-emerald-400" :stroke-width="2" />
+              <div class="kreepai-dashboard-icon">
+                <Icon name="userPlus" size="md" :stroke-width="2" />
               </div>
               <div>
                 <p class="text-xs font-medium text-gray-500 dark:text-gray-400">
                   {{ t('admin.dashboard.users') }}
                 </p>
-                <p class="kreepai-dashboard-value text-xl font-bold text-emerald-600 dark:text-emerald-400">
+                <p class="kreepai-dashboard-value text-xl font-bold">
                   +{{ stats.today_new_users }}
                 </p>
                 <p class="text-xs text-gray-500 dark:text-gray-400">
@@ -114,8 +114,8 @@
           <div class="card p-4">
             <div class="flex items-center gap-3">
               <!-- 卡片SVG / 图标底框：嵌入摘要图标中性，状态继续由数值说明表达。 -->
-              <div class="kreepai-dashboard-icon rounded-lg bg-amber-100 p-2 dark:bg-amber-900/30">
-                <Icon name="cube" size="md" class="text-amber-600 dark:text-amber-400" :stroke-width="2" />
+              <div class="kreepai-dashboard-icon">
+                <Icon name="cube" size="md" :stroke-width="2" />
               </div>
               <div>
                 <p class="text-xs font-medium text-gray-500 dark:text-gray-400">
@@ -151,8 +151,8 @@
           <div class="card p-4">
             <div class="flex items-center gap-3">
               <!-- 卡片SVG / 图标底框：嵌入摘要图标中性，状态继续由数值说明表达。 -->
-              <div class="kreepai-dashboard-icon rounded-lg bg-indigo-100 p-2 dark:bg-indigo-900/30">
-                <Icon name="database" size="md" class="text-indigo-600 dark:text-indigo-400" :stroke-width="2" />
+              <div class="kreepai-dashboard-icon">
+                <Icon name="database" size="md" :stroke-width="2" />
               </div>
               <div>
                 <p class="text-xs font-medium text-gray-500 dark:text-gray-400">
@@ -188,8 +188,8 @@
           <div class="card p-4">
             <div class="flex items-center gap-3">
               <!-- 卡片SVG / 图标底框：嵌入摘要图标中性，状态继续由数值说明表达。 -->
-              <div class="kreepai-dashboard-icon rounded-lg bg-violet-100 p-2 dark:bg-violet-900/30">
-                <Icon name="bolt" size="md" class="text-violet-600 dark:text-violet-400" :stroke-width="2" />
+              <div class="kreepai-dashboard-icon">
+                <Icon name="bolt" size="md" :stroke-width="2" />
               </div>
               <div class="flex-1">
                 <p class="text-xs font-medium text-gray-500 dark:text-gray-400">
@@ -202,7 +202,7 @@
                   <span class="text-xs text-gray-500 dark:text-gray-400">RPM</span>
                 </div>
                 <div class="flex items-baseline gap-2">
-                  <p class="text-sm font-semibold text-violet-600 dark:text-violet-400">
+                  <p class="kreepai-dashboard-value text-sm font-semibold">
                     {{ formatTokens(stats.tpm) }}
                   </p>
                   <span class="text-xs text-gray-500 dark:text-gray-400">TPM</span>
@@ -215,8 +215,8 @@
           <div class="card p-4">
             <div class="flex items-center gap-3">
               <!-- 卡片SVG / 图标底框：嵌入摘要图标中性，状态继续由数值说明表达。 -->
-              <div class="kreepai-dashboard-icon rounded-lg bg-rose-100 p-2 dark:bg-rose-900/30">
-                <Icon name="clock" size="md" class="text-rose-600 dark:text-rose-400" :stroke-width="2" />
+              <div class="kreepai-dashboard-icon">
+                <Icon name="clock" size="md" :stroke-width="2" />
               </div>
               <div>
                 <p class="text-xs font-medium text-gray-500 dark:text-gray-400">
@@ -244,10 +244,10 @@
             <button
               v-if="canUseBatchImage"
               type="button"
-              class="group flex items-center gap-3 rounded-lg bg-gray-50 p-3 text-left transition-colors hover:bg-sky-50 dark:bg-dark-800/50 dark:hover:bg-sky-900/20"
+              class="kreepai-dashboard-action group flex items-center gap-3 p-3 text-left"
               @click="router.push('/batch-image')"
             >
-              <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-sky-100 text-sky-600 dark:bg-sky-900/30 dark:text-sky-400">
+              <span class="kreepai-dashboard-icon">
                 <Icon name="sparkles" size="md" :stroke-width="2" />
               </span>
               <span class="min-w-0 flex-1">
@@ -258,14 +258,14 @@
                   {{ t('admin.dashboard.batchImageDesc') }}
                 </span>
               </span>
-              <Icon name="chevronRight" size="sm" class="text-gray-400 group-hover:text-sky-500" />
+              <Icon name="chevronRight" size="sm" class="kreepai-dashboard-action-icon" />
             </button>
             <button
               type="button"
-              class="group flex items-center gap-3 rounded-lg bg-gray-50 p-3 text-left transition-colors hover:bg-emerald-50 dark:bg-dark-800/50 dark:hover:bg-emerald-900/20"
+              class="kreepai-dashboard-action group flex items-center gap-3 p-3 text-left"
               @click="router.push('/admin/groups')"
             >
-              <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400">
+              <span class="kreepai-dashboard-icon">
                 <Icon name="grid" size="md" :stroke-width="2" />
               </span>
               <span class="min-w-0 flex-1">
@@ -276,7 +276,7 @@
                   {{ t('admin.dashboard.groupPricingDesc') }}
                 </span>
               </span>
-              <Icon name="chevronRight" size="sm" class="text-gray-400 group-hover:text-emerald-500" />
+              <Icon name="chevronRight" size="sm" class="kreepai-dashboard-action-icon" />
             </button>
           </div>
         </div>

@@ -48,14 +48,13 @@
     </button>
 
     <!-- 下拉选择菜单：Teleport 面板由根标记共享层统一16/12/8几何，不复制视觉覆盖。 -->
-    <Teleport to="body">
-      <Transition name="select-dropdown">
+    <Teleport to="body" :disabled="usesLocalTopLayer">
         <div
           v-if="isOpen"
           ref="dropdownRef"
           class="select-dropdown-portal"
           :class="[instanceId]"
-          :style="dropdownStyle"
+          v-floating-panel="{ anchor: triggerRef, matchWidth: true, minWidth: 200, dismiss: () => (isOpen = false), ready: focusOptions }"
           role="listbox"
           tabindex="-1"
           @click.stop
@@ -119,12 +118,12 @@
             </div>
           </div>
         </div>
-      </Transition>
     </Teleport>
   </div>
 </template>
 
 <script setup lang="ts">
+import { vFloatingPanel } from '@/directives/floatingPanel'
 import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Icon from '@/components/icons/Icon.vue'
@@ -190,14 +189,13 @@ const searchQuery = ref('')
 const focusedIndex = ref(-1)
 const containerRef = ref<HTMLElement | null>(null)
 const triggerRef = ref<HTMLButtonElement | null>(null)
+// Native top layer can escape clipping without leaving a modal's focus scope.
+const usesLocalTopLayer = computed(() => typeof HTMLElement.prototype.showPopover === 'function'
+  && Boolean(triggerRef.value?.closest('[role=dialog]')))
 const searchInputRef = ref<HTMLInputElement | null>(null)
 const dropdownRef = ref<HTMLElement | null>(null)
 const optionsListRef = ref<HTMLElement | null>(null)
-const dropdownPosition = ref<'bottom' | 'top'>('bottom')
-const triggerRect = ref<DOMRect | null>(null)
-const dropdownViewportPadding = 8
-const dropdownMinimumWidth = 200
-
+let focusFrame = 0
 // i18n placeholders
 const placeholderText = computed(() => props.placeholder ?? t('common.selectOption'))
 const searchPlaceholderText = computed(() => props.searchPlaceholder ?? t('common.searchPlaceholder'))
@@ -212,41 +210,6 @@ const isSearchable = computed(() => {
   if (props.remote) return true
   if (props.searchable === 'auto') return props.options.length > 5
   return props.searchable
-})
-
-// Computed style for teleported dropdown
-const dropdownStyle = computed(() => {
-  if (!triggerRect.value) return {}
-
-  const rect = triggerRect.value
-  const viewportRight = Math.max(dropdownViewportPadding, window.innerWidth - dropdownViewportPadding)
-  const availableWidth = Math.max(0, viewportRight - dropdownViewportPadding)
-  const preferredMinWidth = Math.max(dropdownMinimumWidth, rect.width)
-  const minWidth = Math.min(preferredMinWidth, availableWidth)
-  // 选择下拉菜单：默认以触发器居中，靠边时与可用一侧对齐，最后保留8px视口边界。
-  const centered = rect.left + (rect.width - minWidth) / 2
-  const aligned = centered < dropdownViewportPadding ? rect.left : centered + minWidth > viewportRight ? rect.right - minWidth : centered
-  const left = Math.max(dropdownViewportPadding, Math.min(aligned, viewportRight - minWidth))
-  const style: Record<string, string> = {
-    position: 'fixed',
-    left: `${left}px`,
-    width: `${minWidth}px`,
-    boxSizing: 'border-box',
-    minWidth: `${minWidth}px`,
-    maxWidth: `${availableWidth}px`,
-    zIndex: '100000020',
-    '--select-available-height': `${Math.max(0, (dropdownPosition.value === 'top'
-      ? rect.top
-      : window.innerHeight - rect.bottom) - 4 - dropdownViewportPadding)}px`
-  }
-
-  if (dropdownPosition.value === 'top') {
-    style.bottom = `${window.innerHeight - rect.top + 4}px`
-  } else {
-    style.top = `${rect.bottom + 4}px`
-  }
-
-  return style
 })
 
 const getOptionValue = (option: any): any => {
@@ -353,31 +316,6 @@ const handleOptionMouseEnter = (option: any, index: number) => {
   focusedIndex.value = index
 }
 
-// Update trigger rect periodically while open to follow scroll/resize
-const updateTriggerRect = () => {
-  if (triggerRef.value) {
-    triggerRect.value = triggerRef.value.getBoundingClientRect()
-  }
-}
-
-const calculateDropdownPosition = () => {
-  if (!containerRef.value) return
-  updateTriggerRect()
-
-  nextTick(() => {
-    if (!dropdownRef.value || !triggerRect.value) return
-    const dropdownHeight = dropdownRef.value.offsetHeight || 240
-    const spaceBelow = window.innerHeight - triggerRect.value.bottom
-    const spaceAbove = triggerRect.value.top
-
-    if (spaceBelow < dropdownHeight && spaceAbove > spaceBelow) {
-      dropdownPosition.value = 'top'
-    } else {
-      dropdownPosition.value = 'bottom'
-    }
-  })
-}
-
 const toggle = () => {
   if (props.disabled) return
   isOpen.value = !isOpen.value
@@ -389,7 +327,6 @@ watch(() => props.disabled, (disabled) => {
 
 watch(isOpen, (open) => {
   if (open) {
-    calculateDropdownPosition()
     // Reset focused index to current selection or first item
     if (filteredOptions.value.length === 0) {
       focusedIndex.value = -1
@@ -401,15 +338,10 @@ watch(isOpen, (open) => {
         : initialIdx
     }
 
-    if (isSearchable.value) {
-      nextTick(() => searchInputRef.value?.focus())
-    } else {
-      nextTick(() => dropdownRef.value?.focus())
-    }
-    // Add scroll listener to update position
-    window.addEventListener('scroll', updateTriggerRect, { capture: true, passive: true })
-    window.addEventListener('resize', calculateDropdownPosition)
+    void nextTick(focusOptions)
   } else {
+    if (focusFrame) window.cancelAnimationFrame(focusFrame)
+    focusFrame = 0
     searchQuery.value = ''
     focusedIndex.value = -1
     // 关闭时取消仍在排队的远程搜索（避免关闭后尾随 emit 一次 search(''))。
@@ -417,8 +349,6 @@ watch(isOpen, (open) => {
       clearTimeout(remoteSearchTimer)
       remoteSearchTimer = null
     }
-    window.removeEventListener('scroll', updateTriggerRect, { capture: true })
-    window.removeEventListener('resize', calculateDropdownPosition)
   }
 })
 
@@ -446,10 +376,30 @@ const clearSelection = () => {
   emit('change', null, null)
 }
 
+function focusOptions(attempt = 0) {
+  if (focusFrame) window.cancelAnimationFrame(focusFrame)
+  focusFrame = 0
+  if (!isOpen.value) return
+  const target = isSearchable.value ? searchInputRef.value : dropdownRef.value
+  if (!target) return
+  const active = target.ownerDocument.activeElement
+  if (active !== triggerRef.value && active !== target.ownerDocument.body && !dropdownRef.value?.contains(active)) return
+  // The app's reduced-motion cascade can still transition descendants'
+  // inherited visibility after their popover parent has been placed.
+  if (window.getComputedStyle(target).visibility === 'hidden') {
+    if (attempt < 32) focusFrame = window.requestAnimationFrame(() => focusOptions(attempt + 1))
+    return
+  }
+  target.focus({ preventScroll: true })
+}
+
 // Keyboards
-const onTriggerKeyDown = () => {
+const onTriggerKeyDown = (event: KeyboardEvent) => {
   if (!isOpen.value) {
     isOpen.value = true
+  } else {
+    onDropdownKeyDown(event)
+    focusOptions()
   }
 }
 
@@ -515,9 +465,8 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  if (focusFrame) window.cancelAnimationFrame(focusFrame)
   document.removeEventListener('click', handleClickOutside)
-  window.removeEventListener('scroll', updateTriggerRect, { capture: true })
-  window.removeEventListener('resize', calculateDropdownPosition)
   if (remoteSearchTimer) {
     clearTimeout(remoteSearchTimer)
     remoteSearchTimer = null
@@ -658,14 +607,4 @@ onUnmounted(() => {
   @apply text-gray-500 dark:text-dark-400;
 }
 
-.select-dropdown-enter-active,
-.select-dropdown-leave-active {
-  transition: all 0.2s ease;
-}
-
-.select-dropdown-enter-from,
-.select-dropdown-leave-to {
-  opacity: 0;
-  transform: translateY(-8px);
-}
 </style>

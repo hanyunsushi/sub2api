@@ -1,6 +1,6 @@
 ---
 title: Kreepai Shared Design System
-updated: 2026-11-19
+updated: 2026-12-01
 sources:
   - frontend/src/components/icons/
   - frontend/public/licenses/sf-symbols.txt
@@ -42,6 +42,7 @@ The adapter defines the four first-design-system font roles (Fraunces / Source H
 - AuthLayout keeps one parent across login/register/forgot-password in both builds, switching only the form; persistent API errors use the original error message. It provides the existing authentication slots in the design system's split layout, with a single-column form below 860px and zero whole-panel corners. It does not implement SSO, change login fields/providers, submit test credentials or rewrite OAuth callback configuration.
 - External subscription cards retain all provider schemes, original credentials behavior and original balance/quota calculations.
 - Admin dashboard summary icons are neutral, numeric values retain their independent font role, and the original refresh handler stays in its original page control.
+- User dashboard summary cards, recent usage rows and quick actions use the same neutral icon frame, monospaced numeric role, white nested surface and gray hover surface. Existing route actions, conditional batch-image entry, chart aggregation and usage data remain with their original owners.
 
 Semantic Chinese comments mark the template and CSS boundaries. All generated stylesheet rules remain under the Kreepai native CSS scope; explicit root-plus-boundary specificity overrides upstream component-scoped styles without changing Host styles. The scope is not a JavaScript or security sandbox. The embedded layout is light, matching the current Host; the native dark preference retains the applicationâ€™s existing slate tokens as an explicit local compatibility treatment, rather than a new global design-system theme.
 
@@ -61,7 +62,9 @@ Verification and production boundaries are owned by [authority](../../agent.md#æ
 
 ## SF Symbols integration
 
-`components/icons/sf-symbols.ts` maps87 existing/new functional aliases to79 real Regular default/Fill pairs, backed by158 original exports in `sf-symbols.json`. The pinned source is `bradleyhodges/sfsymbols@2a0100e93e11a22ea0ff5e0530efd10e2cf0d243`; each export retains its original viewBox, paths, fillOpacity, source URL and SHA-256. `THIRD_PARTY_NOTICES.md` and `public/licenses/sf-symbols.txt` retain the source/distribution notices. The application does not infer another official weight or symbol-animation capability.
+The user and admin dashboard entries use the Regular `GaugeWithNeedle` / `GaugeWithNeedleFill` pair. Model Plaza uses `SparklesRectangleStack` / `SparklesRectangleStackFill` in the application header and the outline in the standalone home navigation. The existing route selection controls Fill, with Apple blue for the active symbol. The dashboard cards and Model Plaza body keep their business icons.
+
+`components/icons/sf-symbols.ts` maps 89 functional aliases to 80 Regular default/Fill pairs backed by 160 original exports in `sf-symbols.json`. The pinned source is `bradleyhodges/sfsymbols@2a0100e93e11a22ea0ff5e0530efd10e2cf0d243`. Each export retains its original viewBox, paths, fillOpacity, source URL and SHA-256. The source and distribution notices are in `THIRD_PARTY_NOTICES.md` and `public/licenses/sf-symbols.txt`.
 
 The user's project-specific scope is SF only in sidebar and topbar. `SfIcon.vue` owns the real Regular default/Fill renderer for AppHeader, AppSidebar, LocaleSwitcher and the AnnouncementBell topbar trigger. `Icon.vue` is restored byte-for-byte to the pre-SF component and remains the ordinary business-page renderer, with its original names, stroke geometry and sizes. Business inline SVGs, modal content, summary cards, action controls and feedback retain their pre-SF artwork. The announcement modal uses ordinary Icon/inline SVG; only its header trigger uses SfIcon. Shared button/table/form styling remains on the current design-system revision.
 
@@ -211,7 +214,9 @@ AccountActionMenu removes its redundant Logo command; EditAccountModal retains t
 
 ## Popup positioning and onboarding scope
 
-Shared Select centers its fixed-width panel on the actual trigger. If centering crosses the8px viewport boundary, it uses the trigger's left or right edge, then clamps the result. The readable200px minimum, available width, vertical placement, scrolling/resize and keyboard/mouse state remain original. Canonical overlay guidance records the same alignment rule.
+AI's anchored overlays share the first-design-system placement function and `v-floating-panel`. They prefer below-center, flip upward when there is more usable space, align to the actual trigger near horizontal edges, and cap the panel inside the visual viewport. Scroll/resize/content changes remeasure. Current browsers use manual popover only for the top layer; business open/close, original actions, i18n, and app-owned scope stay with each control. Body portals under Console still target its AI overlay root; native top-layer selects inside a modal can remain in that modal's focus scope. The shared directive owns the opening fade, so migrated menus do not also run the former Vue dropdown transition on the same node. The readable 200px select minimum is capped by the viewport; remote searches, IME, typed values, disabled rows and key handling are retained.
+
+The direct migration covers shared Select/ProxySelector, channel multi-filters, language/account/version/subscription/help and model info, account tools and row actions, admin search/filter and group menus, and the batch-image selectors. Existing chart-specific hover labels, legacy native form controls outside those fields, calendar/confirmation lifecycle, and business buttons with specialized semantics remain separate. Secondary/cancel buttons use the gray hover-surface text variant; primary, high-emphasis and destructive styling keep their semantics. AppHeader triggers use the text-only version. Both native and Console MFE build the same UI source; neither deployment is implied by local validation.
 
 Driver appends its popover before creating its first SVG overlay. onPopoverRender moves the popover into the MFE overlay root; onHighlighted also moves that later-created overlay. Before each later highlight, the old popover is synchronously returned to body because Driver replaces it using body.removeChild; the replacement immediately re-enters scope in its render callback. Native mode keeps its original parent. Three sidebar step targets map to Host data-console-route attributes; page field targets and original actions are unchanged. Cross-project teardown destroys the driver before disposing Pinia/removing overlays, releasing body classes and keyboard/click listeners. Same-app navigation keeps the interactive flow. This fixes replay from AppHeader without introducing a second guide implementation.
 

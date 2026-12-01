@@ -22,8 +22,7 @@
       </span>
     </button>
 
-    <Transition name="select-dropdown">
-      <div v-if="isOpen" class="select-dropdown">
+    <div v-if="isOpen" class="select-dropdown" v-floating-panel="{ matchWidth: true, minWidth: 200, dismiss: () => (isOpen = false) }">
         <!-- Search and Batch Test Header -->
         <div class="select-header">
           <div class="select-search">
@@ -131,12 +130,12 @@
             {{ t('common.noOptionsFound') }}
           </div>
         </div>
-      </div>
-    </Transition>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { vFloatingPanel } from '@/directives/floatingPanel'
 // 加载反馈：保留原请求条件，统一默认点阵。
 import LoadingSpinner from '@/components/common/LoadingSpinner.vue'
 import { ref, reactive, computed, onMounted, onUnmounted, nextTick, watch } from 'vue'
@@ -377,15 +376,4 @@ onUnmounted(() => {
   @apply transition-colors disabled:cursor-not-allowed disabled:opacity-50;
 }
 
-/* Dropdown animation */
-.select-dropdown-enter-active,
-.select-dropdown-leave-active {
-  transition: all 0.2s ease;
-}
-
-.select-dropdown-enter-from,
-.select-dropdown-leave-to {
-  opacity: 0;
-  transform: translateY(-8px);
-}
 </style>

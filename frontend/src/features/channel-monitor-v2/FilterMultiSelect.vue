@@ -29,18 +29,17 @@
     </button>
 
     <Teleport to="body">
-      <Transition name="select-dropdown">
-        <div
-          v-if="isOpen"
-          ref="dropdownRef"
-          class="select-dropdown-portal dropdown filter-dropdown"
-          :class="[instanceId]"
-          :style="dropdownStyle"
-          role="listbox"
-          aria-multiselectable="true"
-          @click.stop
-          @mousedown.stop
-        >
+      <div
+        v-if="isOpen"
+        ref="dropdownRef"
+        class="select-dropdown-portal dropdown filter-dropdown"
+        :class="[instanceId]"
+        v-floating-panel="{ anchor: triggerRef, matchWidth: true, minWidth: 200, dismiss: close }"
+        role="listbox"
+        aria-multiselectable="true"
+        @click.stop
+        @mousedown.stop
+      >
           <button
             type="button"
             class="dropdown-item select-option select-option-group flex w-full items-center justify-between border-b border-gray-100 px-4 py-2 text-left text-sm font-semibold text-gray-700 hover:bg-gray-100 dark:border-dark-700 dark:text-gray-300 dark:hover:bg-dark-700"
@@ -72,16 +71,15 @@
             <small v-if="option.count != null" class="text-xs text-gray-400">{{ formatCount(option.count) }}</small>
           </button>
           <p v-if="options.length === 0" class="px-4 py-3 text-center text-xs text-gray-400">{{ t('channelMonitorV2.filters.empty') }}</p>
-        </div>
-      </Transition>
+      </div>
     </Teleport>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { CSSProperties } from 'vue'
+import { vFloatingPanel } from '@/directives/floatingPanel'
 import { useI18n } from 'vue-i18n'
-import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import Icon from '@/components/icons/Icon.vue'
 import { monitorIntlLocale } from '@/features/channel-monitor-v2/monitorFormat'
 
@@ -120,26 +118,6 @@ const selectionLabel = computed(() => {
   return t('channelMonitorV2.filters.selectedCount', { count: props.modelValue.length })
 })
 
-const dropdownStyle = computed<CSSProperties>(() => {
-  const trigger = triggerRef.value
-  if (!trigger) return {}
-  const rect = trigger.getBoundingClientRect()
-  const padding = 8
-  const viewportRight = Math.max(padding, window.innerWidth - padding)
-  const left = Math.min(Math.max(padding, rect.left), viewportRight)
-  const availableWidth = Math.max(0, viewportRight - left)
-  const preferredMinWidth = Math.max(200, rect.width)
-  const minWidth = Math.min(preferredMinWidth, availableWidth)
-  return {
-    position: 'fixed' as const,
-    left: `${left}px`,
-    top: `${rect.bottom + 4}px`,
-    minWidth: `${minWidth}px`,
-    maxWidth: `${availableWidth}px`,
-    zIndex: '100000020',
-  }
-})
-
 function clear() {
   emit('update:modelValue', [])
   // Stay open so users can re-select without reopening.
@@ -159,28 +137,10 @@ function toggleOpen() {
 
 function open() {
   isOpen.value = true
-  void nextTick(() => positionDropdown())
 }
 
 function close() {
   isOpen.value = false
-}
-
-function positionDropdown() {
-  const trigger = triggerRef.value
-  const dropdown = dropdownRef.value
-  if (!trigger || !dropdown) return
-  const rect = trigger.getBoundingClientRect()
-  const padding = 8
-  const viewportRight = Math.max(padding, window.innerWidth - padding)
-  const left = Math.min(Math.max(padding, rect.left), viewportRight)
-  const availableWidth = Math.max(0, viewportRight - left)
-  const preferredMinWidth = Math.max(200, rect.width)
-  const minWidth = Math.min(preferredMinWidth, availableWidth)
-  dropdown.style.left = `${left}px`
-  dropdown.style.top = `${rect.bottom + 4}px`
-  dropdown.style.minWidth = `${minWidth}px`
-  dropdown.style.maxWidth = `${availableWidth}px`
 }
 
 function formatCount(value: number) {
@@ -202,31 +162,19 @@ function onDocumentKeyDown(event: KeyboardEvent) {
   if (event.key === 'Escape') close()
 }
 
-function onWindowChange() {
-  if (isOpen.value) positionDropdown()
-}
-
-watch(isOpen, async (open) => {
+watch(isOpen, (open) => {
   if (open) {
-    await nextTick()
-    positionDropdown()
     document.addEventListener('mousedown', onDocumentMouseDown)
     document.addEventListener('keydown', onDocumentKeyDown)
-    window.addEventListener('resize', onWindowChange)
-    window.addEventListener('scroll', onWindowChange, true)
   } else {
     document.removeEventListener('mousedown', onDocumentMouseDown)
     document.removeEventListener('keydown', onDocumentKeyDown)
-    window.removeEventListener('resize', onWindowChange)
-    window.removeEventListener('scroll', onWindowChange, true)
   }
 })
 
 onBeforeUnmount(() => {
   document.removeEventListener('mousedown', onDocumentMouseDown)
   document.removeEventListener('keydown', onDocumentKeyDown)
-  window.removeEventListener('resize', onWindowChange)
-  window.removeEventListener('scroll', onWindowChange, true)
 })
 </script>
 

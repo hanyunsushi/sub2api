@@ -65,6 +65,7 @@
               </button>
               <div
                 v-if="showColumnDropdown"
+                v-floating-panel="{ dismiss: () => (showColumnDropdown = false) }"
                 class="dropdown absolute right-0 top-full z-50 mt-1 max-h-80 w-48 overflow-y-auto rounded-lg border border-gray-200 bg-white py-1 shadow-lg dark:border-dark-600 dark:bg-dark-800"
               >
                 <button
@@ -2017,6 +2018,7 @@
                           accountSearchResults[getCreateRuleSearchKey(rule)]
                             ?.length > 0
                         "
+                        v-floating-panel="{ trigger: 'input', matchWidth: true }"
                         class="dropdown absolute z-50 mt-1 max-h-48 w-full overflow-auto rounded-lg border bg-white shadow-lg dark:border-dark-600 dark:bg-dark-800"
                       >
                         <button
@@ -3657,6 +3659,7 @@
                           accountSearchResults[getEditRuleSearchKey(rule)]
                             ?.length > 0
                         "
+                        v-floating-panel="{ trigger: 'input', matchWidth: true }"
                         class="dropdown absolute z-50 mt-1 max-h-48 w-full overflow-auto rounded-lg border bg-white shadow-lg dark:border-dark-600 dark:bg-dark-800"
                       >
                         <button
@@ -4220,6 +4223,7 @@
 </template>
 
 <script setup lang="ts">
+import { vFloatingPanel } from '@/directives/floatingPanel'
 import LoadingSpinner from '@/components/common/LoadingSpinner.vue'
 import RefreshButton from '@/components/common/RefreshButton.vue'
 import LogoPicker from '@/components/common/LogoPicker.vue';

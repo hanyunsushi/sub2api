@@ -555,6 +555,7 @@
                     <!-- Search results dropdown -->
                     <div
                       v-if="showRuleAccountDropdown[`${section.platform}-${ruleIndex}`] && (ruleAccountSearchResults[`${section.platform}-${ruleIndex}`]?.length ?? 0) > 0"
+                      v-floating-panel="{ trigger: 'input', matchWidth: true }"
                       class="dropdown absolute z-50 mt-1 max-h-48 w-full overflow-auto rounded-lg border bg-white shadow-lg dark:border-dark-600 dark:bg-dark-800"
                     >
                       <button
@@ -640,6 +641,7 @@
 </template>
 
 <script setup lang="ts">
+import { vFloatingPanel } from '@/directives/floatingPanel'
 import RefreshButton from '@/components/common/RefreshButton.vue'
 import LogoPicker from '@/components/common/LogoPicker.vue'
 import ProviderBrandIcon from '@/components/common/ProviderBrandIcon.vue'

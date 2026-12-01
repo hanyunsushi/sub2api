@@ -143,6 +143,7 @@
                 <!-- 右键展开格式选择菜单 -->
                 <div
                   v-if="copyMenuProxyId === row.id"
+                v-floating-panel="{ minWidth: 180, dismiss: () => (copyMenuProxyId = null) }"
                   class="dropdown absolute left-0 top-full z-50 mt-1 w-auto min-w-[180px] rounded-lg border border-gray-200 bg-white py-1 shadow-lg dark:border-dark-500 dark:bg-dark-700"
                 >
                   <button
@@ -874,6 +875,7 @@
 </template>
 
 <script setup lang="ts">
+import { vFloatingPanel } from '@/directives/floatingPanel'
 import LoadingSpinner from '@/components/common/LoadingSpinner.vue'
 import RefreshButton from '@/components/common/RefreshButton.vue'
 import { ref, reactive, computed, onMounted, onUnmounted } from 'vue'

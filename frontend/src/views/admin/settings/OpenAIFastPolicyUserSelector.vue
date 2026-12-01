@@ -49,6 +49,7 @@
     <!-- 下拉选择菜单：面板复用共享16px圆角与中性表面。 -->
     <div
       v-if="showDropdown && searchQuery.trim()"
+                v-floating-panel="{ trigger: 'input', matchWidth: true, dismiss: () => (showDropdown = false) }"
       class="dropdown absolute z-50 mt-1 max-h-60 w-full overflow-auto rounded-lg border border-gray-200 bg-white shadow-lg dark:border-dark-600 dark:bg-dark-700"
     >
       <div v-if="searchLoading" class="px-4 py-3 text-sm text-gray-500 dark:text-gray-400">
@@ -83,6 +84,7 @@
 </template>
 
 <script setup lang="ts">
+import { vFloatingPanel } from '@/directives/floatingPanel'
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { adminAPI } from "@/api/admin";

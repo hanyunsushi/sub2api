@@ -66,6 +66,7 @@
             <!-- 下拉选择菜单：面板复用共享16px圆角与中性表面。 -->
             <div
               v-if="showColumnDropdown"
+                v-floating-panel="{ dismiss: () => (showColumnDropdown = false) }"
               class="dropdown absolute right-0 top-full z-50 mt-1 max-h-80 w-48 overflow-y-auto rounded-lg border border-gray-200 bg-white py-1 shadow-lg dark:border-dark-600 dark:bg-dark-800"
             >
               <!-- 下拉选择菜单：选项复用共享几何，保留原选择事件。 -->
@@ -1131,15 +1132,11 @@
     <!-- Group Selector Dropdown (Teleported to body to avoid overflow clipping) -->
     <Teleport to="body">
       <div
-        v-if="groupSelectorKeyId !== null && dropdownPosition"
+        v-if="groupSelectorKeyId !== null && groupSelectorAnchor"
         ref="dropdownRef"
         class="dropdown animate-in fade-in slide-in-from-top-2 fixed z-[100000020] w-max max-w-[calc(100vw-16px)] overflow-hidden rounded-xl bg-white shadow-lg ring-1 ring-black/5 duration-200 sm:min-w-[380px] dark:bg-dark-800 dark:ring-white/10"
         style="pointer-events: auto !important;"
-        :style="{
-          top: dropdownPosition.top !== undefined ? dropdownPosition.top + 'px' : undefined,
-          bottom: dropdownPosition.bottom !== undefined ? dropdownPosition.bottom + 'px' : undefined,
-          left: dropdownPosition.left + 'px'
-        }"
+        v-floating-panel="{ anchor: groupSelectorAnchor, dismiss: hideGroupSelector }" @keydown.esc.stop="hideGroupSelector"
       >
         <!-- Search box -->
         <div class="border-b border-gray-100 p-2 dark:border-dark-700">
@@ -1202,6 +1199,7 @@
 </template>
 
 <script setup lang="ts">
+import { vFloatingPanel } from '@/directives/floatingPanel'
 import RefreshButton from '@/components/common/RefreshButton.vue'
 import LoadingSpinner from '@/components/common/LoadingSpinner.vue'
 import LogoPicker from '@/components/common/LogoPicker.vue'
@@ -1420,7 +1418,7 @@ const groupSelectorKeyId = ref<number | null>(null)
 const publicSettings = ref<PublicSettings | null>(null)
 const dropdownRef = ref<HTMLElement | null>(null)
 const columnDropdownRef = ref<HTMLElement | null>(null)
-const dropdownPosition = ref<{ top?: number; bottom?: number; left: number } | null>(null)
+const groupSelectorAnchor = ref<HTMLElement | null>(null)
 const groupButtonRefs = ref<Map<number, HTMLElement>>(new Map())
 let abortController: AbortController | null = null
 
@@ -1753,43 +1751,25 @@ const toggleKeyStatus = async (key: ApiKey) => {
   }
 }
 
+const hideGroupSelector = () => {
+  groupSelectorKeyId.value = null
+  groupSelectorAnchor.value = null
+}
+
 const openGroupSelector = (key: ApiKey) => {
   if (groupSelectorKeyId.value === key.id) {
-    groupSelectorKeyId.value = null
-    dropdownPosition.value = null
+    hideGroupSelector()
   } else {
-    const buttonEl = groupButtonRefs.value.get(key.id)
-    if (buttonEl) {
-      const rect = buttonEl.getBoundingClientRect()
-      const dropdownEstHeight = 400 // estimated max dropdown height
-      const dropdownEstWidth = Math.min(380, window.innerWidth - 16)
-      const spaceBelow = window.innerHeight - rect.bottom
-      const spaceAbove = rect.top
-      // 夹取 left，避免窄屏下浮层超出视口右缘
-      const left = Math.max(8, Math.min(rect.left, window.innerWidth - dropdownEstWidth - 8))
-
-      if (spaceBelow < dropdownEstHeight && spaceAbove > spaceBelow) {
-        // Not enough space below, pop upward
-        dropdownPosition.value = {
-          bottom: window.innerHeight - rect.top + 4,
-          left
-        }
-      } else {
-        // Default: pop downward
-        dropdownPosition.value = {
-          top: rect.bottom + 4,
-          left
-        }
-      }
-    }
+    const button = groupButtonRefs.value.get(key.id)
+    if (!button) return
+    groupSelectorAnchor.value = button
     groupSelectorKeyId.value = key.id
     groupSearchQuery.value = ''
   }
 }
 
 const changeGroup = async (key: ApiKey, newGroupId: number | null) => {
-  groupSelectorKeyId.value = null
-  dropdownPosition.value = null
+  hideGroupSelector()
   if (key.group_id === newGroupId) return
 
   try {
@@ -1805,8 +1785,7 @@ const closeGroupSelector = (event: MouseEvent) => {
   const target = event.target as HTMLElement
   // Check if click is inside the dropdown or the trigger button
   if (!target.closest('.group\\/dropdown') && !dropdownRef.value?.contains(target)) {
-    groupSelectorKeyId.value = null
-    dropdownPosition.value = null
+    hideGroupSelector()
   }
   if (columnDropdownRef.value && !columnDropdownRef.value.contains(target)) {
     showColumnDropdown.value = false

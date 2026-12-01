@@ -24,8 +24,8 @@
     </button>
 
     <div
-      v-if="showDropdown" role="menu"
-      class="dropdown absolute right-0 z-20 mt-2 w-44"
+      v-if="showDropdown" role="menu" v-floating-panel="{ dismiss: () => (showDropdown = false) }"
+      class="dropdown z-20 w-44"
     >
       <div class="grid gap-0.5">
         <button
@@ -57,6 +57,7 @@
 </template>
 
 <script setup lang="ts">
+import { vFloatingPanel } from '@/directives/floatingPanel'
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 

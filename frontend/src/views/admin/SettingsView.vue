@@ -7654,7 +7654,8 @@
                   />
                   <div
                     v-if="affiliateModal.userResults.length > 0"
-                    class="mt-1 max-h-40 overflow-y-auto rounded border border-gray-200 dark:border-dark-700"
+                v-floating-panel="{ trigger: 'input', matchWidth: true }"
+                    class="dropdown mt-1 max-h-40 overflow-y-auto rounded border border-gray-200 dark:border-dark-700"
                   >
                     <!-- 下拉选择菜单：选项复用共享几何，保留原选择事件。 -->
                     <button
@@ -8794,6 +8795,7 @@
 </template>
 
 <script setup lang="ts">
+import { vFloatingPanel } from '@/directives/floatingPanel'
 import LoadingSpinner from "@/components/common/LoadingSpinner.vue";
 import RouteSwitch from "@/components/common/RouteSwitch.vue";
 import InfoNotice from "@/components/common/InfoNotice.vue";

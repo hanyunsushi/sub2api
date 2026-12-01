@@ -17,6 +17,7 @@ const account = {
 
 let menuHeight: number
 let resizeMenu: ResizeObserverCallback
+const anchors: HTMLElement[] = []
 
 const getMenu = () => document.body.querySelector<HTMLElement>('.action-menu-content')!
 const getTop = () => Number.parseFloat(getMenu().style.top)
@@ -28,9 +29,17 @@ function setViewport(width: number, height: number) {
   window.dispatchEvent(new Event('resize'))
 }
 
+function makeAnchor(rect: DOMRect) {
+  const anchor = document.createElement('button')
+  vi.spyOn(anchor, 'getBoundingClientRect').mockReturnValue(rect)
+  document.body.append(anchor)
+  anchors.push(anchor)
+  return anchor
+}
+const animationFrame = () => new Promise<void>(resolve => requestAnimationFrame(() => resolve()))
 async function mountMenu(anchorRect = new DOMRect(950, 720, 32, 24)) {
   const wrapper = mount(AccountActionMenu, {
-    props: { show: true, account, anchorRect },
+    props: { show: true, account, anchor: makeAnchor(anchorRect) },
     global: { stubs: { Icon: true } }
   })
   await flushPromises()
@@ -56,6 +65,7 @@ describe('AccountActionMenu viewport positioning', () => {
   })
 
   afterEach(() => {
+    for (const anchor of anchors.splice(0)) anchor.remove()
     vi.restoreAllMocks()
     vi.unstubAllGlobals()
   })
@@ -64,7 +74,7 @@ describe('AccountActionMenu viewport positioning', () => {
     await mountMenu()
 
     expect(getTop()).toBe(720 - 305 - 8)
-    expect(getLeft()).toBe(982 - 208)
+    expect(getLeft()).toBe(774)
     expect(getTop() + menuHeight).toBeLessThanOrEqual(window.innerHeight - 8)
     expect(getMenu().textContent).toContain('admin.accounts.recoverState')
   })
@@ -73,7 +83,7 @@ describe('AccountActionMenu viewport positioning', () => {
     await mountMenu(new DOMRect(500, 100, 32, 24))
 
     expect(getTop()).toBe(100 + 24 + 8)
-    expect(getLeft()).toBe(324)
+    expect(getLeft()).toBe(412)
   })
 
   it('centers a mobile menu on its trigger and flips above the last row', async () => {
@@ -98,7 +108,7 @@ describe('AccountActionMenu viewport positioning', () => {
 
     expect(getTop()).toBe(8)
     expect(getLeft()).toBe(8)
-    expect(getMenu().style.maxHeight).toBe('204px')
+    expect(getMenu().style.getPropertyValue('--kreepai-layer-max-height')).toBe('164px')
     expect(getMenu().style.maxWidth).toBe('164px')
     expect(getMenu().classList.contains('overflow-y-auto')).toBe(true)
     expect(getMenu().classList.contains('overscroll-contain')).toBe(true)
@@ -114,19 +124,20 @@ describe('AccountActionMenu viewport positioning', () => {
     await mountMenu()
     menuHeight = 420
     resizeMenu([], {} as ResizeObserver)
-    await flushPromises()
+    await animationFrame()
 
     expect(getTop()).toBe(720 - 420 - 8)
   })
 
   it('repositions and updates size limits after a viewport resize', async () => {
     await mountMenu()
+    vi.mocked(anchors.at(-1)!.getBoundingClientRect).mockReturnValue(new DOMRect(270, 180, 32, 24))
     setViewport(320, 240)
-    await flushPromises()
+    await animationFrame()
 
     expect(getTop()).toBe(8)
-    expect(getLeft()).toBe(104)
-    expect(getMenu().style.maxHeight).toBe('224px')
+    expect(getLeft()).toBe(94)
+    expect(getMenu().style.getPropertyValue('--kreepai-layer-max-height')).toBe('164px')
     expect(getMenu().style.maxWidth).toBe('304px')
   })
 
@@ -134,11 +145,11 @@ describe('AccountActionMenu viewport positioning', () => {
     const wrapper = await mountMenu()
     await wrapper.setProps({ show: false })
     expect(getMenu()).toBeNull()
-    await wrapper.setProps({ show: true, anchorRect: new DOMRect(400, 100, 32, 24) })
+    await wrapper.setProps({ show: true, anchor: makeAnchor(new DOMRect(400, 100, 32, 24)) })
     await flushPromises()
 
     expect(getTop()).toBe(100 + 24 + 8)
-    expect(getLeft()).toBe(224)
+    expect(getLeft()).toBe(312)
   })
 
   it('still closes on Escape and backdrop clicks', async () => {
