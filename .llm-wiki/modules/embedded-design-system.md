@@ -1,6 +1,6 @@
 ---
 title: Kreepai Shared Design System
-updated: 2026-12-01
+updated: 2026-12-02
 sources:
   - frontend/src/components/icons/
   - frontend/public/licenses/sf-symbols.txt
@@ -35,7 +35,7 @@ The adapter defines the four first-design-system font roles (Fraunces / Source H
 
 ## Covered responsibility boundaries
 
-- Shared buttons: 32px desktop / 44px coarse pointer, neutral/default-arc, 8px ordinary blue emphasis, explicit18px highlighted confirmation arcs, red transparent delete, static pressed geometry, visible keyboard focus and original disabled/busy state.
+- Shared buttons: 32px desktop / 44px coarse pointer, neutral/default-arc, 8px ordinary black emphasis, explicit18px highlighted confirmation arcs, red transparent delete, static pressed geometry, visible keyboard focus and original disabled/busy state.
 - Inputs, neutral select triggers and dropdowns, read-only focus, pagination, switch/checkbox state, shared status badges, dialogs, toasts and inline 16px DotMatrix waiting.
 - Neutral 18px first-level cards at 250 gray and white nested cards. Account table wrappers are transparent layout, not an extra module depth; account cards stay gray. Original long-value badges and usage logic are not removed.
 - Account action row keeps original callbacks/confirmations while adopting shared geometry and delete semantics.
@@ -50,11 +50,13 @@ Semantic Chinese comments mark the template and CSS boundaries. All generated st
 
 The application maps the current `kreeper-first-design-system` foundations/buttons/forms/content contracts at canonical repository revision `6af6feee2e29a89aa91cc9e9ab8f13986ebe5148`, reviewed together with the live uncommitted scrollbar/source-reference changes. This is an application adaptation rather than a byte-for-byte copy of the showcase package. User direction to apply the updated design system supersedes the retired400ms inset/inner-light and square-checkbox decisions; ordinary modal fade-scale and original API/business boundaries remain app-specific.
 
-- `kreepai.css` owns Apple info/accent0088FF, success34C759, warningFF8D28, dangerFF383C and inactive8E8E93. Shared state/information badges retain raw semantic foregrounds and15% mixing against the application surface. Tailwind primary, portal feedback, inline notices, loaders and the copied calendar accent stay aligned.
-- Ordinary/arc actions use a white surface and neutral gray hover with fixed1px ring. Ordinary emphasis keeps8px corners and blue84%/white16% highlight with1→2px ring. Explicit highlight/confirmation arcs keep18px corners and fixed1px ring. Shared color/ring feedback is300ms ease; the retired pseudo-element inset layer is removed. Delete/revoke remains transparent red; full-access grant confirmation is a blue highlighted risk confirmation. Existing modal motion and refresh400/800ms rotation are separate contracts.
-- Native checkbox/radio inputs draw16px circles,6px white dots and200ms internal scaling. Checkbox mixed remains an8×2px bar. Native name/value, multiple selection, deselection, indeterminate, disabled, labels and Space remain intact; reduced motion cancels scale/transition and forced colors restores native appearance. The controls retain the existing application theme and do not introduce HeroUI/React dependencies.
+- `kreepai.css` owns Apple info/accent0088FF, success34C759, warningFF8D28, dangerFF383C and inactive8E8E93. Shared state/information badges retain raw semantic foregrounds and15% mixing against the application surface. Tailwind primary and the original accent stay available to existing SVG, charts, semantic colours and app-specific content. Control fills and focus use separate tokens; native dark mode uses a light neutral focus indicator.
+- Secondary and cancel actions stay transparent with a gray hover surface. Ordinary emphasis is black/white with 8px corners; high-emphasis confirmation arcs remain 18px and use the same black fill. Both keep a 1px ring through 300ms ease feedback and separate keyboard focus. Only `btn-primary btn-emphasis-blue` explicitly opts into the non-arc blue fill with its original expanding ring; at most one may be used per page, and no AI route is assigned one automatically. Red transparent delete/revoke and modal/refresh behavior are unchanged.
+- Native checkbox/radio inputs draw16px circles,6px white dots and200ms internal scaling. Checkbox mixed remains an8×2px bar. Native name/value, multiple selection, deselection, indeterminate, disabled, labels and Space remain intact; reduced motion cancels scale/transition and forced colors restores native appearance. Selected, mixed and enabled controls use black; the existing application theme and widget/ARIA behavior are unchanged. No new HeroUI/React dependencies.
 - DataTable draws a continuousF2F2F7 header band,8/12/12 inner spacing and18px wrapper corners; its existing ResizeObserver tracks the real header height. Data surfaces alternate against white/FAFAFA carriers; row hover keeps the same surface, sticky columns keep1px separators and original sorting/selection/virtualization. The pure TablePageLayout wrapper introduces no extra card depth. Native dark mode retains slate surfaces and a separate dark header token.
-- Connected copy fields keep one32px row/44px coarse-pointer row,18px outer corners and square seams; copy hover only changes color and fixed1px border, without primary expansion or inset light. MCP endpoint uses this shared field with the original clipboard handler. Refresh uses the updated transparent/accent surface with original request gating and rotation.
+- Connected copy fields keep one32px row/44px coarse-pointer row,18px outer corners and square seams; black copy surface, hover only changes color and fixed1px border, without primary expansion or inset light. MCP endpoint uses this shared field with the original clipboard handler. Refresh uses the updated transparent/accent surface with original request gating and rotation.
+
+The shared CSS also normalizes focused input/selector borders, active page controls, and legacy solid blue utility surfaces on buttons and button-shaped white-label links. Calendar controls map the neutral colour in the existing per-widget CSS adaptation, not in the vendored CSS prefix or React code. No Host stylesheet, SVG component, asset, or renderer changes; the app's existing topbar/side rail Fill colours and brand data continue to use their original tokens.
 
 The review also checked the current scrollbar centering/mobile-gutter and submenu ownership against the app's existing implementation; those already match the relevant behavior. Showcase-only GoldenAssetCard/Roboto/AntV specimens are not inserted into product flows. Existing AWS-category charts retain their explicit chart contract. Functional artwork follows the user's explicit SF Symbols decision described below; source and distributable notices retain its separate artwork/wrapper terms.
 

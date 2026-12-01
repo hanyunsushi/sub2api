@@ -11,7 +11,14 @@
   --text: oklch(21% 0 0);
   --text-2: oklch(37% 0 0);
   --text-3: oklch(55.6% 0 0);
+  /* 卡片 SVG / 区分-状态牌：保留既有图标、品牌和状态色，不参与控件面着色。 */
   --accent: #0088ff;
+  /* 强调按钮 / 填写框：中性控件与原有蓝色 SVG 使用不同变量。 */
+  --kreepai-control-ink: #000;
+  --kreepai-control-focus: var(--kreepai-control-ink);
+  --kreepai-control-hover: color-mix(in srgb, var(--kreepai-control-ink) 84%, white);
+  --kreepai-blue-emphasis: #0088ff;
+  --kreepai-blue-emphasis-hover: color-mix(in srgb, var(--kreepai-blue-emphasis) 84%, white);
   --info: #0088ff;
   --success: #34c759;
   --warn: #ff8d28;
@@ -23,7 +30,6 @@
   --button-hover-easing: ease;
   --table-header-surface: #f2f2f7;
   --table-body-surface: var(--card);
-  --accent-button-hover: color-mix(in srgb, var(--accent) 84%, white);
   --ff-heading: 'Fraunces', 'Source Han Serif SC', serif;
   --ff-body: 'Inter', 'Resource Han Rounded CN', sans-serif;
   --ff-mono: 'Courier Prime', ui-monospace, Menlo, Consolas, monospace;
@@ -32,6 +38,7 @@
   color: var(--text);
   background: var(--bg);
   color-scheme: light;
+  accent-color: var(--kreepai-control-ink);
   min-width: 0;
 }
 :root.kreepai-design-system button, :root.kreepai-design-system input, :root.kreepai-design-system textarea, :root.kreepai-design-system select { font-family: var(--ff-body); }
@@ -41,11 +48,13 @@
 :root.kreepai-design-system h3 { font-size: 18px; line-height: 22px; }
 /* 数字展示：仅数值、代码和明确的原等宽节点使用等宽；单位和说明仍为正文。 */
 :root.kreepai-design-system .font-mono, :root.kreepai-design-system code, :root.kreepai-design-system pre, :root.kreepai-design-system .stat-value { font-family: var(--ff-mono); font-variant-numeric: tabular-nums; }
-:root.kreepai-design-system ::selection { background: rgba(0,136,255,.2); color: inherit; }
+:root.kreepai-design-system ::selection { background: rgba(0,0,0,.16); color: inherit; }
 /* 项目超链接：保留原 href、router 与可访问名称。 */
-:root.kreepai-design-system a.project-link { color: var(--accent); }
-:root.kreepai-design-system a.project-link:is(:hover, :focus-visible) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-:root.kreepai-design-system :where(button, a, input, textarea, select, [tabindex]):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:root.kreepai-design-system a:where(.project-link, .text-primary-500, .text-primary-600, .text-primary-700, .text-blue-500, .text-blue-600):not(:has(svg)) { color: var(--kreepai-control-focus); }
+:root.kreepai-design-system a:where(.project-link, .text-primary-500, .text-primary-600, .text-primary-700, .text-blue-500, .text-blue-600):not(:has(svg)):is(:hover, :focus-visible) { color: var(--kreepai-control-focus); text-decoration: underline; text-underline-offset: 3px; }
+:root.kreepai-design-system :where(button, a, input, textarea, select, summary, [tabindex]):focus-visible { outline: 2px solid var(--kreepai-control-focus); outline-offset: 2px; }
+/* 填写框 / 普通按钮：遗留 Tailwind focus ring 只换色，不改变原焦点宽度与偏移。 */
+:root.kreepai-design-system :where(button, a, input, textarea, select, [tabindex]):focus { --tw-ring-color: color-mix(in srgb, var(--kreepai-control-focus) 40%, transparent); }
 
 /* 纯文本按钮 / 强调按钮：共用几何与300ms反馈。 */
 :root.kreepai-design-system :is(.btn, .kreepai-confirm-cancel, .kreepai-confirm-primary) {
@@ -68,30 +77,60 @@
 @media (prefers-reduced-motion: reduce) {
   :root.kreepai-design-system :is(.btn-secondary, .kreepai-confirm-cancel, .btn-text) { transition: none; }
 }
-/* 强调按钮：8px角、蓝色提亮与1→2px外ring；高亮确认18px角保持固定1px圈。 */
-:root.kreepai-design-system :is(.btn-primary, .btn-success, .btn-warning, .kreepai-confirm-primary) { color: #fff; background: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-:root.kreepai-design-system :is(.btn-primary, .btn-success):not(:disabled):is(:hover, :active, :focus-visible) { color: #fff; background: var(--accent-button-hover); box-shadow: 0 0 0 2px var(--accent-button-hover); }
+/* 强调按钮 / 高亮弧边按钮：默认黑底白字，保留8px/18px和1px固定外环。 */
+:root.kreepai-design-system :is(.btn-primary, .btn-success, .btn-highlight-arc, .btn-warning, .kreepai-confirm-primary) {
+  color: #fff; background: var(--kreepai-control-ink); box-shadow: 0 0 0 1px var(--kreepai-control-ink);
+}
 :root.kreepai-design-system :is(.btn-highlight-arc, .btn-warning, .kreepai-confirm-primary) { border-radius: 18px; }
-:root.kreepai-design-system :is(.btn-highlight-arc, .btn-warning, .kreepai-confirm-primary):not(:disabled):is(:hover, :active, :focus-visible) { color: #fff; background: var(--accent-button-hover); box-shadow: 0 0 0 1px var(--accent-button-hover); }
+:root.kreepai-design-system :is(.btn-primary, .btn-success, .btn-highlight-arc, .btn-warning, .kreepai-confirm-primary):not(:disabled, [aria-disabled=true]):is(:active, :focus-visible) {
+  background: var(--kreepai-control-hover); box-shadow: 0 0 0 1px var(--kreepai-control-hover);
+}
+@media (hover: hover) {
+  :root.kreepai-design-system :is(.btn-primary, .btn-success, .btn-highlight-arc, .btn-warning, .kreepai-confirm-primary):not(:disabled, [aria-disabled=true]):hover {
+    background: var(--kreepai-control-hover); box-shadow: 0 0 0 1px var(--kreepai-control-hover);
+  }
+}
+/* 强调按钮：只有显式选用的非弧边蓝底款用蓝；每页最多一个，不自动把任何入口染蓝。 */
+:root.kreepai-design-system .btn-primary.btn-emphasis-blue:where(:not(.btn-highlight-arc, .btn-arc)) {
+  background: var(--kreepai-blue-emphasis); box-shadow: 0 0 0 1px var(--kreepai-blue-emphasis);
+}
+:root.kreepai-design-system .btn-primary.btn-emphasis-blue:where(:not(.btn-highlight-arc, .btn-arc)):not(:disabled, [aria-disabled=true]):is(:active, :focus-visible) {
+  background: var(--kreepai-blue-emphasis-hover); box-shadow: 0 0 0 2px var(--kreepai-blue-emphasis-hover);
+}
+@media (hover: hover) {
+  :root.kreepai-design-system .btn-primary.btn-emphasis-blue:where(:not(.btn-highlight-arc, .btn-arc)):not(:disabled, [aria-disabled=true]):hover {
+    background: var(--kreepai-blue-emphasis-hover); box-shadow: 0 0 0 2px var(--kreepai-blue-emphasis-hover);
+  }
+}
+/* 普通按钮 / 切换开关：旧工具类仅在按钮表面兼容。图标前景、品牌牌和图表节点不匹配。 */
+:root.kreepai-design-system :where(button, a.inline-flex.text-white):is(.bg-primary-400, .bg-primary-500, .bg-primary-600, .bg-primary-700, .bg-blue-500, .bg-blue-600, .bg-blue-700):where(:not(.btn, .kreepai-confirm-primary)) {
+  background-color: var(--kreepai-control-ink);
+  --tw-shadow-color: rgb(0 0 0 / .2);
+}
+:root.kreepai-design-system :where(button):is(.bg-primary-500, .bg-primary-600):where(.border-primary-500, .border-primary-600) { border-color: var(--kreepai-control-ink); }
+:root.kreepai-design-system :where(button, a.inline-flex.text-white):is(.bg-primary-500, .bg-primary-600, .bg-primary-700, .bg-blue-500, .bg-blue-600, .bg-blue-700):where(:not(.btn, .kreepai-confirm-primary, [role=switch], .rounded-full:not(.text-white))):not(:disabled, [aria-disabled=true]):active { background-color: var(--kreepai-control-hover); }
+@media (hover: hover) {
+  :root.kreepai-design-system :where(button, a.inline-flex.text-white):is(.bg-primary-500, .bg-primary-600, .bg-primary-700, .bg-blue-500, .bg-blue-600, .bg-blue-700):where(:not(.btn, .kreepai-confirm-primary, [role=switch], .rounded-full:not(.text-white))):not(:disabled, [aria-disabled=true]):hover { background-color: var(--kreepai-control-hover); }
+}
 /* 删除按钮：不可逆删除/吊销保留红字透明底；非删除风险使用高亮确认。 */
 :root.kreepai-design-system .btn-danger { border-radius: 18px; color: var(--danger); background: transparent; box-shadow: none; }
 :root.kreepai-design-system .btn-danger:not(:disabled):is(:hover, :focus-visible) { color: var(--danger); background: rgba(46,51,56,.09); box-shadow: none; }
 :root.kreepai-design-system .btn-danger:not(:disabled):active { background: rgba(46,51,56,.13); }
 :root.kreepai-design-system .btn:is(:hover, :active, :focus) { transform: none; background-image: none; }
 :root.kreepai-design-system .btn:focus:not(:focus-visible) { outline: none; }
-:root.kreepai-design-system .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:root.kreepai-design-system .btn:focus-visible { outline: 2px solid var(--kreepai-control-focus); outline-offset: 2px; }
 :root.kreepai-design-system button:disabled { cursor: not-allowed; opacity: .5; transform: none; }
 :root.kreepai-design-system .btn.btn-icon { width: var(--button-height); min-width: var(--button-height); height: var(--button-height); padding: 0; flex-shrink: 0; }
 :root.kreepai-design-system .btn.btn-icon > svg { flex-shrink: 0; }
 
-/* 填写框：蓝色内边线，无外扩光晕；选择器展开保持中性。 */
+/* 填写框：中性内边线，无外扩光晕；选择器展开保持中性。 */
 :root.kreepai-design-system .input, :root.kreepai-design-system .select-trigger, :root.kreepai-design-system .select-search-input {
   font-size: 14px; line-height: 20px; min-height: 34px; max-width: 100%;
   border-radius: 18px; border: 1px solid #d1cfc5;
   background: var(--bg); color: var(--text); box-shadow: none;
   transition: border-color .25s, box-shadow .25s;
 }
-:root.kreepai-design-system .input:focus { border-color: var(--accent); outline: none; box-shadow: inset 0 0 0 1px var(--accent); }
+:root.kreepai-design-system .input:focus, :root.kreepai-design-system .select-search-input:focus { border-color: var(--kreepai-control-focus); outline: none; box-shadow: inset 0 0 0 1px var(--kreepai-control-focus); }
 :root.kreepai-design-system .input[readonly]:focus { border-color: #d1cfc5; box-shadow: none; }
 :root.kreepai-design-system .input-error, :root.kreepai-design-system .input-error:focus { border-color: var(--danger); }
 :root.kreepai-design-system .input-label { color: var(--text-2); font-weight: 560; }
@@ -164,16 +203,16 @@
 @media (hover: hover) {
   :root.kreepai-design-system .kreepai-pagination button:not([aria-current=page], :disabled):hover { background: var(--card-hover); color: var(--text-2); }
 }
-:root.kreepai-design-system .kreepai-pagination [aria-current=page] { background: var(--accent); color: #fff; border-color: var(--accent); }
-:root.kreepai-design-system .kreepai-pagination [aria-current=page]:is(:hover, :focus) { background: var(--accent-button-hover); color: #fff; }
+:root.kreepai-design-system .kreepai-pagination [aria-current=page] { background: var(--kreepai-control-ink); color: #fff; border-color: var(--kreepai-control-ink); }
+:root.kreepai-design-system .kreepai-pagination [aria-current=page]:is(:hover, :focus) { background: var(--kreepai-control-hover); color: #fff; }
 /* 切换开关：40×23轨道与17px滑块；复用原生button布尔模型和可访问名称。 */
 :root.kreepai-design-system .kreepai-switch { width: 40px; height: 23px; border: 3px solid transparent; box-shadow: none; }
 :root.kreepai-design-system .kreepai-switch > span { width: 17px; height: 17px; transition: transform .5s cubic-bezier(.68,-.55,.265,1.55); }
 :root.kreepai-design-system .kreepai-switch[aria-checked=true] > span { transform: translateX(17px); }
 :root.kreepai-design-system .kreepai-switch[aria-checked=false] > span { transform: translateX(0); }
 /* 复选框 / 单选框：保留原生选择和键盘模型，鼠标不产生外晕。 */
-:root.kreepai-design-system input[type=checkbox] { border-radius: 4px; accent-color: var(--accent); box-shadow: none; }
-:root.kreepai-design-system input[type=radio] { accent-color: var(--accent); }
+:root.kreepai-design-system input[type=checkbox] { border-radius: 4px; accent-color: var(--kreepai-control-ink); box-shadow: none; }
+:root.kreepai-design-system input[type=radio] { accent-color: var(--kreepai-control-ink); }
 
 /* 提示信息 / 浮层：表单、焦点陷阱和确认回调保留原组件；浮层独立在应用overlay根。 */
 :root.kreepai-design-system .modal-overlay, :root.kreepai-design-system .dialog-overlay { border-radius: 0; }
@@ -278,7 +317,7 @@
 :root.kreepai-design-system .kreepai-auth-mode-nav a { position: relative; padding: 0 0 10px; color: var(--text-3); font-size: 14px; text-decoration: none; }
 :root.kreepai-design-system .kreepai-auth-mode-nav a::after { position: absolute; inset: auto 0 -1px; height: 2px; content: ''; background: transparent; }
 :root.kreepai-design-system .kreepai-auth-mode-nav a:is(:hover, :focus-visible, .active) { color: var(--text); }
-:root.kreepai-design-system .kreepai-auth-mode-nav a.active::after { background: var(--accent); }
+:root.kreepai-design-system .kreepai-auth-mode-nav a.active::after { background: var(--kreepai-control-ink); }
 
 /* 顶栏 / 普通按钮 / 数字展示：独立站和Console复用32px/12px触发器与数字字体；外层几何由各自Shell负责。 */
 .kreepai-original-header { position: static; display: contents; background: transparent; border: 0; backdrop-filter: none; }
@@ -357,7 +396,7 @@
 :root.kreepai-design-system .sidebar-section-title { margin: 4px 0; padding: 3px 12px; text-transform: none; letter-spacing: 0; font: 400 12px/18px var(--ff-body); color: var(--text-3); }
 :root.kreepai-design-system .kreepai-sidebar-filter { margin: 20px 16px 0; }
 :root.kreepai-design-system .kreepai-sidebar-filter input { width: 100%; height: 34px; min-width: 0; border: 1px solid var(--border); border-radius: 8px; padding: 0 12px; background: var(--bg); font: 400 14px/20px var(--ff-body); color: var(--text); }
-:root.kreepai-design-system .kreepai-sidebar-filter input:focus { outline: none; border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+:root.kreepai-design-system .kreepai-sidebar-filter input:focus { outline: none; border-color: var(--kreepai-control-focus); box-shadow: inset 0 0 0 1px var(--kreepai-control-focus); }
 
 /* 顶栏：独立站原内容使用共享玻璃和控件，Console外层仍归Host。 */
 :root.kreepai-design-system { --topbar-surface: linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.5) 42%,rgba(252,252,252,.93) 100%); --topbar-backdrop-filter: blur(22px) saturate(1.5); }
@@ -388,7 +427,8 @@
 }
 :root.kreepai-design-system input:is([type=checkbox],[type=radio])::before { content: ''; position: absolute; inset: 1px; border-radius: inherit; background: var(--bg); transform: scale(1); transition: transform .2s ease-out, background-color .2s ease-out; }
 :root.kreepai-design-system input:is([type=checkbox],[type=radio]):not(:disabled):not(:checked):not(:indeterminate):hover::before { background: var(--card-hover); }
-:root.kreepai-design-system input:is([type=checkbox],[type=radio]):is(:checked,:indeterminate) { background: var(--accent); }
+:root.kreepai-design-system input:is([type=checkbox],[type=radio]):is(:checked,:indeterminate) { background: var(--kreepai-control-ink); }
+:root.kreepai-design-system input:is([type=checkbox],[type=radio]):is(:checked,:indeterminate):not(:disabled):active { background: var(--kreepai-control-hover); }
 :root.kreepai-design-system input:is([type=checkbox],[type=radio]):checked::before { background: #fff; transform: scale(.4286); }
 :root.kreepai-design-system input[type=checkbox]:indeterminate::before { inset: 7px 4px; border-radius: 1px; background: #fff; transform: none; }
 :root.kreepai-design-system input:is([type=checkbox],[type=radio]):not(:disabled):active { transform: scale(.95); }
@@ -396,7 +436,7 @@
 :root.kreepai-design-system input:is([type=checkbox],[type=radio]):disabled { opacity: .5; cursor: not-allowed; }
 :root.kreepai-design-system input:is([type=checkbox],[type=radio]):disabled:not(:checked):not(:indeterminate),
 :root.kreepai-design-system input:is([type=checkbox],[type=radio]):disabled:not(:checked):not(:indeterminate)::before { background: var(--card-hover); }
-:root.kreepai-design-system input:is([type=checkbox],[type=radio]):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:root.kreepai-design-system input:is([type=checkbox],[type=radio]):focus-visible { outline: 2px solid var(--kreepai-control-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   :root.kreepai-design-system input:is([type=checkbox],[type=radio]), :root.kreepai-design-system input:is([type=checkbox],[type=radio])::before { transition: none; }
   :root.kreepai-design-system input:is([type=checkbox],[type=radio]):not(:disabled):active { transform: none; }
@@ -452,8 +492,8 @@
 /* 复制栏：32/44px相连几何、外18px内直角；复制专用固定1px边线，无扩圈和内光。 */
 :root.kreepai-design-system .kreepai-copy-field { display: flex; align-items: stretch; min-width: 0; width: 100%; isolation: isolate; --copy-field-height: 32px; }
 :root.kreepai-design-system .kreepai-copy-field > .input[readonly] { flex: 1 1 0; min-width: 0; height: var(--copy-field-height); min-height: var(--copy-field-height); border-radius: 18px 0 0 18px; border-right: 0; padding-block: 5px; transition: none; }
-:root.kreepai-design-system .kreepai-copy-field > .btn { position: relative; z-index: 1; flex-shrink: 0; min-height: var(--copy-field-height); height: var(--copy-field-height); padding-block: 5px; border: 1px solid var(--accent); border-radius: 0 18px 18px 0; box-shadow: none; transition: background-color .3s ease, border-color .3s ease, color .3s ease; }
-:root.kreepai-design-system .kreepai-copy-field > .btn:not(:disabled):is(:hover,:active,:focus-visible) { background: var(--accent-button-hover); border-color: var(--accent-button-hover); box-shadow: none; }
+:root.kreepai-design-system .kreepai-copy-field > .btn { position: relative; z-index: 1; flex-shrink: 0; min-height: var(--copy-field-height); height: var(--copy-field-height); padding-block: 5px; border: 1px solid var(--kreepai-control-ink); border-radius: 0 18px 18px 0; color: #fff; background: var(--kreepai-control-ink); box-shadow: none; transition: background-color .3s ease, border-color .3s ease, color .3s ease; }
+:root.kreepai-design-system .kreepai-copy-field > .btn:not(:disabled):is(:hover,:active,:focus-visible) { background: var(--kreepai-control-hover); border-color: var(--kreepai-control-hover); box-shadow: none; }
 :root.kreepai-design-system .kreepai-copy-field > .btn:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
 @media (pointer: coarse) { :root.kreepai-design-system .kreepai-copy-field { --copy-field-height: 44px; } }
 /* 复选框：长权限名称与标识分行，点击标签切换原input；触摸保持44px命中。 */
@@ -467,7 +507,7 @@
 }
 
 /* 展示信息模块：延续AI原有深色偏好，沿用原深色中性值；不作为第一设计系统新增全局主题。 */
-:root.kreepai-design-system.dark { --text-button-fg: var(--text); --bg: #020617; --table-header-surface: #1e293b; --card: #0f172a; --card-hover: #1e293b; --border: #334155; --border-strong: #475569; --text: #f1f5f9; --text-2: #cbd5e1; --text-3: #94a3b8; --topbar-surface: linear-gradient(180deg,rgba(15,23,42,.78),rgba(15,23,42,.96)); color-scheme: dark; }
+:root.kreepai-design-system.dark { --kreepai-control-focus: #e2e8f0; --text-button-fg: var(--text); --bg: #020617; --table-header-surface: #1e293b; --card: #0f172a; --card-hover: #1e293b; --border: #334155; --border-strong: #475569; --text: #f1f5f9; --text-2: #cbd5e1; --text-3: #94a3b8; --topbar-surface: linear-gradient(180deg,rgba(15,23,42,.78),rgba(15,23,42,.96)); color-scheme: dark; }
 /* 填写框：文本框与选择器共享垂直几何；错误/禁用保留真实语义。 */
 :root.kreepai-design-system .select-trigger { padding-block: 6px; }
 :root.kreepai-design-system .select-trigger-error { border-color: var(--danger); }
@@ -506,7 +546,7 @@
 :root.kreepai-design-system .select-trigger-error:is(:hover,:focus,.select-trigger-open) { border-color: var(--danger); box-shadow: none; }
 :root.kreepai-design-system .input:is(.input-error,[aria-invalid=true]):focus { border-color: var(--danger); box-shadow: inset 0 0 0 1px var(--danger); }
 /* 分页：活动页按下保持同一提亮面与白字，位置不变。 */
-:root.kreepai-design-system .kreepai-pagination [aria-current=page]:active { background: var(--accent-button-hover); color: #fff; border-color: var(--accent-button-hover); transform: none; }
+:root.kreepai-design-system .kreepai-pagination [aria-current=page]:active { background: var(--kreepai-control-hover); color: #fff; border-color: var(--kreepai-control-hover); transform: none; }
 
 /* 展示信息模块 / 滚动边界：表格按实际内容决定滚动，不为空表预留垂直槽。 */
 :root.kreepai-design-system .table-wrapper { scrollbar-gutter: auto; }
@@ -545,7 +585,7 @@
 :root.kreepai-design-system .account-action-menu-items .dropdown-item { width: 100%; display: flex; gap: 8px; font: 400 14px/20px var(--ff-body); color: var(--text); text-align: left; }
 :root.kreepai-design-system .account-action-menu-items .dropdown-item > svg { width: 16px; height: 16px; color: inherit; flex-shrink: 0; }
 /* 切换开关：状态色与40×23/17px几何共用，禁用与键盘焦点由原button保留。 */
-:root.kreepai-design-system .kreepai-switch[aria-checked=true] { background: var(--accent); }
+:root.kreepai-design-system :is(.kreepai-switch, button[role=switch])[aria-checked=true] { background: var(--kreepai-control-ink); }
 :root.kreepai-design-system .kreepai-switch[aria-checked=false] { background: var(--card-hover); }
 /* 顶栏：与 Console 同款标题；页面描述不占第二行。 */
 :root.kreepai-design-system .kreepai-header-title h1 { font: 650 16px/20px var(--ff-body); }

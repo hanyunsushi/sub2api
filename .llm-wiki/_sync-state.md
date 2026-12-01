@@ -1,10 +1,16 @@
 ---
 title: Sub2API Wiki 同步状态
-updated: 2026-11-19
-head_commit: 3a023cbf9cfce0a1c04b6d7fc1fcca442d5730f4
+updated: 2026-12-02
+head_commit: b57db2bb9d0af81b88b8bdab5dfe4fe974477d75
 ---
 
-## 当前范围
+## 当前范围：Kreepai 控件配色（本地）
+
+共享控件、焦点和日历适配都由 [嵌入设计系统](modules/embedded-design-system.md#current-design-system-revision) 维护；原版本、生产入口、发布与恢复记录继续由 [项目权威](../agent.md) 维护。检查了当前基线、暂存与工作树，本轮只变更 Kreepai 的 UI 和视觉契约测试，未改变 Host、生产状态、API 或 SVG。
+
+## 历史同步记录
+
+### 低频页面发布
 
 本轮核对 `_schema.md` 基线至 HEAD、暂存和未暂存变化。业务源码检查点为 5acb68f5f；本轮注册邮箱黑名单编辑器和低频前端路由/运维监控表面的设计系统对齐已提交为 5acb68f5f518f9ea49923de4c2512cdacbc699d3，并完成独立应用和 Console Kreepai MFE 发布。实现责任和验证边界已同步到 `modules/embedded-design-system.md` 与项目权威文档。
 

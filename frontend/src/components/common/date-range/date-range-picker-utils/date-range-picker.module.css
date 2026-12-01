@@ -236,8 +236,10 @@
   --duration-fast: 160ms;
   --duration-considered: 240ms;
   --ease-standard: cubic-bezier(.22,1,.36,1);
-  --accent-strong: var(--accent-button-hover, #298fff);
-  --accent-subtle: rgba(0,136,255,.12);
+  /* 日期范围选择器：只中性化日期选中、范围带和确认，原 SVG 与动画来源不变。 */
+  --accent: var(--kreepai-control-ink, #000);
+  --accent-strong: var(--kreepai-control-hover, #292929);
+  --accent-subtle: rgba(0,0,0,.12);
   --accent-foreground: #fff;
   max-width: 100%;
 }
@@ -249,7 +251,7 @@
 /* 日期范围选择器 / 键盘焦点：保留源尺寸和点击状态，焦点在面板内可见。 */
 .root .trigger:focus-visible, .root .preset:focus-visible, .root .navButton:focus-visible,
 .root .day:focus-visible, .root .ghost:focus-visible, .root .primary:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--kreepai-control-focus, var(--accent));
   outline-offset: -3px;
 }
 .root .primary:focus-visible { outline-color: #fff; }
