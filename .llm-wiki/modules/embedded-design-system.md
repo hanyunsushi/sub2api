@@ -48,6 +48,8 @@ Semantic Chinese comments mark the template and CSS boundaries. All generated st
 
 ## Page controls
 
+Released on 2026-12-04 from `46cc7b773` on standalone and Console. [Release receipt](/Users/hinaw/console-kreeper/.llm-wiki/guides/console-20261204-kreepai-controls-release.json)
+
 Account setup, group copying, settings, consent, email templates, audit filters and redemption history use the shared anchored Select. Region headers and disabled entries are skipped during keyboard navigation. Home and End move to the first and last enabled options when the list has focus. In the search field they move the text cursor. The access-key policy editor uses labeled checkboxes for group IDs and platforms, retaining the typed arrays and fieldset disabling.
 
 ## Current design-system revision
