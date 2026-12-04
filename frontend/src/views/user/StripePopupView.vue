@@ -13,11 +13,10 @@
 
       <!-- Error -->
       <div v-if="error" class="space-y-3">
-        <!-- 提示信息 / 警告信息：支付失败使用共享危险提示，provider 色只用于金额和关闭动作。 -->
+        <!-- 支付失败使用共享危险提示，金额保留支付渠道颜色。 -->
         <InfoNotice tone="danger">{{ error }}</InfoNotice>
         <button
-          class="w-full text-sm underline dark:text-blue-400 dark:hover:text-blue-300"
-          :style="{ color: methodColor }"
+          class="btn-text w-full text-sm underline"
           @click="closeWindow"
         >
           {{ t('common.close') }}
@@ -29,8 +28,7 @@
         <div class="text-5xl text-green-600 dark:text-green-400">✓</div>
         <p class="text-sm text-gray-500 dark:text-slate-400">{{ t('payment.result.success') }}</p>
         <button
-          class="text-sm underline dark:text-blue-400 dark:hover:text-blue-300"
-          :style="{ color: methodColor }"
+          class="btn-text text-sm underline"
           @click="closeWindow"
         >
           {{ t('common.close') }}

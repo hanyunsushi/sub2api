@@ -18,6 +18,15 @@ function mountEditor(rows: OpenCodeGoProtocolRule[], platform = 'command_code', 
   })
 }
 
+async function selectProtocol(wrapper: ReturnType<typeof mount>, index: number, value: string) {
+  const trigger = wrapper.get('[data-testid="opencode-go-protocol-select-' + index + '"] .select-trigger')
+  if (trigger.attributes('aria-expanded') !== 'true') await trigger.trigger('click')
+  const option = document.body.querySelector<HTMLElement>('[data-option-value="' + value + '"]')
+  expect(option).not.toBeNull()
+  option!.click()
+  await wrapper.vm.$nextTick()
+}
+
 describe('OpenCodeGoProtocolRulesEditor protocol sets', () => {
   it('toggles additional protocols in protocol order', async () => {
     const rows: OpenCodeGoProtocolRule[] = [{ pattern: 'gpt-*', protocol: 'anthropic' }]
@@ -44,13 +53,13 @@ describe('OpenCodeGoProtocolRulesEditor protocol sets', () => {
     ]
     const wrapper = mountEditor(rows)
 
-    await wrapper.get('[data-testid="opencode-go-protocol-select-0"]').setValue('chat_completions')
+    await selectProtocol(wrapper, 0, 'chat_completions')
     expect(rows[0]).toEqual({ pattern: 'gpt-*', protocol: 'chat_completions', extraProtocols: ['responses'] })
 
-    await wrapper.get('[data-testid="opencode-go-protocol-select-0"]').setValue('anthropic')
+    await selectProtocol(wrapper, 0, 'anthropic')
     expect(rows[0]).toEqual({ pattern: 'gpt-*', protocol: 'anthropic', extraProtocols: ['responses'] })
 
-    await wrapper.get('[data-testid="opencode-go-protocol-select-1"]').setValue('responses')
+    await selectProtocol(wrapper, 1, 'responses')
     expect(rows[1]).toEqual({ pattern: 'grok-*', protocol: 'responses' })
   })
 

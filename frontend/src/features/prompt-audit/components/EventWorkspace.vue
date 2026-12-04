@@ -18,22 +18,11 @@
     <form class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5" @submit.prevent="applyFilters">
       <label class="text-xs text-gray-600 dark:text-dark-200">
         <span>{{ t('admin.promptAudit.events.decision') }}</span>
-        <select v-model="localFilters.decision" class="input mt-1 w-full" :aria-label="t('admin.promptAudit.events.decision')" @change="filtersChanged">
-          <option value="">{{ t('common.all') }}</option>
-          <option value="pass">{{ t('admin.promptAudit.decisions.pass') }}</option>
-          <option value="flag">{{ t('admin.promptAudit.decisions.flag') }}</option>
-          <option value="critical">{{ t('admin.promptAudit.decisions.critical') }}</option>
-        </select>
+        <Select v-model="localFilters.decision" class="mt-1 w-full" :aria-label="t('admin.promptAudit.events.decision')" :options="decisionOptions" @change="filtersChanged" />
       </label>
       <label class="text-xs text-gray-600 dark:text-dark-200">
         <span>{{ t('admin.promptAudit.events.risk') }}</span>
-        <select v-model="localFilters.risk_level" class="input mt-1 w-full" :aria-label="t('admin.promptAudit.events.risk')" @change="filtersChanged">
-          <option value="">{{ t('common.all') }}</option>
-          <option value="low">{{ t('admin.promptAudit.riskLevels.low') }}</option>
-          <option value="medium">{{ t('admin.promptAudit.riskLevels.medium') }}</option>
-          <option value="high">{{ t('admin.promptAudit.riskLevels.high') }}</option>
-          <option value="critical">{{ t('admin.promptAudit.riskLevels.critical') }}</option>
-        </select>
+        <Select v-model="localFilters.risk_level" class="mt-1 w-full" :aria-label="t('admin.promptAudit.events.risk')" :options="riskOptions" @change="filtersChanged" />
       </label>
       <FilterInput v-model="localFilters.endpoint" :label="t('admin.promptAudit.events.endpoint')" @change="filtersChanged" />
       <FilterInput v-model="localFilters.group_id" :label="t('admin.promptAudit.events.groupId')" type="number" @change="filtersChanged" />
@@ -99,6 +88,7 @@
 
 <script setup lang="ts">
 import DateRangeFields from '@/components/common/DateRangeFields.vue'
+import Select from '@/components/common/Select.vue'
 import { computed, defineComponent, h, reactive, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import Pagination from '@/components/common/Pagination.vue'
@@ -124,6 +114,19 @@ const { t, locale } = useI18n()
 const localFilters = reactive<PromptEventFilters>(cloneData(props.filters))
 watch(() => props.filters, (value) => Object.assign(localFilters, cloneData(value)), { deep: true })
 const allSelected = computed(() => props.events.length > 0 && props.events.every((event) => props.selectedIds.includes(event.id)))
+const decisionOptions = computed(() => [
+  { value: '', label: t('common.all') },
+  { value: 'pass', label: t('admin.promptAudit.decisions.pass') },
+  { value: 'flag', label: t('admin.promptAudit.decisions.flag') },
+  { value: 'critical', label: t('admin.promptAudit.decisions.critical') },
+])
+const riskOptions = computed(() => [
+  { value: '', label: t('common.all') },
+  { value: 'low', label: t('admin.promptAudit.riskLevels.low') },
+  { value: 'medium', label: t('admin.promptAudit.riskLevels.medium') },
+  { value: 'high', label: t('admin.promptAudit.riskLevels.high') },
+  { value: 'critical', label: t('admin.promptAudit.riskLevels.critical') },
+])
 
 const FilterInput = defineComponent({
   props: { modelValue: { type: String, required: true }, label: { type: String, required: true }, type: { type: String, default: 'text' } },

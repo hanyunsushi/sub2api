@@ -1,6 +1,6 @@
 ---
 title: Kreepai Shared Design System
-updated: 2026-12-02
+updated: 2026-12-04
 sources:
   - frontend/src/components/icons/
   - frontend/public/licenses/sf-symbols.txt
@@ -45,6 +45,10 @@ The adapter defines the four first-design-system font roles (Fraunces / Source H
 - User dashboard summary cards, recent usage rows and quick actions use the same neutral icon frame, monospaced numeric role, white nested surface and gray hover surface. Existing route actions, conditional batch-image entry, chart aggregation and usage data remain with their original owners.
 
 Semantic Chinese comments mark the template and CSS boundaries. All generated stylesheet rules remain under the Kreepai native CSS scope; explicit root-plus-boundary specificity overrides upstream component-scoped styles without changing Host styles. The scope is not a JavaScript or security sandbox. The embedded layout is light, matching the current Host; the native dark preference retains the application’s existing slate tokens as an explicit local compatibility treatment, rather than a new global design-system theme.
+
+## Page controls
+
+Account setup, group copying, settings, consent, email templates, audit filters and redemption history use the shared anchored Select. Region headers and disabled entries are skipped during keyboard navigation. Home and End move to the first and last enabled options when the list has focus. In the search field they move the text cursor. The access-key policy editor uses labeled checkboxes for group IDs and platforms, retaining the typed arrays and fieldset disabling.
 
 ## Current design-system revision
 

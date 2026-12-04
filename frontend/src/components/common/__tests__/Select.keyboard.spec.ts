@@ -52,4 +52,28 @@ describe('Select keyboard focus', () => {
     await press('Enter')
     expect(wrapper.emitted('update:modelValue')).toEqual([['beta']])
   })
+
+  it('skips group headings and supports Home/End navigation', async () => {
+    wrapper = mount(Select, {
+      attachTo: document.body,
+      props: {
+        modelValue: null,
+        searchable: false,
+        options: [
+          { value: 'group-a', label: 'Group A', kind: 'group' },
+          { value: 'alpha', label: 'Alpha' },
+          { value: 'group-b', label: 'Group B', kind: 'group' },
+          { value: 'beta', label: 'Beta' },
+        ],
+      },
+    })
+    wrapper.get<HTMLButtonElement>('button').element.focus()
+    await press('ArrowDown')
+    expect(document.querySelector('[role="listbox"]')?.getAttribute('aria-activedescendant')).toContain('-option-1')
+    await press('End')
+    expect(document.querySelector('[role="listbox"]')?.getAttribute('aria-activedescendant')).toContain('-option-3')
+    await press('Home')
+    await press('Enter')
+    expect(wrapper.emitted('update:modelValue')).toEqual([['alpha']])
+  })
 })

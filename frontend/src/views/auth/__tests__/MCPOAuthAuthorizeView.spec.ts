@@ -36,6 +36,13 @@ function render() {
   mounted.push(wrapper)
   return wrapper
 }
+async function choose(wrapper: ReturnType<typeof mount>, id: string, value: string) {
+  await wrapper.get(`#${id}`).trigger('click')
+  const option = document.body.querySelector<HTMLElement>(`[role="option"][data-option-value="${value}"]`)
+  expect(option).not.toBeNull()
+  option!.click()
+  await flushPromises()
+}
 beforeEach(() => {
   vi.clearAllMocks()
   auth.isAdmin = false
@@ -60,7 +67,10 @@ describe('MCP OAuth consent', () => {
     expect(wrapper.text()).toContain('mcp.untrustedApplicationHint')
     expect(authorize).not.toHaveBeenCalled()
     expect(assign).not.toHaveBeenCalled()
-    expect(wrapper.find('#mcp-consent-scope option[value="admin"]').exists()).toBe(false)
+    await wrapper.get('#mcp-consent-scope').trigger('click')
+    expect(document.querySelector('[role="option"][data-option-value="user"]')).not.toBeNull()
+    expect(document.querySelector('[role="option"][data-option-value="admin"]')).toBeNull()
+    await wrapper.get('#mcp-consent-scope').trigger('click')
     await wrapper.get('form').trigger('submit')
     await flushPromises()
     expect(authorize).toHaveBeenCalledWith({ authorization: request, approved: true, scope: 'user', read_only: true })
@@ -140,9 +150,9 @@ describe('MCP OAuth consent', () => {
     authorize.mockRejectedValueOnce({ reason: 'STEP_UP_REQUIRED' }).mockResolvedValueOnce({ redirect_url: redirectURL })
     const wrapper = render()
     await flushPromises()
-    expect((wrapper.get('#mcp-consent-scope').element as HTMLSelectElement).value).toBe('user')
-    await wrapper.get('#mcp-consent-scope').setValue('admin')
-    await wrapper.get('#mcp-consent-permissions').setValue('false')
+    expect(wrapper.get('#mcp-consent-scope').text()).toContain('mcp.userScope')
+    await choose(wrapper, 'mcp-consent-scope', 'admin')
+    await choose(wrapper, 'mcp-consent-permissions', 'false')
     await wrapper.get('form').trigger('submit')
     await flushPromises()
     expect(authorize).toHaveBeenCalledTimes(1)
@@ -159,11 +169,11 @@ describe('MCP OAuth consent', () => {
     const wrapper = render()
     await flushPromises()
     expect(wrapper.find('[data-testid="admin-write-hint"]').exists()).toBe(false)
-    await wrapper.get('#mcp-consent-permissions').setValue('false')
+    await choose(wrapper, 'mcp-consent-permissions', 'false')
     expect(wrapper.find('[data-testid="admin-write-hint"]').exists()).toBe(false)
-    await wrapper.get('#mcp-consent-scope').setValue('admin')
+    await choose(wrapper, 'mcp-consent-scope', 'admin')
     expect(wrapper.get('[data-testid="admin-write-hint"]').text()).toBe('mcp.adminWriteHint')
-    await wrapper.get('#mcp-consent-permissions').setValue('true')
+    await choose(wrapper, 'mcp-consent-permissions', 'true')
     expect(wrapper.find('[data-testid="admin-write-hint"]').exists()).toBe(false)
   })
 
@@ -172,7 +182,7 @@ describe('MCP OAuth consent', () => {
     authorize.mockRejectedValue({ reason: 'STEP_UP_REQUIRED' })
     const wrapper = render()
     await flushPromises()
-    await wrapper.get('#mcp-consent-scope').setValue('admin')
+    await choose(wrapper, 'mcp-consent-scope', 'admin')
     await wrapper.get('form').trigger('submit')
     await flushPromises()
     await wrapper.get('[data-testid="step-up-cancel"]').trigger('click')

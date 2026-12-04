@@ -55,39 +55,25 @@
             <label class="input-label" for="email-template-event">
               {{ t("admin.settings.emailTemplates.event") }}
             </label>
-            <select
+            <!-- 选择下拉菜单：模板事件使用共享自定义浮层，保留原加载禁用条件。 -->
+            <Select
               id="email-template-event"
               v-model="selectedEvent"
-              class="input"
+              :options="eventSelectOptions"
               :disabled="loadingTemplate || eventOptions.length === 0"
-            >
-              <option
-                v-for="option in eventOptions"
-                :key="option.value"
-                :value="option.value"
-              >
-                {{ formatEventOptionLabel(option) }}
-              </option>
-            </select>
+            />
           </div>
           <div>
             <label class="input-label" for="email-template-locale">
               {{ t("admin.settings.emailTemplates.locale") }}
             </label>
-            <select
+            <!-- 选择下拉菜单：语言选择沿用同一定位与键盘语义。 -->
+            <Select
               id="email-template-locale"
               v-model="selectedLocale"
-              class="input"
+              :options="localeSelectOptions"
               :disabled="loadingTemplate || localeOptions.length === 0"
-            >
-              <option
-                v-for="localeOption in localeOptions"
-                :key="localeOption"
-                :value="localeOption"
-              >
-                {{ formatLocale(localeOption) }}
-              </option>
-            </select>
+            />
           </div>
         </div>
 
@@ -178,7 +164,7 @@
                   v-for="placeholder in placeholderList"
                   :key="placeholder"
                   type="button"
-                  class="btn btn-secondary rounded-full border border-gray-200 bg-white px-3 py-1 font-mono text-xs text-gray-700 transition-colors hover:border-primary-300 hover:text-primary-600 dark:border-dark-600 dark:bg-dark-700 dark:text-gray-200 dark:hover:border-primary-500 dark:hover:text-primary-300"
+                  class="btn btn-secondary px-3 py-1 font-mono text-xs transition-colors"
                   @click="copyPlaceholder(placeholder)"
                 >
                   {{ placeholder }}
@@ -231,6 +217,7 @@
 
 <script setup lang="ts">
 import LoadingSpinner from "@/components/common/LoadingSpinner.vue";
+import Select from "@/components/common/Select.vue";
 import { computed, onMounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { adminAPI } from "@/api";
@@ -320,6 +307,14 @@ const previewing = ref(false);
 const restoring = ref(false);
 const eventOptions = ref<EmailTemplateOption[]>([]);
 const localeOptions = ref<string[]>([]);
+const eventSelectOptions = computed(() => eventOptions.value.map((option) => ({
+  value: option.value,
+  label: formatEventOptionLabel(option),
+})));
+const localeSelectOptions = computed(() => localeOptions.value.map((value) => ({
+  value,
+  label: formatLocale(value),
+})));
 const selectedEvent = ref("");
 const selectedLocale = ref("");
 const subject = ref("");

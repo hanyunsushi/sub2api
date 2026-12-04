@@ -179,7 +179,7 @@
           <span class="text-xs text-amber-600 dark:text-amber-400">{{ t('admin.groups.unsavedChanges') }}</span>
           <button
             type="button"
-            class="text-xs font-medium text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300"
+            class="btn-text text-xs font-medium"
             @click="handleCancel"
           >
             {{ t('admin.groups.revertChanges') }}

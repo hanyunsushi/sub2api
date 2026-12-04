@@ -7,9 +7,10 @@
       @click="toggle"
       :disabled="disabled"
       :aria-expanded="isOpen"
-      :aria-haspopup="true"
+      aria-haspopup="listbox"
+      :aria-controls="isOpen ? instanceId : undefined"
       :id="id"
-      :aria-label="ariaLabel ?? 'Select option'"
+      :aria-label="ariaLabel"
       :aria-describedby="ariaDescribedby"
       :aria-invalid="error ? true : undefined"
       :class="[
@@ -55,8 +56,10 @@
           class="select-dropdown-portal"
           :class="[instanceId]"
           v-floating-panel="{ anchor: triggerRef, matchWidth: true, minWidth: 200, dismiss: () => (isOpen = false), ready: focusOptions }"
+          :id="instanceId"
           role="listbox"
           tabindex="-1"
+          :aria-activedescendant="focusedIndex >= 0 ? `${instanceId}-option-${focusedIndex}` : undefined"
           @click.stop
           @mousedown.stop
           @keydown="onDropdownKeyDown"
@@ -81,6 +84,8 @@
             <div
               v-for="(option, index) in filteredOptions"
               :key="`${typeof getOptionValue(option)}:${String(getOptionValue(option) ?? '')}`"
+              :id="`${instanceId}-option-${index}`"
+              :data-option-value="String(getOptionValue(option) ?? '')"
               role="option"
               :aria-selected="isSelected(option)"
               :aria-disabled="isOptionDisabled(option)"
@@ -228,7 +233,7 @@ const getOptionLabel = (option: any): string => {
 
 const isOptionDisabled = (option: any): boolean => {
   if (typeof option === 'object' && option !== null) {
-    return !!option.disabled
+    return option.kind === 'group' || !!option.disabled
   }
   return false
 }
@@ -312,7 +317,7 @@ watch(filteredOptions, () => {
 })
 
 const handleOptionMouseEnter = (option: any, index: number) => {
-  if (isOptionDisabled(option) || isGroupHeaderOption(option)) return
+  if (isOptionDisabled(option)) return
   focusedIndex.value = index
 }
 
@@ -405,6 +410,7 @@ const onTriggerKeyDown = (event: KeyboardEvent) => {
 
 const onDropdownKeyDown = (e: KeyboardEvent) => {
   if (e.isComposing) return
+  if (e.target === searchInputRef.value && (e.key === 'Home' || e.key === 'End')) return
   switch (e.key) {
     case 'ArrowDown':
       e.preventDefault()
@@ -430,6 +436,16 @@ const onDropdownKeyDown = (e: KeyboardEvent) => {
       break
     case 'Tab':
       isOpen.value = false
+      break
+    case 'Home':
+      e.preventDefault()
+      focusedIndex.value = findNextEnabledIndex(0)
+      if (focusedIndex.value >= 0) scrollToFocused()
+      break
+    case 'End':
+      e.preventDefault()
+      focusedIndex.value = findPrevEnabledIndex(filteredOptions.value.length - 1)
+      if (focusedIndex.value >= 0) scrollToFocused()
       break
   }
 }
@@ -575,8 +591,8 @@ onUnmounted(() => {
 }
 
 .select-dropdown-portal .select-option-selected {
-  @apply bg-primary-50 dark:bg-primary-900/20;
-  @apply text-primary-700 dark:text-primary-300;
+  background: var(--card-hover, #f0f0f0);
+  color: var(--text, #151515);
 }
 
 .select-dropdown-portal .select-option-focused {

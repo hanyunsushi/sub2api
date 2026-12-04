@@ -61,3 +61,8 @@ export const VERTEX_LOCATION_OPTIONS = [
     ]
   }
 ] as const
+
+export const vertexLocationSelectOptions = VERTEX_LOCATION_OPTIONS.flatMap(group => [
+  { kind: 'group', value: `group:${group.label}`, label: group.label },
+  ...group.options,
+])

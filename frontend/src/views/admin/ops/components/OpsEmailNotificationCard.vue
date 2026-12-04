@@ -299,7 +299,7 @@ onMounted(() => {
                 <!-- 删除按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
                 <button
                   type="button"
-                  class="btn btn-danger text-blue-700/80 hover:text-blue-900 dark:text-blue-300"
+                  class="btn btn-danger"
                   @click="removeRecipient('alert', email)"
                 >
                   ×
@@ -365,7 +365,7 @@ onMounted(() => {
                 <!-- 删除按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
                 <button
                   type="button"
-                  class="btn btn-danger text-blue-700/80 hover:text-blue-900 dark:text-blue-300"
+                  class="btn btn-danger"
                   @click="removeRecipient('report', email)"
                 >
                   ×

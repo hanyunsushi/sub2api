@@ -79,7 +79,7 @@
         <label class="input-label !mb-0">{{ t('admin.channelMonitor.advanced.bodyJson') }}</label>
         <button
           type="button"
-          class="text-xs text-primary-600 hover:underline disabled:cursor-not-allowed disabled:text-gray-400 disabled:no-underline dark:text-primary-400"
+          class="btn-text text-xs hover:underline disabled:cursor-not-allowed disabled:text-gray-400 disabled:no-underline"
           :disabled="!bodyText.trim()"
           @click="formatBody"
         >

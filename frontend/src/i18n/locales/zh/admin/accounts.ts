@@ -299,6 +299,7 @@ export default {
       quotaLimitAmount: '总限额',
       quotaLimitAmountHint: '累计消费上限，不会自动重置。',
       quotaNotify: {
+        unit: '阈值单位',
         alert: '提醒阈值',
         enabled: '启用告警',
         threshold: '告警金额',

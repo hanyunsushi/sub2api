@@ -104,7 +104,7 @@
           <div class="flex gap-2">
             <button
               type="button"
-              class="text-xs text-blue-600 hover:text-blue-700 dark:text-blue-400"
+              class="btn-text text-xs"
               @click="selectAll"
             >{{ t('admin.accounts.crsSelectAll') }}</button>
             <button

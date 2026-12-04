@@ -570,35 +570,13 @@
             </span>
           </div>
           <!-- 分组选择下拉 -->
-          <select
-            class="input"
-            @change="
-              (e) => {
-                const val = Number((e.target as HTMLSelectElement).value);
-                if (
-                  val &&
-                  !createForm.copy_accounts_from_group_ids.includes(val)
-                ) {
-                  createForm.copy_accounts_from_group_ids.push(val);
-                }
-                (e.target as HTMLSelectElement).value = '';
-              }
-            "
-          >
-            <option value="">
-              {{ t("admin.groups.copyAccounts.selectPlaceholder") }}
-            </option>
-            <option
-              v-for="opt in copyAccountsGroupOptions"
-              :key="opt.value"
-              :value="opt.value"
-              :disabled="
-                createForm.copy_accounts_from_group_ids.includes(opt.value)
-              "
-            >
-              {{ opt.label }}
-            </option>
-          </select>
+          <Select
+            :model-value="null"
+            :placeholder="t('admin.groups.copyAccounts.selectPlaceholder')"
+            :aria-label="t('admin.groups.copyAccounts.selectPlaceholder')"
+            :options="copyAccountsGroupOptions"
+            @update:model-value="addCopySource(createForm.copy_accounts_from_group_ids, $event)"
+          />
           <p class="input-hint">{{ t("admin.groups.copyAccounts.hint") }}</p>
         </div>
         <template v-if="!authStore.isSimpleMode">
@@ -2200,35 +2178,13 @@
             </span>
           </div>
           <!-- 分组选择下拉 -->
-          <select
-            class="input"
-            @change="
-              (e) => {
-                const val = Number((e.target as HTMLSelectElement).value);
-                if (
-                  val &&
-                  !editForm.copy_accounts_from_group_ids.includes(val)
-                ) {
-                  editForm.copy_accounts_from_group_ids.push(val);
-                }
-                (e.target as HTMLSelectElement).value = '';
-              }
-            "
-          >
-            <option value="">
-              {{ t("admin.groups.copyAccounts.selectPlaceholder") }}
-            </option>
-            <option
-              v-for="opt in copyAccountsGroupOptionsForEdit"
-              :key="opt.value"
-              :value="opt.value"
-              :disabled="
-                editForm.copy_accounts_from_group_ids.includes(opt.value)
-              "
-            >
-              {{ opt.label }}
-            </option>
-          </select>
+          <Select
+            :model-value="null"
+            :placeholder="t('admin.groups.copyAccounts.selectPlaceholder')"
+            :aria-label="t('admin.groups.copyAccounts.selectPlaceholder')"
+            :options="copyAccountsGroupOptionsForEdit"
+            @update:model-value="addCopySource(editForm.copy_accounts_from_group_ids, $event)"
+          />
           <p class="input-hint">
             {{ t("admin.groups.copyAccounts.hintEdit") }}
           </p>
@@ -4714,6 +4670,10 @@ const invalidRequestFallbackOptionsForEdit = computed(() => {
 const canCopyAccountsFromGroup = (targetPlatform: GroupPlatform, sourcePlatform: GroupPlatform) =>
   targetPlatform === "composite" || sourcePlatform === targetPlatform;
 
+function addCopySource(selected: number[], value: unknown) {
+  if (typeof value === "number" && value > 0 && !selected.includes(value)) selected.push(value);
+}
+
 const copyAccountsGroupLabel = (g: AdminGroup) => {
   const count = g.account_count || 0;
   const platform = t("admin.groups.platforms." + g.platform, platformLabel(g.platform));
@@ -4730,6 +4690,7 @@ const copyAccountsGroupOptions = computed(() => {
   return eligibleGroups.map((g) => ({
     value: g.id,
     label: copyAccountsGroupLabel(g),
+    disabled: createForm.copy_accounts_from_group_ids.includes(g.id),
   }));
 });
 
@@ -4745,6 +4706,7 @@ const copyAccountsGroupOptionsForEdit = computed(() => {
   return eligibleGroups.map((g) => ({
     value: g.id,
     label: copyAccountsGroupLabel(g),
+    disabled: editForm.copy_accounts_from_group_ids.includes(g.id),
   }));
 });
 

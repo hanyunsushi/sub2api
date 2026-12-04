@@ -168,7 +168,7 @@
                 <span class="min-w-0 flex-1 break-all font-mono text-sm font-medium text-gray-900 dark:text-white">{{ header.value }}</span>
                 <button
                   type="button"
-                  class="flex-shrink-0 rounded-md px-2 py-1 text-[10px] font-bold text-primary-700 transition-colors hover:bg-primary-50 dark:text-primary-200 dark:hover:bg-dark-700"
+                  class="btn-text btn-text--hover-surface flex-shrink-0 px-2 py-1 text-[10px] font-bold transition-colors"
                   @click="copyReportedHeader(header.name, header.value)"
                 >
                   {{ t('admin.ops.errorDetail.reportedHeaders.copy') }}

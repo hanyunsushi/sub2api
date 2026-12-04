@@ -300,7 +300,7 @@ async function saveAllSettings() {
               >
                 {{ email }}
                 <!-- 删除按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
-                <button type="button" class="btn btn-danger text-blue-700/80 hover:text-blue-900" @click="removeRecipient('alert', email)">×</button>
+                <button type="button" class="btn btn-danger" @click="removeRecipient('alert', email)">×</button>
               </span>
             </div>
             <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
@@ -349,7 +349,7 @@ async function saveAllSettings() {
               >
                 {{ email }}
                 <!-- 删除按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
-                <button type="button" class="btn btn-danger text-blue-700/80 hover:text-blue-900" @click="removeRecipient('report', email)">×</button>
+                <button type="button" class="btn btn-danger" @click="removeRecipient('report', email)">×</button>
               </span>
             </div>
             <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">

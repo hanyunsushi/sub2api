@@ -435,7 +435,7 @@
             <div class="flex items-center gap-2">
               <div class="group relative">
                 <button
-                  class="font-medium text-gray-900 underline decoration-dashed decoration-gray-300 underline-offset-4 transition-colors hover:text-primary-600 dark:text-white dark:decoration-dark-500 dark:hover:text-primary-400"
+                  class="btn-text font-medium underline decoration-dashed decoration-gray-300 underline-offset-4 transition-colors dark:decoration-dark-500"
                   @click="handleBalanceHistory(row)"
                 >
                   ${{ value.toFixed(2) }}

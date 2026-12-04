@@ -63,8 +63,24 @@
         <legend class="px-1 font-semibold">{{ t('adminAccessKeys.ruleLegend', { index: index + 1 }) }}</legend>
         <label class="kreepai-check-option"><input v-model="rule.all_groups" type="checkbox" /><span>{{ t('adminAccessKeys.allGroups') }}</span></label>
         <div class="access-key-fields">
-          <label class="input-label min-w-0">{{ t('adminAccessKeys.groups') }}<select v-model="rule.group_ids" :data-test="`groups-${index}`" multiple :size="4" class="input mt-1" :disabled="rule.all_groups"><option v-for="group in groups" :key="group.id" :value="group.id">{{ group.name }}</option></select></label>
-          <label class="input-label min-w-0">{{ t('adminAccessKeys.platforms') }}<select v-model="rule.platforms" multiple :size="4" class="input mt-1"><option v-for="platform in CONCRETE_PLATFORM_OPTIONS" :key="platform.value" :value="platform.value">{{ platform.label }}</option></select></label>
+          <fieldset class="min-w-0" :disabled="rule.all_groups" :data-test="`groups-${index}`">
+            <legend class="input-label">{{ t('adminAccessKeys.groups') }}</legend>
+            <div class="max-h-36 overflow-y-auto">
+              <label v-for="group in groups" :key="group.id" class="kreepai-check-option">
+                <input v-model="rule.group_ids" type="checkbox" :value="group.id" />
+                <span>{{ group.name }}</span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="min-w-0">
+            <legend class="input-label">{{ t('adminAccessKeys.platforms') }}</legend>
+            <div class="max-h-36 overflow-y-auto">
+              <label v-for="platform in CONCRETE_PLATFORM_OPTIONS" :key="platform.value" class="kreepai-check-option">
+                <input v-model="rule.platforms" type="checkbox" :value="platform.value" />
+                <span>{{ platform.label }}</span>
+              </label>
+            </div>
+          </fieldset>
         </div>
         <label class="kreepai-check-option"><input v-model="rule.include_ungrouped" type="checkbox" /><span>{{ t('adminAccessKeys.includeUngrouped') }}</span></label>
         <div>{{ t('adminAccessKeys.accountTypes') }}<div class="flex flex-wrap gap-x-4"><label v-for="type in accountTypes" :key="type" class="kreepai-check-option"><input v-model="rule.account_types" type="checkbox" :value="type" /><span>{{ type }}</span></label></div></div>

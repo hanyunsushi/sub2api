@@ -215,7 +215,7 @@
           <div class="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              class="text-xs font-medium text-primary-700 hover:text-primary-800 dark:text-primary-300 dark:hover:text-primary-200"
+              class="btn-text text-xs font-medium"
               @click="clearSelectedCodes"
             >
               {{ t('admin.redeem.clearSelection') }}

@@ -16,6 +16,15 @@ vi.mock('vue-i18n', async () => {
   return { ...actual, useI18n: () => ({ locale: { value: 'en' }, t: (key: string, params?: Record<string, unknown>) => key.replace(/\{(\w+)\}/g, (_, token) => String(params?.[token] ?? `{${token}}`)) }) }
 })
 
+async function selectFilter(wrapper: ReturnType<typeof mount>, testId: string, value: string) {
+  const trigger = wrapper.get('[data-test="' + testId + '"] .select-trigger')
+  if (trigger.attributes('aria-expanded') !== 'true') await trigger.trigger('click')
+  const option = document.body.querySelector<HTMLElement>('[data-option-value="' + value + '"]')
+  expect(option).not.toBeNull()
+  option!.click()
+  await wrapper.vm.$nextTick()
+}
+
 const DialogStub = defineComponent({ props: ['show', 'title'], emits: ['close'], template: '<div v-if="show" data-test="dialog"><slot /><slot name="footer" /></div>' })
 const PaginationStub = defineComponent({ props: ['total', 'page', 'pageSize'], emits: ['update:page', 'update:pageSize'], template: '<div data-test="pagination" />' })
 
@@ -139,7 +148,7 @@ describe('Prompt Audit components', () => {
     wrapper.findComponent(RouteSwitch).vm.$emit('update:modelValue', '30d')
     await wrapper.vm.$nextTick()
     expect(wrapper.emitted('criteria-change')?.length).toBeGreaterThan(0)
-    await wrapper.get('[data-test="delete-risk"]').setValue('high')
+    await selectFilter(wrapper, 'delete-risk', 'high')
     await wrapper.get('[data-test="run-delete-preview"]').trigger('click')
     const presetPreview = wrapper.emitted('preview')?.at(-1)?.[0] as PromptEventFilters
     expect(presetPreview.risk_level).toBe('high')
@@ -203,7 +212,7 @@ describe('Prompt Audit components', () => {
     })
     expect(wrapper.findComponent(RouteSwitch).props('modelValue')).toBe('custom')
     expect(wrapper.findComponent(DateRangeFields).props('start')).toBe('2026-07-01T00:00')
-    expect(wrapper.get<HTMLSelectElement>('[data-test="delete-decision"]').element.value).toBe('critical')
+    expect(wrapper.get('[data-test="delete-decision"]').text()).toContain('admin.promptAudit.decisions.critical')
     expect(wrapper.get('[data-test="run-delete-preview"]').attributes()).not.toHaveProperty('disabled')
   })
 
