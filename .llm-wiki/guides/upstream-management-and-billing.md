@@ -1,6 +1,6 @@
 ---
 title: Upstream Management and Billing
-updated: 2026-11-02
+updated: 2026-12-13
 sources:
   - backend/internal/config/config.go
   - backend/internal/server/routes/mcp.go
@@ -10,6 +10,9 @@ sources:
   - backend/internal/server/routes/admin.go
   - backend/ent/schema/group.go
   - backend/migrations/
+  - backend/internal/handler/admin/channel_monitor_handler.go
+  - frontend/src/components/account/EditAccountModal.vue
+  - frontend/src/components/common/HelpTooltip.vue
   - frontend/src/components/admin/settings/AdminAccessKeysSettings.vue
   - frontend/src/views/user/MCPView.vue
   - frontend/src/views/auth/MCPOAuthAuthorizeView.vue
@@ -36,6 +39,7 @@ The enclosing SettingsView tests stub this independently tested child so setting
 
 | Migration | Effect when a deployment runs migrations |
 | --- | --- |
+| `243_ollama_cloud_channel_monitor_provider.sql` | Adds `ollama_cloud` to the provider constraints on monitors and request templates. It does not update rows or reintroduce the retired platform constraints. |
 | `246_enable_gemini_image_generation_groups.sql` | Enables `allow_image_generation` for existing Gemini/Antigravity groups currently set to false |
 | `247_scoped_admin_api_keys.sql` | Creates administrator-key storage and the logical deletion field |
 | `248_group_image_count_billing.sql` | Adds group `image_count_billing`, default false, used by OpenAI/Composite image billing |
@@ -46,6 +50,8 @@ These source migrations do not prove that a production database has applied them
 ## Retained integration boundaries
 
 Account cards, quota windows, logo handling, Heju and other external subscriptions, Console OIDC callbacks and the separate ESM/CSS/Teleport build remain local extensions. The account secondary-filter panel retains its state, labels and regression tests alongside upstream persisted platform/status filters. Ent generation resolves column offsets against the combined schema, including local branding fields.
+
+The monitor create/update API accepts the fork's optional `logo_url` alongside the upstream Ollama Cloud provider. Account editing preserves the logo payload while applying upstream service-tier billing rules and removing OAuth-only reset fields from ineligible accounts. The groups page uses the shared tooltip with a trigger slot; placement and rendering still belong to the fork's floating-panel directive in both builds.
 
 ## See Also
 
