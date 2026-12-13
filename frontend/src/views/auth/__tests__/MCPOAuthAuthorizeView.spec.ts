@@ -53,6 +53,7 @@ beforeEach(() => {
 })
 afterEach(() => {
   mounted.splice(0).forEach(wrapper => wrapper.unmount())
+  document.body.innerHTML = ''
   Object.defineProperty(window, 'location', { configurable: true, value: originalLocation })
 })
 
@@ -75,6 +76,21 @@ describe('MCP OAuth consent', () => {
     await flushPromises()
     expect(authorize).toHaveBeenCalledWith({ authorization: request, approved: true, scope: 'user', read_only: true })
     expect(assign).toHaveBeenCalledWith(redirectURL)
+  })
+
+  it('renders the scope and permission pickers as themed custom dropdown panels', async () => {
+    const wrapper = render()
+    await flushPromises()
+    for (const [id, labels] of [
+      ['mcp-consent-permissions', ['mcp.readOnly', 'mcp.readWrite']],
+      ['mcp-consent-scope', ['mcp.userScope']]
+    ] as const) {
+      const trigger = wrapper.get(`#${id}`)
+      await trigger.trigger('click')
+      const panel = document.getElementById(trigger.attributes('aria-controls'))
+      expect([...panel!.querySelectorAll('[role="option"]')].map(el => el.textContent?.trim())).toEqual(labels)
+      await trigger.trigger('click')
+    }
   })
 
   it('allows an omitted OAuth scope without adding or changing request parameters', async () => {

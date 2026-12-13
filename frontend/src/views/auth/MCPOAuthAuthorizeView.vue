@@ -42,32 +42,12 @@
         <p v-if="authStore.user?.email" class="break-all text-sm text-gray-600 dark:text-gray-300">{{ t('mcp.signedInAs', { email: authStore.user.email }) }}</p>
         <div>
           <label for="mcp-consent-scope" class="input-label">{{ t('mcp.scope') }}</label>
-          <!-- 选择下拉菜单：授权范围使用共享自定义浮层，权限与提交语义保持。 -->
-          <Select
-            id="mcp-consent-scope"
-            v-model="scope"
-            :options="[
-              { value: 'user', label: t('mcp.userScope') },
-              ...(authStore.isAdmin ? [{ value: 'admin', label: t('mcp.adminScope') }] : [])
-            ]"
-            :disabled="submitting"
-            aria-describedby="mcp-scope-hint"
-          />
+          <Select id="mcp-consent-scope" :model-value="scope" :options="scopeOptions" :disabled="submitting" aria-describedby="mcp-scope-hint" @update:model-value="setScope" />
           <p id="mcp-scope-hint" class="mt-2 text-xs text-gray-500 dark:text-gray-400">{{ scope === 'admin' ? t('mcp.adminScopeHint') : t('mcp.userScopeHint') }}</p>
         </div>
         <div>
           <label for="mcp-consent-permissions" class="input-label">{{ t('mcp.permissions') }}</label>
-          <!-- 选择下拉菜单：读写权限保留布尔值，不使用浏览器原生选择弹层。 -->
-          <Select
-            id="mcp-consent-permissions"
-            v-model="readOnly"
-            :options="[
-              { value: true, label: t('mcp.readOnly') },
-              { value: false, label: t('mcp.readWrite') }
-            ]"
-            :disabled="submitting"
-            aria-describedby="mcp-permissions-hint"
-          />
+          <Select id="mcp-consent-permissions" :model-value="readOnly" :options="permissionOptions" :disabled="submitting" aria-describedby="mcp-permissions-hint" @update:model-value="setReadOnly" />
           <p id="mcp-permissions-hint" class="mt-2 text-xs" :class="readOnly ? 'text-gray-500 dark:text-gray-400' : 'text-amber-700 dark:text-amber-400'">{{ readOnly ? t('mcp.readOnlyHint') : t('mcp.readWriteHint') }}</p>
           <p v-if="scope === 'admin' && !readOnly" data-testid="admin-write-hint" class="mt-1 text-xs text-amber-700 dark:text-amber-400">{{ t('mcp.adminWriteHint') }}</p>
         </div>
@@ -110,6 +90,24 @@ const readOnly = ref(true)
 let authorization: MCPAuthorization | null = null
 let generation = 0
 const redirectOrigin = computed(() => consent.value ? new URL(consent.value.redirect_uri).origin : '')
+
+const scopeOptions = computed(() => [
+  { value: 'user', label: t('mcp.userScope') },
+  ...(authStore.isAdmin ? [{ value: 'admin', label: t('mcp.adminScope') }] : [])
+])
+
+const permissionOptions = computed(() => [
+  { value: true, label: t('mcp.readOnly') },
+  { value: false, label: t('mcp.readWrite') }
+])
+
+function setScope(value: string | number | boolean | null): void {
+  scope.value = value === 'admin' ? 'admin' : 'user'
+}
+
+function setReadOnly(value: string | number | boolean | null): void {
+  readOnly.value = value !== false
+}
 
 function errorMessage(error: unknown, fallback: string): string {
   const message = (error as { message?: unknown } | null)?.message

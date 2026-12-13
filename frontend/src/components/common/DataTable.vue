@@ -63,7 +63,7 @@
               </slot>
               <template v-else>{{ column.label }}</template>
             </span>
-            <div :class="[cardLayout ? 'w-full text-left' : 'text-right', 'min-w-0 max-w-full text-sm text-gray-900 dark:text-gray-100']">
+            <div :class="[cardLayout ? 'w-full text-left' : 'text-right', 'min-w-0 max-w-full [overflow-wrap:anywhere] text-sm text-gray-900 dark:text-gray-100']">
               <slot :name="`cell-${column.key}`" :row="row" :value="row[column.key]" :expanded="actionsExpanded">
                 {{ column.formatter ? column.formatter(row[column.key], row) : row[column.key] }}
               </slot>
