@@ -1,11 +1,12 @@
 import { describe, it, expect, vi } from 'vitest'
-import { consoleTopbarActions } from '../console-topbar'
+import { consolePublicLinks, consoleTopbarActions } from '../console-topbar'
 
 const defaults = () => ({ authenticated: false, isAdmin: false, settings: { registration_enabled: true }, docUrl: '', locale: 'zh', switchingLocale: false, path: '/home', publicPage: true, navigate: vi.fn(), openDocument: vi.fn(), switchLocale: vi.fn() })
 
 describe('current application topbar', () => {
   it('keeps registration gating and model plaza return route in original application handlers', () => {
     const options = defaults()
+    expect(consoleTopbarActions(options).some(item => item.variant === 'primary')).toBe(false)
     expect(consoleTopbarActions(options).map(item => item.label)).toEqual(['English', '登录', '注册'])
     consoleTopbarActions(options).find(item => item.key === 'console.register')!.run()
     expect(options.navigate).toHaveBeenCalledWith('/register')
@@ -17,6 +18,14 @@ describe('current application topbar', () => {
     consoleTopbarActions({ ...options, authenticated: true, isAdmin: true }).find(item => item.key === 'console.dashboard')!.run()
     expect(options.navigate).toHaveBeenCalledWith('/admin/dashboard')
     expect(consoleTopbarActions({ ...options, authenticated: true, publicPage: false }).map(item => item.key)).toEqual(['console.language'])
+  })
+  it('keeps the model plaza link on eligible home pages only', () => {
+    const settings = { model_plaza_enabled: true, model_plaza_require_auth: true }
+    const home = { ...defaults(), settings }
+    expect(consolePublicLinks(home).modelPlaza).toBe(false)
+    expect(consolePublicLinks({ ...home, authenticated: true }).modelPlaza).toBe(true)
+    expect(consolePublicLinks({ ...home, authenticated: true, path: '/key-usage' }).modelPlaza).toBe(false)
+    expect(consolePublicLinks({ ...home, authenticated: true, settings: { ...settings, backend_mode_enabled: true } }).modelPlaza).toBe(false)
   })
   it('preserves safe documentation and language handlers', () => {
     const options = { ...defaults(), docUrl: 'https://docs.example.test/' }

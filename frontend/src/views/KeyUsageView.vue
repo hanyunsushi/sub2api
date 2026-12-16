@@ -1,30 +1,28 @@
 <template>
   <!-- 加载反馈：原异步分支共用小型DotMatrix，不改请求、表单与失败反馈。 -->
   <div class="relative flex min-h-screen flex-col bg-white dark:bg-dark-950">
-    <!-- 顶栏：嵌入模式复用宿主顶栏，独立站保留原导航。 -->
+    <!-- 顶栏 / 纯文本按钮：嵌入模式复用宿主顶栏，独立站保留原导航。 -->
     <header v-if="!embedded" class="relative z-20 px-6 py-4">
       <nav class="mx-auto flex max-w-6xl items-center justify-between">
-        <router-link to="/home" class="flex items-center gap-3">
-          <div class="h-10 w-10 overflow-hidden rounded-xl shadow-md">
+        <router-link to="/home" class="flex min-w-0 items-center gap-3">
+          <div class="h-10 shrink-0 w-10 overflow-hidden rounded-xl shadow-md">
             <img :src="siteLogo || '/logo.svg'" alt="Logo" class="h-full w-full object-contain" />
           </div>
-          <span class="text-lg font-semibold tracking-tight text-gray-900 dark:text-white">{{ siteName }}</span>
+          <span class="truncate text-lg font-semibold tracking-tight text-gray-900 dark:text-white">{{ siteName }}</span>
         </router-link>
-        <div class="flex items-center gap-3">
+        <div class="kreepai-header-controls flex items-center">
           <LocaleSwitcher />
           <a
             v-if="docUrl"
             :href="docUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-text rounded-lg p-2"
             :title="t('home.viewDocs')"
           >
             <Icon name="book" size="md" />
           </a>
           <button
             @click="toggleTheme"
-            class="btn-text rounded-lg p-2"
             :title="isDark ? t('home.switchToLight') : t('home.switchToDark')"
           >
             <Icon v-if="isDark" name="sun" size="md" />

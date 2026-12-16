@@ -186,7 +186,7 @@
   justify-content: center !important;
   padding: 8px 16px !important;
   font-size: 13px !important;
-  font-weight: var(--button-font-weight, 400) !important;
+  font-weight: var(--button-font-weight, 500) !important;
   text-shadow: none !important;
   border-radius: 6px !important;
   cursor: pointer !important;
@@ -207,6 +207,7 @@
   box-shadow: 0 0 0 1px var(--kreepai-control-hover, #292929) !important;
 }
 .theme-tour-popover :is(.driver-popover-prev-btn, .driver-popover-close-btn) {
+  --button-font-weight: var(--text-button-font-weight, 400);
   background: transparent !important;
   color: var(--text-button-fg, #000) !important;
   box-shadow: none !important;

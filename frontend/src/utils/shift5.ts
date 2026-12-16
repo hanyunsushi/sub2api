@@ -150,6 +150,8 @@ function collectBlocks(root: HTMLElement) {
   const source = monitorContent || view
   const children = Array.from(source.children).filter(node => {
     if (!(node instanceof HTMLElement) || node.tagName === 'SVG') return false
+    // 顶栏：公开页操作组不参与正文裁切，避免入场时可见按钮短暂无法点击。
+    if (node.tagName === 'HEADER' && node.querySelector('.kreepai-header-controls')) return false
     const style = getComputedStyle(node)
     return style.display !== 'none' && node.offsetWidth > 0 && node.offsetHeight > 0
   })

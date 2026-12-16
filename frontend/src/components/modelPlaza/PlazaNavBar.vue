@@ -1,5 +1,5 @@
 <template>
-  <!-- 顶栏 / 品牌标识：模型广场保留独立导航，但按钮和身份面复用共享几何。 -->
+  <!-- 顶栏 / 纯文本按钮 / 品牌标识：模型广场保留独立导航，但按钮和身份面复用共享几何。 -->
   <header class="sticky top-0 z-30 border-b border-gray-200 bg-white dark:border-dark-700 dark:bg-dark-900">
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
       <!-- 左:站点 logo + 名称 -->
@@ -21,20 +21,14 @@
       </div>
 
       <!-- 右:登录 / 回到后台 -->
-      <RouterLink
-        v-if="isAuthenticated"
-        :to="backTarget"
-        class="btn btn-secondary flex-shrink-0"
-      >
-        {{ t('modelPlaza.nav.backToDashboard') }}
-      </RouterLink>
-      <RouterLink
-        v-else
-        :to="{ path: '/login', query: { redirect: '/model-plaza' } }"
-        class="btn btn-secondary flex-shrink-0"
-      >
-        {{ t('modelPlaza.nav.login') }}
-      </RouterLink>
+      <div class="kreepai-header-controls">
+        <RouterLink v-if="isAuthenticated" :to="backTarget">
+          {{ t('modelPlaza.nav.backToDashboard') }}
+        </RouterLink>
+        <RouterLink v-else :to="{ path: '/login', query: { redirect: '/model-plaza' } }">
+          {{ t('modelPlaza.nav.login') }}
+        </RouterLink>
+      </div>
     </div>
   </header>
 </template>

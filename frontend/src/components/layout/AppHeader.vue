@@ -24,8 +24,8 @@
         </div>
       </div>
 
-      <!-- Right: Announcements + Docs + Language + Subscriptions + Balance + User Dropdown -->
-      <div class="kreepai-header-controls flex min-w-0 items-center gap-1 sm:gap-3">
+      <!-- 顶栏 / 纯文本按钮：仅操作入口共用前景反馈，余额与菜单内容保留各自样式。 -->
+      <div class="kreepai-header-controls flex min-w-0 items-center">
         <!-- Announcement Bell -->
         <AnnouncementBell v-if="user" />
 
@@ -35,7 +35,7 @@
           :href="docUrl"
           target="_blank"
           rel="noopener noreferrer"
-          class="hidden items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:text-dark-400 dark:hover:bg-dark-800 dark:hover:text-white sm:flex"
+          :aria-label="t('nav.docs')"
         >
           <Icon name="book" size="sm" />
           <span class="hidden sm:inline">{{ t('nav.docs') }}</span>
@@ -47,7 +47,6 @@
           :to="{ path: '/model-plaza', query: { embedded: '1' } }"
           :title="t('nav.modelPlaza')"
           :aria-label="t('nav.modelPlaza')"
-          class="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:text-dark-400 dark:hover:bg-dark-800 dark:hover:text-white"
         >
           <Icon name="modelPlaza" size="sm" :filled="route.path === '/model-plaza'" />
           <span class="hidden sm:inline">{{ t('nav.modelPlaza') }}</span>
@@ -109,7 +108,6 @@
           <button
             @pointerdown="dropdownTouchWasOpen = $event.pointerType === 'touch' && dropdownOpen"
             @click="toggleDropdown"
-            class="flex items-center gap-2 rounded-xl p-1.5 transition-colors hover:bg-gray-100 dark:hover:bg-dark-800"
             :aria-label="t('common.userMenu')" :aria-expanded="dropdownOpen" aria-haspopup="menu"
           >
             <div class="flex h-8 w-8 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-primary-500 to-primary-600 text-sm font-medium text-white shadow-sm">

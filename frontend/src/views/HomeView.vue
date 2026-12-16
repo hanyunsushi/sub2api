@@ -18,7 +18,7 @@
     data-testid="compact-home"
     class="flex min-h-screen flex-col bg-gray-50 text-gray-900 dark:bg-dark-950 dark:text-white"
   >
-    <!-- 顶栏：嵌入模式由宿主管理，独立站保留原导航。 -->
+    <!-- 顶栏 / 纯文本按钮：独立站与 Console 共用操作组样式，嵌入时只显示宿主顶栏。 -->
     <header v-if="!embedded" class="border-b border-gray-200 px-4 py-4 sm:px-6 dark:border-dark-800">
       <nav class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 sm:gap-4">
         <div class="flex min-w-0 flex-1 items-center gap-3">
@@ -29,39 +29,35 @@
           />
           <span class="min-w-0 truncate text-base font-semibold">{{ siteName }}</span>
         </div>
-        <div class="flex max-w-full shrink-0 flex-wrap items-center justify-end gap-2">
+        <div class="kreepai-header-controls flex max-w-full flex-wrap items-center justify-end">
           <LocaleSwitcher />
           <a
             v-if="docUrl"
             :href="docUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-text flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
             :title="t('home.viewDocs')"
+            :aria-label="t('home.viewDocs')"
           >
             <Icon name="book" size="md" />
           </a>
           <router-link
             v-if="showModelPlazaEntry"
             to="/model-plaza"
-            class="btn-text flex h-10 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-sm"
             :title="t('nav.modelPlaza')"
+            :aria-label="t('nav.modelPlaza')"
           >
             <SfIcon name="modelPlaza" size="md" />
             <span class="hidden sm:inline">{{ t('nav.modelPlaza') }}</span>
           </router-link>
           <button
-            class="btn-text flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
             :title="isDark ? t('home.switchToLight') : t('home.switchToDark')"
             @click="toggleTheme"
           >
             <Icon v-if="isDark" name="sun" size="md" />
             <Icon v-else name="moon" size="md" />
           </button>
-          <router-link
-            :to="isAuthenticated ? dashboardPath : '/login'"
-            class="btn-text inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg px-4 py-2 text-sm"
-          >
+          <router-link :to="isAuthenticated ? dashboardPath : '/login'">
             {{ isAuthenticated ? t('home.dashboard') : t('home.login') }}
           </router-link>
         </div>
@@ -97,7 +93,7 @@
     class="home-page min-h-screen"
   >
     <!-- Header -->
-    <!-- 顶栏：嵌入模式由宿主管理，独立站保留原导航。 -->
+    <!-- 顶栏 / 纯文本按钮：独立站与 Console 共用操作组样式，嵌入时只显示宿主顶栏。 -->
     <header v-if="!embedded" class="relative z-20 px-6 py-4">
       <nav class="home-navigation mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
         <!-- Logo -->
@@ -108,7 +104,7 @@
         </div>
 
         <!-- Nav Actions -->
-        <div class="flex max-w-full flex-wrap items-center gap-3">
+        <div class="kreepai-header-controls flex max-w-full flex-wrap items-center justify-end">
           <!-- Language Switcher -->
           <LocaleSwitcher />
 
@@ -118,8 +114,8 @@
             :href="docUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-text rounded-lg p-2"
             :title="t('home.viewDocs')"
+            :aria-label="t('home.viewDocs')"
           >
             <Icon name="book" size="md" />
           </a>
@@ -128,8 +124,8 @@
           <router-link
             v-if="showModelPlazaEntry"
             to="/model-plaza"
-            class="btn-text inline-flex items-center gap-1.5 rounded-lg p-2 text-sm"
             :title="t('nav.modelPlaza')"
+            :aria-label="t('nav.modelPlaza')"
           >
             <SfIcon name="modelPlaza" size="md" />
             <span class="hidden sm:inline">{{ t('nav.modelPlaza') }}</span>
@@ -138,7 +134,6 @@
           <!-- Theme Toggle -->
           <button
             @click="toggleTheme"
-            class="btn-text rounded-lg p-2"
             :title="isDark ? t('home.switchToLight') : t('home.switchToDark')"
           >
             <Icon v-if="isDark" name="sun" size="md" />
@@ -149,14 +144,14 @@
           <router-link
             v-if="isAuthenticated"
             :to="dashboardPath"
-            class="btn-text inline-flex items-center gap-1.5 rounded-full py-1 pl-1 pr-2.5"
+            class="kreepai-header-dashboard"
           >
             <span
               class="flex h-5 w-5 items-center justify-center rounded-full bg-primary-500 text-[10px] font-semibold text-white"
             >
               {{ userInitial }}
             </span>
-            <span class="text-xs">{{ t('home.dashboard') }}</span>
+            <span>{{ t('home.dashboard') }}</span>
             <svg
               class="h-3 w-3 text-gray-400"
               fill="none"
@@ -171,11 +166,7 @@
               />
             </svg>
           </router-link>
-          <router-link
-            v-else
-            to="/login"
-            class="btn-text inline-flex items-center rounded-full px-3 py-1 text-xs"
-          >
+          <router-link v-else to="/login">
             {{ t('home.login') }}
           </router-link>
         </div>

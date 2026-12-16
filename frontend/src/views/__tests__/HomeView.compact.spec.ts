@@ -111,6 +111,14 @@ describe('HomeView compact mode', () => {
     expect(wrapper.find('.terminal-container').exists()).toBe(true)
   })
 
+  it.each([true, false])('uses the shared topbar controls in both home layouts (compact=%s)', (compact) => {
+    const wrapper = mountHome({ compact_home_enabled: compact })
+    const actions = wrapper.get('header .kreepai-header-controls')
+    expect(actions.find('[data-testid="locale-switcher"]').exists()).toBe(true)
+    expect(actions.findAllComponents(RouterLinkStub).some(link => link.props('to') === '/login')).toBe(true)
+    expect(actions.find('.btn-primary, .text-xs, .text-sm').exists()).toBe(false)
+  })
+
   it('links unauthenticated visitors to login', () => {
     expect(compactDestination(mountHome({ compact_home_enabled: true }))).toBe('/login')
   })

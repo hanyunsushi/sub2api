@@ -1,7 +1,7 @@
 <template>
   <div class="min-h-screen bg-white text-gray-900 dark:bg-dark-950 dark:text-white">
-    <!-- 顶栏 / 品牌标识：公开文档保留独立登录入口与站点身份，不叠加半透明旧式表面。 -->
-    <header class="border-b border-gray-200 bg-white dark:border-dark-800 dark:bg-dark-900">
+    <!-- 顶栏 / 纯文本按钮 / 品牌标识：公开文档保留独立登录入口与站点身份，不叠加半透明旧式表面。 -->
+    <header v-if="!embedded" class="border-b border-gray-200 bg-white dark:border-dark-800 dark:bg-dark-900">
       <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
         <RouterLink to="/home" class="flex min-w-0 items-center gap-3">
           <template v-if="settings">
@@ -17,12 +17,9 @@
             <span class="h-5 w-28 animate-pulse rounded bg-gray-200 dark:bg-dark-700" aria-hidden="true"></span>
           </template>
         </RouterLink>
-        <RouterLink
-          to="/login"
-          class="btn btn-primary flex-shrink-0"
-        >
-          {{ t('home.login') }}
-        </RouterLink>
+        <div class="kreepai-header-controls">
+          <RouterLink to="/login">{{ t('home.login') }}</RouterLink>
+        </div>
       </div>
     </header>
 
@@ -105,11 +102,14 @@ import Icon from '@/components/icons/Icon.vue'
 import InfoNotice from '@/components/common/InfoNotice.vue'
 import LoadingSpinner from '@/components/common/LoadingSpinner.vue'
 import { getLocale } from '@/i18n'
+import { isMicrofrontend } from '@/runtime/environment'
 import { sanitizeUrl } from '@/utils/url'
 import { useAppStore } from '@/stores/app'
 import type { LoginAgreementDocument } from '@/types'
 import zhAdminCompliance from '../../../../docs/legal/admin-compliance.zh.md?raw'
 import enAdminCompliance from '../../../../docs/legal/admin-compliance.en.md?raw'
+
+const embedded = isMicrofrontend()
 
 type LegalDocumentIcon = 'document' | 'shield' | 'globe' | 'cog'
 

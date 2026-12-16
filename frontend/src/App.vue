@@ -9,6 +9,7 @@ import Toast from '@/components/common/Toast.vue'
 import NavigationProgress from '@/components/common/NavigationProgress.vue'
 import PageScrollbar from '@/components/common/PageScrollbar.vue'
 import AuthLayout from '@/components/layout/AuthLayout.vue'
+import ConsolePublicHeader from '@/components/layout/ConsolePublicHeader.vue'
 import AppSidebar from '@/components/layout/AppSidebar.vue'
 import AdminComplianceDialog from '@/components/admin/AdminComplianceDialog.vue'
 import { resolveRouteDocumentTitle } from '@/router/title'
@@ -189,6 +190,8 @@ onMounted(async () => {
 <template>
   <!-- 多项目路由导航：无头原菜单常驻应用，公开首页也能发布同一权限树。 -->
   <AppSidebar v-if="isMicrofrontend()" headless />
+  <!-- 顶栏：公开路由复用应用语言菜单，后台原顶栏独占同一挂载点。 -->
+  <ConsolePublicHeader v-if="isMicrofrontend()" />
   <NavigationProgress v-if="!embeddedAuthShell" />
   <PageScrollbar v-if="!isMicrofrontend()" />
   <div ref="routeShell" class="kreepai-route-shell" :class="{ 'is-preparing': pageLoading && !pageLoadingTarget?.classList.contains('settings-main') }">

@@ -35,7 +35,7 @@ onBeforeUnmount(() => observer?.disconnect())
 /* 路由切换组件：16/12/4轨道，240ms单面跟随；窄屏只在本控件横向滚动。 */
 .kreepai-route-switch { position: relative; isolation: isolate; display: inline-flex; flex-wrap: nowrap; gap: 0; min-width: 0; max-width: 100%; min-height: 40px; padding: 4px; border: 0; border-radius: 16px; background: var(--card-hover); overflow-x: auto; scrollbar-width: thin; }
 .kreepai-route-switch::before { content: ''; position: absolute; z-index: -1; top: 4px; bottom: 4px; left: 0; width: var(--route-indicator-w, 0px); transform: translateX(var(--route-indicator-x, 4px)); border-radius: 12px; background: var(--card); transition: transform .24s cubic-bezier(.215,.61,.355,1), width .24s cubic-bezier(.215,.61,.355,1); pointer-events: none; }
-.kreepai-route-switch > button { flex: 0 0 auto; min-height: 32px; padding: 6px 14px; border: 0; border-radius: 12px; background: transparent; color: var(--text-2); font: 400 13px/20px var(--ff-body); white-space: nowrap; }
+.kreepai-route-switch > button { flex: 0 0 auto; min-height: 32px; padding: 6px 14px; border: 0; border-radius: 12px; background: transparent; color: var(--text-2); font: var(--button-font-weight, 500) 13px/20px var(--ff-body); white-space: nowrap; }
 .kreepai-route-switch > button.active { color: var(--text); }
 .kreepai-route-switch > button:focus-visible { outline: none; box-shadow: inset 0 0 0 2px rgba(29,39,51,.16); }
 @media (pointer: coarse) { .kreepai-route-switch { min-height: 52px; } .kreepai-route-switch > button { min-height: 44px; } }

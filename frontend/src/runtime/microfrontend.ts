@@ -86,7 +86,9 @@ export async function mount(container: HTMLElement, context: KreepaiMicrofronten
     const switchingLocale = ref(false)
     const headerMounted = ref(false)
     let headerOwner: symbol | null = null
-    const actions = createConsoleActionBridge(() => headerMounted.value ? [] : consoleTopbarActions({
+    const publicHeader = { mounted: Boolean(context.topbarTarget), title: '' }
+    // 顶栏：原控件准备期间也不向宿主发布第二组语言、登录和注册按钮。
+    const actions = createConsoleActionBridge(() => context.topbarTarget ? [] : consoleTopbarActions({
       authenticated: auth.isAuthenticated, isAdmin: auth.isAdmin,
       settings: appStore.cachedPublicSettings, docUrl: appStore.docUrl,
       locale: i18nModule.default.global.locale.value, switchingLocale: switchingLocale.value,
@@ -114,12 +116,13 @@ export async function mount(container: HTMLElement, context: KreepaiMicrofronten
     app.provide(consoleBridgeKey, {
       requestLogout: () => window.dispatchEvent(new CustomEvent('console-session-action', { detail: { project: 'kreepai', key: 'logout' } })),
       topbarTarget: context.topbarTarget,
+      // 顶栏：按照 AppHeader 的实际挂载状态让位，兼容无布局的授权页和 404。
+      get publicTopbarTarget() { return headerMounted.value ? undefined : context.topbarTarget },
       setHeader: (owner, header) => {
         if (disposed || (!header && owner !== headerOwner)) return
         headerOwner = header ? owner : null
         headerMounted.value = header?.mounted ?? false
-        context.onHeader?.(header ?? { mounted: false, title: '' })
-        actions.update()
+        context.onHeader?.(header ?? publicHeader)
       },
       setNavigationReady: value => { if (value) completeNavigation() },
       setNavigation: items => { if (!disposed) { applicationNavigation = items; publishNavigation() } },
@@ -153,6 +156,7 @@ export async function mount(container: HTMLElement, context: KreepaiMicrofronten
       actions.update()
     })
     app.mount(container)
+    if (context.topbarTarget && !headerMounted.value) context.onHeader?.(publicHeader)
     // 多项目路由导航：首次原菜单及功能开关准备完毕再交给Host，避免首页回退成少量入口。
     await navigationPrepared
     if (disposed) throw new Error('Application unmounted while preparing navigation')

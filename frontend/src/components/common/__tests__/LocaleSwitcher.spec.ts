@@ -38,6 +38,22 @@ describe('LocaleSwitcher', () => {
     vi.unstubAllGlobals()
   })
 
+  it('keeps focus on the trigger when the browser does not focus a tapped button', async () => {
+    const wrapper = mount(LocaleSwitcher, { attachTo: document.body, global: { stubs: { Icon: true } } })
+    try {
+      const trigger = wrapper.get('.kreepai-locale-trigger')
+      await trigger.trigger('click')
+      expect(document.activeElement).toBe(trigger.element)
+      expect(trigger.attributes('aria-expanded')).toBe('true')
+      await trigger.trigger('keydown', { key: 'Escape' })
+      expect(wrapper.find('[role=menu]').exists()).toBe(false)
+      expect(document.activeElement).toBe(trigger.element)
+      expect(setLocale).not.toHaveBeenCalled()
+    } finally {
+      wrapper.unmount()
+    }
+  })
+
   // 分组名称等内容由后端按请求语言返回，已加载的数据要靠整页刷新换成新语言
   it('reloads the page after switching to another language', async () => {
     const wrapper = mountSwitcher()

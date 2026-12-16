@@ -34,6 +34,7 @@ export interface ConsoleNavigationItem {
 export interface ConsoleBridge {
   requestLogout?: () => void
   topbarTarget?: HTMLElement
+  readonly publicTopbarTarget?: HTMLElement
   setHeader?: (owner: symbol, header: { mounted: boolean; title: string; ready?: boolean } | null) => void
   setNavigationReady?: (ready: boolean) => void
   setNavigation: (items: ConsoleNavigationItem[]) => void

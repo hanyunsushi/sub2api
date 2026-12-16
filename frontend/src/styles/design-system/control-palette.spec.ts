@@ -21,7 +21,7 @@ describe('shared Kreepai control palette', () => {
     expect(scoped).toMatch(/\.kreepai-header-controls[^{}]*svg:is\(\[data-icon-variant=filled\], \[data-icon-variant=fill\]\)\s*\{\s*color: var\(--accent\)/)
   })
 
-  it('keeps the same body font and normal-weight action labels in both entry points', () => {
+  it('keeps body and text actions regular and other buttons medium in both entry points', () => {
     const faces = read('src/styles/design-system/fonts.css')
     const body = "'Inter', 'IBM Plex Sans SC'"
     expect(css).toContain(`--ff-body: ${body}, sans-serif`)
@@ -36,8 +36,26 @@ describe('shared Kreepai control palette', () => {
       expect(existsSync(resolve('src/styles/design-system', asset))).toBe(true)
     }
     for (const sheet of [css, scopeMicrofrontendCss(css, 'kreepai')]) {
-      expect(sheet).toContain('--button-font-weight: 400;')
+      expect(sheet).toContain('--button-font-weight: 500;')
+      expect(sheet).toContain('--text-button-font-weight: 400;')
+      expect(sheet).toMatch(/:is\(\.btn-secondary, \.btn-text, \.btn-ghost, \.btn-danger, \.kreepai-confirm-cancel\) \{\s*--button-font-weight: var\(--text-button-font-weight\);/)
+      expect(sheet).toMatch(/\.kreepai-pagination button:not\(\[aria-current=page\]\) \{ --button-font-weight: var\(--text-button-font-weight\);/)
       expect(sheet).toMatch(/:where\(button,[^{}]+:where\(span,[^{}]+\{\s*font-weight: var\(--button-font-weight\) !important;/)
+    }
+  })
+
+  it('shares text-only header controls without styling the menu options as triggers', () => {
+    for (const sheet of [css, scopeMicrofrontendCss(css, 'kreepai')]) {
+      const root = postcss.parse(sheet)
+      const rules = root.nodes.flatMap(node => node.type === 'atrule' && node.name === 'scope' ? node.nodes : [node])
+      const triggers = rules.find(rule => rule.type === 'rule' && rule.selector.includes('.kreepai-header-controls > a') && rule.selector.includes('.kreepai-mobile-menu-toggle'))
+      expect(triggers?.toString()).toContain('--button-font-weight: var(--text-button-font-weight)')
+      expect(triggers?.toString()).toContain('background: transparent')
+      expect(triggers?.toString()).toContain('color: var(--text-button-fg, #000)')
+      expect(triggers?.toString()).toContain('transition: color var(--button-hover-duration)')
+      expect(sheet).toContain('font: var(--button-font-weight) 13px/20px var(--ff-body)')
+      expect(sheet).toContain('--header-control-size: 44px')
+      expect(sheet).toContain('.kreepai-header-controls [role=menu] > button[aria-current=true]')
     }
   })
 
