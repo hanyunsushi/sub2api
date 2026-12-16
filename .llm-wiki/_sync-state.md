@@ -1,8 +1,12 @@
 ---
 title: Sub2API Wiki 同步状态
-updated: 2026-12-13
-head_commit: b0794b01e8880540519333745bb2465eff2c4e62
+updated: 2026-12-16
+head_commit: 5488a78ff58b5e960cb26ab8e6a393a66027a39e
 ---
+
+## 两端共用的字体和按钮
+
+独立站和 Console 内嵌版已发布 `61b0d04ae`。中文正文、按钮及紧凑操作组的用法见[嵌入设计系统](modules/embedded-design-system.md#current-design-system-revision)。`5488a78ff` 补齐日历样式对照文件、许可及来源记录。完整归档复测 423 个文件、3,521 项通过。版本、回滚和公网验收归[项目权威](../agent.md)。
 
 ## 上游管理、计费与双端构建
 
