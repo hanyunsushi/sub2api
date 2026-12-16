@@ -1,12 +1,14 @@
 ---
 title: Sub2API Wiki 同步状态
 updated: 2026-12-16
-head_commit: 5488a78ff58b5e960cb26ab8e6a393a66027a39e
+head_commit: 358def3fe45d4ff806f29c464c3954e5b518f447
 ---
 
-## 两端共用的字体和按钮
+## 按钮字重与公共顶栏
 
-独立站和 Console 内嵌版已发布 `61b0d04ae`。中文正文、按钮及紧凑操作组的用法见[嵌入设计系统](modules/embedded-design-system.md#current-design-system-revision)。`5488a78ff` 补齐日历样式对照文件、许可及来源记录。完整归档复测 423 个文件、3,521 项通过。版本、回滚和公网验收归[项目权威](../agent.md)。
+按钮字重由[共享设计系统](modules/embedded-design-system.md#current-design-system-revision)管理。复核了路由切换、引导浮层、顶栏、分页和按钮内部文字的样式作用域。
+
+独立站和 Console 内嵌版均已发布 `358def3fe`。完整归档复测 424 个文件、3,527 项通过。公开页与后台的挂载交接、路由和权限由[微前端适配](modules/console-microfrontend.md#original-navigation-and-header-controls)说明。首页、用量查询、文档与广场的顶栏样式由[嵌入设计系统](modules/embedded-design-system.md#current-design-system-revision)说明。验证范围与线上版本见[项目权威](../agent.md)。保留并行清理文档和 Compose 改动。
 
 ## 上游管理、计费与双端构建
 

@@ -1,12 +1,14 @@
 ---
 title: Console Microfrontend Adapter
-updated: 2026-10-19
+updated: 2026-12-16
 sources:
   - backend/internal/handler/auth_oidc_console.go
   - backend/internal/handler/auth_oidc_oauth.go
   - backend/internal/handler/auth_oidc_console_test.go
   - frontend/src/runtime/
   - frontend/src/router/index.ts
+  - frontend/src/components/layout/ConsolePublicHeader.vue
+  - frontend/src/runtime/console-topbar.ts
   - frontend/src/App.vue
   - frontend/vite.config.ts
   - frontend/scripts/microfrontend-css-scope.mjs
@@ -22,9 +24,9 @@ Native CSS `@scope` contains the build stylesheet. Root typography/tokens can re
 
 The ordinary router keeps Web History. Embedded AppLayout keeps AppHeader mounted and Teleports only its original controls into the Host topbar target. Embedded App mounts the original AppSidebar headlessly outside route-owned layouts: original menu computations run, but its sidebar DOM and global theme initialization do not. Existing public/admin settings, billing-mode labels, custom entries and simple-mode filters provide the Host navigation tree. Independent auth state publishes only username/admin/authenticated descriptors, never tokens. Onboarding autostart remains disabled. The AI-owned [shared visual layer](embedded-design-system.md) supplies the same first-design-system content styles to standalone and Console builds; only integration geometry belongs to runtime.
 
-`console-navigation.ts` supplies original public home, Key usage and model plaza outside AppLayout, respecting backend mode, plaza enablement and authentication requirements; only anonymous-safe leaves carry `public: true`. The Host sidebar shows only home while anonymous and the original permission-filtered business tree while authenticated; public Key usage/model-plaza remain search/title descriptors with `sidebar:false`. The full filtered tree remains available for search and titles. `console-topbar.ts` supplies login/registration according to the real session, current route and registration/backend-mode settings, or a dashboard action on authenticated public pages. Model-plaza login preserves its original return destination. Sanitized documentation and the original two-language switch/reload handler remain topbar controls, with language/book icons rendered by the fixed Host style. The embedded Host theme remains fixed.
+`console-navigation.ts` supplies original public home, Key usage and model plaza outside AppLayout, respecting backend mode, plaza enablement and authentication requirements; only anonymous-safe leaves carry `public: true`. The Host sidebar shows only home while anonymous and the original permission-filtered business tree while authenticated; public Key usage/model-plaza remain search/title descriptors with `sidebar:false`. The full filtered tree remains available for search and titles. `console-topbar.ts` supplies login/registration according to the real session, current route and registration/backend-mode settings, or a dashboard action on authenticated public pages. Model-plaza login preserves its original return destination. The public group uses the sanitized document link, the model plaza link on eligible home pages, and the same language menu as AppHeader. The embedded Host theme remains fixed.
 
-`createConsoleActionBridge` merges application controls with page refresh/create handlers; old-page cleanup cannot clear replacement handlers or application controls, and dispatch respects disabled/loading state. The mount adapter merges real authenticated sidebar menus and republishes when settings/session change. Embedded HomeView, KeyUsageView and ModelPlazaView omit their own public navigation; home/Key usage theme initialization cannot change the Host document theme. Standalone headers/theme behavior and original router guards remain intact.
+`createConsoleActionBridge` merges application controls with page refresh/create handlers; old-page cleanup cannot clear replacement handlers or application controls, and dispatch respects disabled/loading state. The mount adapter merges real authenticated sidebar menus and republishes when settings/session change. Embedded HomeView, KeyUsageView, LegalDocumentView and ModelPlazaView omit their own public navigation; home/Key usage theme initialization cannot change the Host document theme. Standalone headers/theme behavior and original router guards remain intact.
 
 The optional `onPageLayout` callback reports the resolved route's standalone/full-page presentation separately from business content. Public metadata selects `page`; authenticated `model-plaza?embedded=1` keeps AppLayout's `content` mode. The Host retains its navigation and removes only its extra dashboard padding/max-width for full pages. MFE-only `runtime/page-layout.css` maps the existing minimum heights and auth single-column rules to the available `console-page` region. Current page markup, fonts, colors and internal padding/margins remain intact; standalone CSS/builds do not import this adapter stylesheet.
 
@@ -74,6 +76,8 @@ The existing navigation-loading state drives only the right form pane's inert/bu
 The Host renders the published original permission/feature-filtered business tree after this application reports an authenticated session; static groups and nested routes are retained. Confirmed anonymous sessions show only the homepage. The Host preserves the original known menu across page switches and restores only a per-tab display snapshot on reload while this application independently checks its session; topbar/body preparation does not replace navigation with a loading row. Logout immediately removes protected sidebar entries, while explicitly public descriptors remain available to search/title resolution. Login, registration and account actions stay in the topbar. This is a Host presentation change, with no modification to this adapter's existing menu computations, router guards or backend authorization.
 
 ## Original navigation and header controls
+
+When the Host supplies a topbar target, `ConsolePublicHeader` teleports the AI controls to `publicTopbarTarget` while AppHeader is absent. Actual AppHeader ownership takes priority, including the authenticated model plaza. Releasing it restores the public group and clears the custom title so the Host can resolve the route title. Route changes close the language menu. `consolePublicLinks` owns the destination and visibility rules for both renderers. Only hosts without a target receive the fallback action descriptors. This prevents a second language or login button during preparation.
 
 The optional `topbarTarget` and `onHeader({ mounted, title, ready? })` context preserve one Host header. `useConsoleHeader` leaves controls in their original application Vue/router/store context and isolates cleanup by owner symbol. `useConsoleLogout` requests the existing Host session queue; independent operation retains the original logout callback. Original menu icon renderers, sanitized custom SVG, disabled/default-expansion metadata are passed with the existing permission-filtered tree.
 

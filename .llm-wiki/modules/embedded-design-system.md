@@ -9,6 +9,9 @@ sources:
   - frontend/src/styles/design-system/
   - frontend/tailwind.config.js
   - frontend/src/components/layout/AuthLayout.vue
+  - frontend/src/components/layout/ConsolePublicHeader.vue
+  - frontend/src/components/layout/AppHeader.vue
+  - frontend/src/components/common/LocaleSwitcher.vue
   - frontend/src/components/common/
   - frontend/src/styles/design-system/chart-style.ts
   - frontend/src/components/charts/
@@ -56,10 +59,12 @@ Account setup, group copying, settings, consent, email templates, audit filters 
 
 ## Current design-system revision
 
+Public and authenticated topbars use `.kreepai-header-controls` for their action groups. This covers both home layouts, key usage, model plaza and legal documents. Triggers use transparent surfaces, 13px/20px text at weight 400 and 32px height. Narrow screens reduce text insets while coarse pointers keep 44px minimum targets. `LocaleSwitcher` shows the current language code with its original arrow and opens the shared menu. Opening the menu explicitly focuses the trigger for WebKit. Choosing the current language closes it without reloading. Public headers with an action group stay outside the Shift5 body clip so their visible buttons can receive input during page entry. Keep menu items, static balances, avatars and body calls to action separate from trigger styles. See [Console header ownership](console-microfrontend.md#original-navigation-and-header-controls).
+
 Both entry points use the local [button rules](/Users/hinaw/agent-skills/custom/kreeper-first-design-system/references/buttons.md) and [typography rules](/Users/hinaw/agent-skills/custom/kreeper-first-design-system/references/typography.md). The application owns its modal animation, navigation and API contracts.
 
 - `fonts.css` registers the four original IBM Plex Sans SC WOFF2 faces. Tailwind, shared UI and Chart.js use the same body family. The native sidebar caption uses the dedicated six-character brand subset. Both artifacts include the IBM and Resource Han licenses in `public/licenses/`. The existing heading and monospace roles are unchanged.
-- Buttons, labels, tabs and button-shaped links use weight 400. In both themes the secondary, ghost, text, pagination and cancel commands keep a transparent surface. Only foreground color changes over 300ms. Removal and revocation use the shared red foreground. Disabled controls and keyboard focus keep their own feedback. Menus, selected dates, brand imagery, status colors and graphical controls keep their own state styles.
+- Buttons and their labels default to weight 500, including filled actions, active page numbers and view switches. Plain text actions, including topbar triggers, red delete or revoke actions, cancel and inactive page numbers, use body weight 400. In both themes the secondary, ghost, text, pagination and cancel commands keep a transparent surface. Only foreground color changes over 300ms. Removal and revocation use the shared red foreground. Disabled controls and keyboard focus keep their own feedback. Menus, selected dates, brand imagery, status colors and graphical controls keep their own state styles.
 - Apply `.compact-actions` to related row or card actions. The gap and each adjoining text inset are 4px, giving 12px between desktop labels. Touch targets take at least 44×44px and can wrap. Ordinary modal action rows use an 8px column gap. Keep standalone button padding independent of compact groups.
 
 - `kreepai.css` owns Apple info/accent0088FF, success34C759, warningFF8D28, dangerFF383C and inactive8E8E93. Shared state/information badges retain raw semantic foregrounds and15% mixing against the application surface. Tailwind primary and the original accent stay available to existing SVG, charts, semantic colours and app-specific content. Control fills and focus use separate tokens; native dark mode uses a light neutral focus indicator.
