@@ -1,0 +1,25 @@
+{
+  "component": "DateRangePicker",
+  "userSourceSha256": "43ea8d40224cc60f6e74dd21b49b48f8ff5443bf3f165ad5a7e40ba05dfc9883",
+  "upstream": "https://github.com/kuratlielia/arc-library",
+  "upstreamCommit": "b40c8906e8cc55cba920113be856b2e6d964885a",
+  "registry": "https://raw.githubusercontent.com/kuratlielia/arc-library/main/public/r/date-range-picker.json",
+  "license": "MIT",
+  "runtimeChanges": [
+    "Chinese responsibility comments",
+    "stable locators on existing elements"
+  ],
+  "cssChanges": [
+    "scoped design-system token bridge",
+    "numeric font roles",
+    "keyboard focus",
+    "narrow label wrapping",
+    "44px coarse action targets"
+  ],
+  "sourceHashes": {
+    "date-range-picker.tsx": "43ea8d40224cc60f6e74dd21b49b48f8ff5443bf3f165ad5a7e40ba05dfc9883",
+    "LICENSE": "1b73a3fbab233cb995e6e9b6a63d302f91975c74c1629919c8e9820902820dde",
+    "date-range-picker.module.css": "e83b9b26c0bc702dcfe613fe39b3a8cc75e44a5a354f5bca579bd36979e20597",
+    "motion-tokens.ts": "13af43b57ed38e5b72cfc06ff0ccc39b0593721f04840e73532893593cc61491"
+  }
+}
