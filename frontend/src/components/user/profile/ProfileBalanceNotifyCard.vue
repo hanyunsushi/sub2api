@@ -76,10 +76,10 @@
                       {{ t('profile.balanceNotify.verify') }}
                     </button>
                     <span v-if="verifyCountdown > 0" class="text-xs text-gray-400">{{ verifyCountdown }}s</span>
-                    <button v-else @click="sendCodeForSaved(entry.email)" :disabled="sendingSavedCode" class="text-xs text-gray-500 hover:text-gray-700">
+                    <button v-else @click="sendCodeForSaved(entry.email)" :disabled="sendingSavedCode" class="btn-text text-xs">
                       {{ t('profile.balanceNotify.resend') }}
                     </button>
-                    <button @click="verifyingEmail = ''" class="text-xs text-gray-400 hover:text-gray-600">
+                    <button @click="verifyingEmail = ''" class="btn-text text-xs">
                       {{ t('common.cancel') }}
                     </button>
                   </template>
@@ -91,7 +91,7 @@
                   </template>
                 </template>
                 <span v-else class="text-xs text-green-500">{{ t('profile.balanceNotify.verified') }}</span>
-                <button @click="handleRemoveEmail(entry.email)" class="text-red-500 hover:text-red-700 text-xs">
+                <button @click="handleRemoveEmail(entry.email)" class="btn-danger text-xs">
                   {{ t('profile.balanceNotify.removeEmail') }}
                 </button>
               </div>
@@ -107,7 +107,7 @@
                 <button @click="sendCodeFor(idx)" :disabled="pe.sending" class="btn-text text-xs">
                   {{ t('profile.balanceNotify.sendCode') }}
                 </button>
-                <button @click="pendingEmails.splice(idx, 1)" class="text-xs text-red-500 hover:text-red-700 ml-1">
+                <button @click="pendingEmails.splice(idx, 1)" class="btn-danger text-xs ml-1">
                   {{ t('profile.balanceNotify.removeEmail') }}
                 </button>
               </div>
@@ -123,7 +123,7 @@
                   {{ t('profile.balanceNotify.verify') }}
                 </button>
                 <span v-if="pe.countdown > 0" class="text-xs text-gray-400">{{ pe.countdown }}s</span>
-                <button v-else @click="sendCodeFor(idx)" :disabled="pe.sending" class="text-xs text-gray-500 hover:text-gray-700">
+                <button v-else @click="sendCodeFor(idx)" :disabled="pe.sending" class="btn-text text-xs">
                   {{ t('profile.balanceNotify.resend') }}
                 </button>
               </div>

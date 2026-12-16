@@ -95,7 +95,7 @@
       </div>
     </template>
 
-    <button type="button" @click="emit('remove')" class="mt-4 rounded p-0.5 text-gray-400 hover:text-red-500">
+    <button type="button" @click="emit('remove')" class="btn-danger mt-4 rounded p-0.5">
       <Icon name="x" size="sm" />
     </button>
   </div>

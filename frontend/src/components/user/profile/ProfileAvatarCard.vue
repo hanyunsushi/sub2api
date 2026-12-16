@@ -41,7 +41,8 @@
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3">
+        <!-- 纯文本按钮 / 删除按钮：同一记录的操作采用紧凑间距。 -->
+        <div class="compact-actions">
           <label class="btn btn-secondary btn-sm cursor-pointer">
             <input
               data-testid="profile-avatar-file-input"
@@ -66,7 +67,7 @@
           <button
             data-testid="profile-avatar-delete"
             type="button"
-            class="btn btn-secondary btn-sm"
+            class="btn btn-danger btn-sm"
             :disabled="avatarSaving"
             @click="handleAvatarDelete"
           >

@@ -106,7 +106,8 @@
                 </template>
               </p>
             </div>
-            <div class="flex shrink-0 gap-2">
+            <!-- 纯文本按钮 / 删除按钮：同一记录的操作采用紧凑间距。 -->
+            <div class="compact-actions shrink-0">
               <button
                 type="button"
                 class="btn btn-secondary btn-sm"
@@ -117,7 +118,7 @@
               </button>
               <button
                 type="button"
-                class="btn btn-ghost btn-sm text-red-600 hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-950/30"
+                class="btn btn-danger btn-sm"
                 :disabled="busy"
                 @click="deletePasskey(credential)"
               >

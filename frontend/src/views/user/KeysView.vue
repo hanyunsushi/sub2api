@@ -121,7 +121,7 @@
               <!-- 普通按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
               <button
                 @click="copyToClipboard(value, row.id)"
-                class="btn btn-secondary rounded-lg p-1 transition-colors hover:bg-gray-100 dark:hover:bg-dark-700"
+                class="btn btn-secondary rounded-lg p-1"
                 :class="
                   copiedKeyId === row.id
                     ? 'text-green-500'
@@ -160,7 +160,7 @@
               <button
                 :ref="(el) => setGroupButtonRef(row.id, el)"
                 @click="openGroupSelector(row)"
-                class="btn btn-secondary -mx-2 -my-1 flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1 transition-all duration-200 hover:bg-gray-100 dark:hover:bg-dark-700"
+                class="btn btn-secondary -mx-2 -my-1 flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1 transition-all duration-200"
                 :title="t('keys.clickToChangeGroup')"
               >
                 <GroupBadge
@@ -354,7 +354,7 @@
               <button
                 v-if="row.usage_5h > 0 || row.usage_1d > 0 || row.usage_7d > 0"
                 @click.stop="confirmResetRateLimitFromTable(row)"
-                class="btn btn-secondary mt-0.5 inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs text-gray-500 transition-colors hover:bg-gray-100 hover:text-primary-600 dark:hover:bg-dark-700 dark:hover:text-primary-400"
+                class="btn btn-secondary mt-0.5 inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs"
                 :title="t('keys.resetRateLimitUsage')"
               >
                 <Icon name="refresh" size="xs" />
@@ -405,12 +405,13 @@
           </template>
 
           <template #cell-actions="{ row }">
-            <div class="flex items-center gap-1">
+            <!-- 纯文本按钮 / 删除按钮：同一记录的操作采用紧凑间距。 -->
+            <div class="compact-actions">
               <!-- Use Key Button -->
               <!-- 普通按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
               <button
                 @click="openUseKeyModal(row)"
-                class="btn btn-secondary flex flex-col items-center gap-0.5 rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-green-50 hover:text-green-600 dark:hover:bg-green-900/20 dark:hover:text-green-400"
+                class="btn btn-secondary flex flex-col items-center gap-0.5 rounded-lg p-1.5"
               >
                 <Icon name="terminal" size="sm" />
                 <span class="text-xs">{{ t('keys.useKey') }}</span>
@@ -420,21 +421,16 @@
               <button
                 v-if="!publicSettings?.hide_ccs_import_button"
                 @click="importToCcswitch(row)"
-                class="btn btn-secondary flex flex-col items-center gap-0.5 rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-900/20 dark:hover:text-blue-400"
+                class="btn btn-secondary flex flex-col items-center gap-0.5 rounded-lg p-1.5"
               >
                 <Icon name="upload" size="sm" />
                 <span class="text-xs">{{ t('keys.importToCcSwitch') }}</span>
               </button>
               <!-- Toggle Status Button -->
               <!-- 普通按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
-              <button class="btn btn-secondary"
+              <button
                 @click="toggleKeyStatus(row)"
-                :class="[
-                  'flex flex-col items-center gap-0.5 rounded-lg p-1.5 transition-colors',
-                  row.status === 'active'
-                    ? 'text-gray-500 hover:bg-yellow-50 hover:text-yellow-600 dark:hover:bg-yellow-900/20 dark:hover:text-yellow-400'
-                    : 'text-gray-500 hover:bg-green-50 hover:text-green-600 dark:hover:bg-green-900/20 dark:hover:text-green-400'
-                ]"
+                class="btn btn-secondary flex flex-col items-center gap-0.5 rounded-lg p-1.5"
               >
                 <Icon v-if="row.status === 'active'" name="ban" size="sm" />
                 <Icon v-else name="checkCircle" size="sm" />
@@ -444,7 +440,7 @@
               <!-- 普通按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
               <button
                 @click="editKey(row)"
-                class="btn btn-secondary flex flex-col items-center gap-0.5 rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-gray-100 hover:text-primary-600 dark:hover:bg-dark-700 dark:hover:text-primary-400"
+                class="btn btn-secondary flex flex-col items-center gap-0.5 rounded-lg p-1.5"
               >
                 <Icon name="edit" size="sm" />
                 <span class="text-xs">{{ t('common.edit') }}</span>
@@ -453,7 +449,7 @@
               <!-- 删除按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
               <button
                 @click="confirmDelete(row)"
-                class="btn btn-danger flex flex-col items-center gap-0.5 rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20 dark:hover:text-red-400"
+                class="btn btn-danger flex flex-col items-center gap-0.5 rounded-lg p-1.5"
               >
                 <Icon name="trash" size="sm" />
                 <span class="text-xs">{{ t('common.delete') }}</span>

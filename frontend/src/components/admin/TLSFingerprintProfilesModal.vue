@@ -89,17 +89,18 @@
                 <div v-else class="text-xs text-gray-400 dark:text-gray-600">—</div>
               </td>
               <td class="px-3 py-2">
-                <div class="flex items-center gap-1">
+                <!-- 纯文本按钮 / 删除按钮：同一记录的操作采用紧凑间距。 -->
+                <div class="compact-actions">
                   <button
                     @click="handleEdit(profile)"
-                    class="p-1 text-gray-500 hover:text-primary-600 dark:hover:text-primary-400"
+                    class="btn-text p-1"
                     :title="t('common.edit')"
                   >
                     <Icon name="edit" size="sm" />
                   </button>
                   <button
                     @click="handleDelete(profile)"
-                    class="p-1 text-gray-500 hover:text-red-600 dark:hover:text-red-400"
+                    class="btn-danger p-1"
                     :title="t('common.delete')"
                   >
                     <Icon name="trash" size="sm" />

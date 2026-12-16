@@ -37,7 +37,7 @@
   padding: 0 !important;
   max-width: min(440px, 90vw) !important; /* Responsive on small screens */
   color: #1f2937 !important;
-  font-family: ui-sans-serif, system-ui, sans-serif !important;
+  font-family: var(--ff-body, sans-serif) !important;
   overflow: hidden !important;
 }
 
@@ -83,8 +83,6 @@
   align-items: center !important;
   justify-content: center !important;
 }
-.theme-tour-popover .driver-popover-close-btn:hover { background-color: #f3f4f6 !important; color: #4b5563 !important; }
-.dark .theme-tour-popover .driver-popover-close-btn:hover { background-color: #334155 !important; }
 
 /* 4. Body Content */
 .theme-tour-popover .driver-popover-description {
@@ -180,40 +178,41 @@
 }
 
 /* Nav Buttons */
+/* 纯文本按钮 / 强调按钮：引导浮层保留 Driver 的步骤和焦点行为。 */
 .theme-tour-popover button {
+  font-family: var(--ff-body, sans-serif) !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   padding: 8px 16px !important;
   font-size: 13px !important;
-  font-weight: 500 !important;
+  font-weight: var(--button-font-weight, 400) !important;
   text-shadow: none !important;
   border-radius: 6px !important;
   cursor: pointer !important;
-  transition: all 0.2s !important;
-  border: 1px solid transparent !important;
+  transition: color var(--button-hover-duration, .3s) ease, background-color var(--button-hover-duration, .3s) ease !important;
+  border: 0 !important;
   line-height: 1.2 !important;
   white-space: nowrap !important; /* Force no wrap */
 }
 
 .theme-tour-popover .driver-popover-next-btn {
-  background-color: #14b8a6 !important;
-  color: #ffffff !important;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+  background-color: var(--kreepai-control-ink, #000) !important;
+  color: white !important;
+  border-radius: 8px !important;
+  box-shadow: 0 0 0 1px var(--kreepai-control-ink, #000) !important;
 }
-.theme-tour-popover .driver-popover-next-btn:hover { background-color: #0d9488 !important; }
-
-.theme-tour-popover .driver-popover-prev-btn {
-  background-color: white !important;
-  color: #6b7280 !important;
-  border: 1px solid #e5e7eb !important;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+.theme-tour-popover .driver-popover-next-btn:is(:hover, :active, :focus-visible) {
+  background-color: var(--kreepai-control-hover, #292929) !important;
+  box-shadow: 0 0 0 1px var(--kreepai-control-hover, #292929) !important;
 }
-.theme-tour-popover .driver-popover-prev-btn:hover { background-color: #f9fafb !important; color: #374151 !important; }
-.dark .theme-tour-popover .driver-popover-prev-btn {
-  background-color: #1e293b !important;
-  border-color: #475569 !important;
-  color: #9ca3af !important;
+.theme-tour-popover :is(.driver-popover-prev-btn, .driver-popover-close-btn) {
+  background: transparent !important;
+  color: var(--text-button-fg, #000) !important;
+  box-shadow: none !important;
+}
+.theme-tour-popover :is(.driver-popover-prev-btn, .driver-popover-close-btn):is(:hover, :active) {
+  color: var(--text-2, #444) !important;
 }
 
 /* 浮层和反馈：引导提示同样不绘制装饰箭头，原定位和步骤保持。 */

@@ -442,7 +442,7 @@ onMounted(() => {
                   <div class="text-xs font-bold text-gray-900 dark:text-white">
                     {{ t('admin.ops.runtime.silencing.entries.entryTitle', { n: idx + 1 }) }}
                   </div>
-                  <button class="btn btn-sm btn-danger" type="button" @click="removeSilenceEntry(idx)">{{ t('common.delete') }}</button>
+                  <button class="btn btn-danger btn-sm" type="button" @click="removeSilenceEntry(idx)">{{ t('common.delete') }}</button>
                 </div>
 
                 <div class="grid grid-cols-1 gap-3 md:grid-cols-2">

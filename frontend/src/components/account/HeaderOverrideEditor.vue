@@ -29,7 +29,7 @@
         />
         <button
           type="button"
-          class="rounded-lg p-2 text-red-500 transition-colors hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20"
+          class="btn-danger rounded-lg p-2"
           :aria-label="t('admin.accounts.headerOverride.removeRow')"
           :title="t('admin.accounts.headerOverride.removeRow')"
           @click="removeRow(index)"
@@ -78,7 +78,7 @@
 
   <button
     type="button"
-    class="w-full rounded-lg border-2 border-dashed border-gray-300 px-4 py-2 text-gray-600 transition-colors hover:border-gray-400 hover:text-gray-700 dark:border-dark-500 dark:text-gray-400 dark:hover:border-dark-400 dark:hover:text-gray-300"
+    class="btn-text w-full rounded-lg px-4 py-2"
     @click="addRow"
   >
     <svg class="mr-1 inline h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

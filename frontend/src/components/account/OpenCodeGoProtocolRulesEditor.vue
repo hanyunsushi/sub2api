@@ -31,7 +31,7 @@
           />
           <button
             type="button"
-            class="rounded-lg p-2 text-red-500 transition-colors hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20"
+            class="btn-danger rounded-lg p-2"
             :aria-label="t('admin.accounts.opencodeGo.protocolRules.remove')"
             @click="removeRow(index)"
           >

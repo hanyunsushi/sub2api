@@ -21,7 +21,7 @@
       <div class="mb-2 flex items-center gap-3 text-xs">
         <button
           type="button"
-          class="btn-text hover:underline"
+          class="btn-text"
           @click="selectAll"
         >
           {{ t('common.selectAll') }}

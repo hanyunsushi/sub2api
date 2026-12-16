@@ -71,7 +71,8 @@
         <p class="input-hint">{{ t('admin.accounts.ollamaCloud.writeOnlyHint') }}</p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
+      <!-- 纯文本按钮 / 删除按钮：同一记录的操作采用紧凑间距。 -->
+      <div class="compact-actions">
         <button
           type="button"
           class="btn btn-primary btn-sm"
@@ -85,7 +86,7 @@
         <button
           v-if="state.configured"
           type="button"
-          class="btn btn-secondary btn-sm text-red-600 dark:text-red-400"
+          class="btn btn-danger btn-sm"
           :disabled="saving"
           data-testid="ollama-cloud-session-delete"
           @click="showDeleteConfirm = true"

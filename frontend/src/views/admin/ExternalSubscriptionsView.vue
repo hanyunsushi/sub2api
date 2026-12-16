@@ -80,7 +80,8 @@
 
                   </div>
                 </div>
-                <div v-if="card.providerConfig" class="flex flex-shrink-0 items-center gap-1">
+                <!-- 纯文本按钮 / 删除按钮：同一记录的操作采用紧凑间距。 -->
+                <div v-if="card.providerConfig" class="compact-actions flex-shrink-0">
                   <button data-testid="admin-external-subscriptions-button-open-edit-dialog-card-provider-config"
                     type="button"
                     class="btn-ghost btn-icon"
@@ -91,7 +92,7 @@
                   </button>
                   <button data-testid="admin-external-subscriptions-button-open-delete-dialog-card-provider-config"
                     type="button"
-                    class="btn-ghost btn-icon text-red-500 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20"
+                    class="btn-danger btn-icon"
                     :title="t('common.delete')"
                     @click="openDeleteDialog(card.providerConfig)"
                   >

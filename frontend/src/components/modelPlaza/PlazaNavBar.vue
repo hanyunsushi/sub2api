@@ -24,14 +24,14 @@
       <RouterLink
         v-if="isAuthenticated"
         :to="backTarget"
-        class="btn btn-primary flex-shrink-0"
+        class="btn btn-secondary flex-shrink-0"
       >
         {{ t('modelPlaza.nav.backToDashboard') }}
       </RouterLink>
       <RouterLink
         v-else
         :to="{ path: '/login', query: { redirect: '/model-plaza' } }"
-        class="btn btn-primary flex-shrink-0"
+        class="btn btn-secondary flex-shrink-0"
       >
         {{ t('modelPlaza.nav.login') }}
       </RouterLink>

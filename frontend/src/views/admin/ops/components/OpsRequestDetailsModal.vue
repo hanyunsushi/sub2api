@@ -240,7 +240,7 @@ function accountLabel(row: OpsRequestDetail): string {
                     </span>
                     <!-- 普通按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
                     <button
-                      class="btn btn-secondary shrink-0 rounded-md bg-gray-100 px-2 py-1 text-[10px] font-bold text-gray-600 hover:bg-gray-200 dark:bg-dark-700 dark:text-gray-300 dark:hover:bg-dark-600"
+                      class="btn btn-secondary shrink-0 rounded-md px-2 py-1 text-[10px]"
                       @click="handleCopyRequestId(row.request_id)"
                     >
                       {{ t('admin.ops.requestDetails.copy') }}
@@ -249,7 +249,7 @@ function accountLabel(row: OpsRequestDetail): string {
                   <!-- 普通按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
                   <button
                     v-if="row.kind === 'error' && row.error_id"
-                    class="btn btn-secondary w-full rounded-lg bg-red-50 px-3 py-1.5 text-xs font-bold text-red-600 hover:bg-red-100 dark:bg-red-900/20 dark:text-red-300 dark:hover:bg-red-900/30"
+                    class="btn btn-secondary w-full rounded-lg px-3 py-1.5 text-xs"
                     @click="openErrorDetail(row.error_id)"
                   >
                     {{ t('admin.ops.requestDetails.viewError') }}
@@ -320,7 +320,7 @@ function accountLabel(row: OpsRequestDetail): string {
                       </span>
                       <!-- 普通按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
                       <button
-                        class="btn btn-secondary rounded-md bg-gray-100 px-2 py-1 text-[10px] font-bold text-gray-600 hover:bg-gray-200 dark:bg-dark-700 dark:text-gray-300 dark:hover:bg-dark-600"
+                        class="btn btn-secondary rounded-md px-2 py-1 text-[10px]"
                         @click="handleCopyRequestId(row.request_id)"
                       >
                         {{ t('admin.ops.requestDetails.copy') }}
@@ -332,7 +332,7 @@ function accountLabel(row: OpsRequestDetail): string {
                     <!-- 普通按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
                     <button
                       v-if="row.kind === 'error' && row.error_id"
-                      class="btn btn-secondary rounded-lg bg-red-50 px-3 py-1.5 text-xs font-bold text-red-600 hover:bg-red-100 dark:bg-red-900/20 dark:text-red-300 dark:hover:bg-red-900/30"
+                      class="btn btn-secondary rounded-lg px-3 py-1.5 text-xs"
                       @click="openErrorDetail(row.error_id)"
                     >
                       {{ t('admin.ops.requestDetails.viewError') }}

@@ -151,7 +151,8 @@
             </div>
           </div>
 
-          <div class="flex shrink-0 flex-wrap items-center gap-3">
+          <!-- 纯文本按钮 / 删除按钮：同一记录的操作采用紧凑间距。 -->
+          <div class="compact-actions shrink-0">
             <button
               v-if="item.provider === 'email' && compact"
               data-testid="profile-binding-email-toggle"

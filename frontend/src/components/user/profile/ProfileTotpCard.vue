@@ -50,7 +50,7 @@
         </div>
         <button
           type="button"
-          class="btn btn-outline-danger"
+          class="btn btn-secondary"
           @click="showDisableDialog = true"
         >
           {{ t('profile.totp.disable') }}

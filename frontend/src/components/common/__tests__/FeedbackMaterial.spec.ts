@@ -12,10 +12,18 @@ describe('feedback surface material', () => {
     expect(designSystemCss).toMatch(/\.kreepai-app-header:not\(\.kreepai-original-header\)\s*\{[^}]*backdrop-filter:\s*var\(--topbar-backdrop-filter\)/)
     expect(css).toMatch(/\.kf-feedback-panel\.kf-feedback-message\s*\{[^}]*background:\s*var\(--topbar-surface\)\s*!important;[^}]*backdrop-filter:\s*var\(--topbar-backdrop-filter\)/)
   })
-  it('uses the current 300ms surface feedback and emphasis ring without the retired inset layer', () => {
+  it('keeps cancellation and destructive actions transparent with 300ms foreground feedback', () => {
     expect(designSystemCss).toContain('--button-hover-duration: .3s;')
-    expect(designSystemCss).toMatch(/:is\(\.btn-secondary, \.kreepai-confirm-cancel, \.btn-text\) \{[^}]*background: transparent; border: 0; box-shadow: none;/)
-    expect(designSystemCss).toMatch(/:is\(\.btn-secondary, \.kreepai-confirm-cancel, \.btn-text--hover-surface\):not\(:disabled, \[aria-disabled=true\]\):hover \{ background: var\(--card-hover\); \}/)
+    const textActions = designSystemCss.slice(designSystemCss.indexOf('/* 纯文本按钮 / 删除按钮'), designSystemCss.indexOf('/* 展示卡片 / 纯文本按钮'))
+    expect(textActions).toContain('.btn-secondary, .btn-text, .btn-ghost, .btn-danger, .kreepai-confirm-cancel')
+    expect(textActions).toMatch(/background: transparent;\s+border: 0;\s+box-shadow: none;\s+transition: color /)
+    expect(textActions).toContain('--text-button-fg: var(--danger)')
+    expect(textActions).toContain('--text-button-hover-fg: color-mix(in srgb, var(--danger) 75%, var(--text-2))')
+    for (const state of ['hover', 'active']) {
+      expect(textActions).toContain(`:not(:disabled, [aria-disabled=true]):${state}`)
+    }
+    expect(textActions).not.toMatch(/background(?:-color)?: (?!transparent)|--card-hover/)
+    expect(designSystemCss).not.toContain('btn-text--hover-surface')
     expect(designSystemCss).toContain('box-shadow: 0 0 0 1px var(--kreepai-control-hover)')
     expect(designSystemCss).toContain('box-shadow: 0 0 0 2px var(--kreepai-blue-emphasis-hover)')
     expect(designSystemCss).not.toContain('--button-hover-fill')

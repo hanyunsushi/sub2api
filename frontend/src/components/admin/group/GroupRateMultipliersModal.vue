@@ -96,7 +96,7 @@
           <div class="ml-auto">
             <button
               type="button"
-              class="rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-sm font-medium text-red-600 transition-colors hover:bg-red-100 dark:border-red-800 dark:bg-red-900/20 dark:text-red-400 dark:hover:bg-red-900/40"
+              class="btn-danger rounded-lg px-3 py-1.5 text-sm"
               @click="clearAllLocal"
             >
               {{ t('admin.groups.clearAll') }}
@@ -180,7 +180,7 @@
                     <td class="px-2 py-2">
                       <button
                         type="button"
-                        class="rounded p-1 text-gray-400 transition-colors hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20 dark:hover:text-red-400"
+                        class="btn-danger rounded p-1"
                         @click="removeLocal(entry.user_id)"
                       >
                         <Icon name="trash" size="sm" />
@@ -210,7 +210,7 @@
           <span class="text-xs text-amber-600 dark:text-amber-400">{{ t('admin.groups.unsavedChanges') }}</span>
           <button
             type="button"
-            class="btn-text text-xs font-medium"
+            class="btn-text text-xs"
             @click="handleCancel"
           >
             {{ t('admin.groups.revertChanges') }}
@@ -218,7 +218,7 @@
         </template>
         <!-- 右侧：关闭 / 保存 -->
         <div class="ml-auto flex items-center gap-3">
-          <button type="button" class="btn btn-sm px-4 py-1.5" @click="handleClose">
+          <button type="button" class="btn btn-secondary btn-sm px-4 py-1.5" @click="handleClose">
             {{ t('common.close') }}
           </button>
           <button

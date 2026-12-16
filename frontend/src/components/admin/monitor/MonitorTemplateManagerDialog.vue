@@ -88,7 +88,8 @@
               }) }}
             </p>
           </div>
-          <div class="flex flex-shrink-0 gap-2">
+          <!-- 纯文本按钮 / 删除按钮：同一记录的操作采用紧凑间距。 -->
+          <div class="compact-actions flex-shrink-0">
             <button
               class="btn btn-secondary btn-sm"
               :disabled="tpl.associated_monitors === 0"
@@ -101,7 +102,7 @@
             <button class="btn btn-secondary btn-sm" @click="openEditForm(tpl)">
               {{ t('common.edit') }}
             </button>
-            <button class="btn btn-secondary btn-sm text-red-600" @click="handleDelete(tpl)">
+            <button class="btn btn-danger btn-sm" @click="handleDelete(tpl)">
               {{ t('common.delete') }}
             </button>
           </div>

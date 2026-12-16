@@ -1,9 +1,10 @@
 <template>
-  <div class="flex flex-wrap items-center gap-1.5">
+  <!-- 纯文本按钮：邀请操作沿用账号行的紧凑间距。 -->
+  <div class="compact-actions">
     <button
       type="button"
       data-testid="referral-count"
-      class="rounded px-1.5 py-0.5 text-[10px] font-medium text-violet-600 hover:bg-violet-50 disabled:opacity-50 dark:text-violet-400 dark:hover:bg-violet-900/30"
+      class="btn-text rounded px-1.5 py-0.5 text-[10px] disabled:opacity-50"
       :disabled="loading || sending"
       :title="countTitle"
       @click="refresh()"
@@ -13,7 +14,7 @@
     <button
       type="button"
       data-testid="referral-open"
-      class="rounded px-1.5 py-0.5 text-[10px] font-medium text-blue-600 hover:bg-blue-50 disabled:opacity-50 dark:text-blue-400 dark:hover:bg-blue-900/30"
+      class="btn-text rounded px-1.5 py-0.5 text-[10px] disabled:opacity-50"
       :disabled="sending || isShadow"
       :title="isShadow ? t('admin.accounts.openaiReferral.shadowHint') : undefined"
       @click="openDialog"

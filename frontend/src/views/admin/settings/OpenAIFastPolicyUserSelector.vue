@@ -19,7 +19,7 @@
         <!-- 删除按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
         <button
           type="button"
-          class="btn btn-danger shrink-0 rounded text-gray-400 hover:text-red-600 dark:hover:text-red-400"
+          class="btn btn-danger shrink-0 rounded"
           :aria-label="t('admin.settings.openaiFastPolicy.removeUser')"
           :title="t('admin.settings.openaiFastPolicy.removeUser')"
           @click="removeUser(userId)"

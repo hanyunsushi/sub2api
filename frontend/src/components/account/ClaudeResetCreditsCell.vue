@@ -4,18 +4,19 @@
       Same action row layout as OpenAIQuotaResetCell: the parent's local
       "查询" button is passed in via #pre-actions so related buttons share one
       row. The reset count only shows for Anthropic OAuth accounts; the slot always
-      renders. The count button is read-only; only the orange reset button,
+      renders. The count button is read-only; only the reset button,
       after a query shows a redeemable credit and the operator confirms,
       consumes one reset.
     -->
-    <div class="flex flex-wrap items-center gap-1.5">
+    <!-- 纯文本按钮：同一账号的查询与后续操作共用一行。 -->
+    <div class="compact-actions">
       <slot name="pre-actions" />
 
       <button
         v-if="visible"
         type="button"
         data-testid="claude-reset-count"
-        class="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[10px] font-medium text-blue-600 transition-colors hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-50 dark:text-blue-400 dark:hover:bg-blue-900/30"
+        class="btn-text inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[10px] disabled:cursor-not-allowed disabled:opacity-50"
         :disabled="loading || redeeming"
         :title="countButtonTitle"
         @click="refresh"
@@ -41,7 +42,7 @@
         v-if="visible"
         type="button"
         data-testid="claude-reset-redeem"
-        class="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[10px] font-medium text-orange-600 transition-colors hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-50 dark:text-orange-400 dark:hover:bg-orange-900/30"
+        class="btn-text inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[10px] disabled:cursor-not-allowed disabled:opacity-50"
         :disabled="redeeming || loading || !canRedeem"
         :title="redeemButtonTitle"
         @click="openRedeemConfirm"

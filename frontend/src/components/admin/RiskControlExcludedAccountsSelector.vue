@@ -118,7 +118,7 @@
         <button
           type="button"
           data-test="excluded-accounts-clear"
-          class="text-xs font-medium text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
+          class="btn-danger text-xs"
           @click="clearAll"
         >
           {{ t('admin.riskControl.excludedAccounts.clearAll') }}

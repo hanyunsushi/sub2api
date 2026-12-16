@@ -103,7 +103,7 @@
         </div>
         <button
           type="button"
-          class="flex h-8 w-8 items-center justify-center rounded text-gray-400 hover:text-red-500"
+          class="btn-danger flex h-8 w-8 items-center justify-center rounded"
           :title="t('admin.channels.form.removeTimePeriod')"
           :aria-label="t('admin.channels.form.removeTimePeriod')"
           :data-testid="`remove-time-period-${index}`"

@@ -129,7 +129,7 @@
           <template #cell-actions="{ row }">
             <button
               type="button"
-              class="inline-flex items-center gap-1 font-medium text-primary-600 transition-colors hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300"
+              class="btn-text inline-flex items-center gap-1"
               @click="openDetail(row.id)"
             >
               <Icon name="eye" size="sm" />

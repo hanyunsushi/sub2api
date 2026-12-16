@@ -55,7 +55,7 @@
       <button
         type="button"
         @click.stop="emit('remove')"
-        class="flex-shrink-0 rounded p-1 text-gray-400 hover:text-red-500"
+        class="btn-danger flex-shrink-0 rounded p-1"
       >
         <Icon name="trash" size="sm" />
       </button>
@@ -276,7 +276,7 @@
             <button
               v-if="Object.keys(entry.reasoning_effort_multipliers || {}).length"
               type="button"
-              class="text-xs text-gray-500 hover:text-red-500"
+              class="btn-danger text-xs"
               @click="emit('update', { ...entry, reasoning_effort_multipliers: null })"
             >
               {{ t('admin.channels.form.clearReasoningEffortMultipliers') }}

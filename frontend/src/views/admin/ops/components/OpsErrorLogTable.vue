@@ -68,7 +68,7 @@
           <div v-if="row.user_id" class="text-sm">
             <button
               v-if="userClickable && row.user_email"
-              class="btn-text font-medium underline decoration-dashed underline-offset-2 transition-colors"
+              class="btn-text underline decoration-dashed underline-offset-2"
               :title="t('admin.usage.clickToViewBalance')"
               @click.stop="emit('userClick', row.user_id, row.user_email)"
             >
@@ -154,7 +154,7 @@
           <!-- 普通按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
           <button
             type="button"
-            class="btn btn-secondary rounded p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-primary-600 dark:hover:bg-dark-600 dark:hover:text-primary-400"
+            class="btn btn-secondary rounded p-1"
             :title="t('admin.ops.errorLog.details')"
             @click.stop="emit('openErrorDetail', row.id)"
           >

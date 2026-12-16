@@ -133,7 +133,7 @@
               <div class="relative">
                 <button
                   type="button"
-                  class="rounded p-0.5 text-gray-400 hover:text-primary-600 dark:hover:text-primary-400"
+                  class="btn-text rounded p-0.5"
                   :title="t('admin.proxies.copyProxyUrl')"
                   @click.stop="copyProxyUrl(row)"
                   @contextmenu.prevent="toggleCopyMenu(row.id)"
@@ -203,7 +203,7 @@
             <button
               v-if="(value || 0) > 0"
               type="button"
-              class="btn-text btn-text--hover-surface inline-flex items-center px-2 py-0.5 text-xs font-medium"
+              class="btn-text inline-flex items-center px-2 py-0.5 text-xs"
               @click="openAccountsModal(row)"
             >
               {{ t('admin.groups.accountsCount', { count: value || 0 }) }}
@@ -274,11 +274,12 @@
           </template>
 
           <template #cell-actions="{ row }">
-            <div class="flex items-center gap-1">
+            <!-- 纯文本按钮 / 删除按钮：同一记录的操作采用紧凑间距。 -->
+            <div class="compact-actions">
               <button
                 @click="handleTestConnection(row)"
                 :disabled="testingProxyIds.has(row.id)"
-                class="flex flex-col items-center gap-0.5 rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-emerald-50 hover:text-emerald-600 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-emerald-900/20 dark:hover:text-emerald-400"
+                class="btn-text flex flex-col items-center gap-0.5 rounded-lg p-1.5 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <LoadingSpinner size="sm" v-if="testingProxyIds.has(row.id)" class="h-4 w-4 " />
                 <Icon v-else name="checkCircle" size="sm" />
@@ -287,7 +288,7 @@
               <button
                 @click="handleQualityCheck(row)"
                 :disabled="qualityCheckingProxyIds.has(row.id)"
-                class="flex flex-col items-center gap-0.5 rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-blue-50 hover:text-blue-600 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-blue-900/20 dark:hover:text-blue-400"
+                class="btn-text flex flex-col items-center gap-0.5 rounded-lg p-1.5 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <LoadingSpinner size="sm" v-if="qualityCheckingProxyIds.has(row.id)" class="h-4 w-4 " />
                 <Icon v-else name="shield" size="sm" />
@@ -295,14 +296,14 @@
               </button>
               <button
                 @click="handleEdit(row)"
-                class="flex flex-col items-center gap-0.5 rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-gray-100 hover:text-primary-600 dark:hover:bg-dark-700 dark:hover:text-primary-400"
+                class="btn-text flex flex-col items-center gap-0.5 rounded-lg p-1.5"
               >
                 <Icon name="edit" size="sm" />
                 <span class="text-xs">{{ t('common.edit') }}</span>
               </button>
               <button
                 @click="handleDelete(row)"
-                class="flex flex-col items-center gap-0.5 rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20 dark:hover:text-red-400"
+                class="btn-danger flex flex-col items-center gap-0.5 rounded-lg p-1.5"
               >
                 <Icon name="trash" size="sm" />
                 <span class="text-xs">{{ t('common.delete') }}</span>

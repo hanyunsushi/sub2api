@@ -101,7 +101,7 @@
           </span>
           <button
             type="button"
-            class="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[10px] font-medium text-blue-600 hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-900/30 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+            class="btn-text inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[10px] disabled:cursor-not-allowed disabled:opacity-50"
             :disabled="activeQueryLoading || loading"
             @click="loadActiveUsage"
           >
@@ -174,7 +174,7 @@
           <template #pre-actions>
             <button
               type="button"
-              class="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[10px] font-medium text-blue-600 hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-900/30 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+              class="btn-text inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[10px] disabled:cursor-not-allowed disabled:opacity-50"
               :disabled="activeQueryLoading || loading"
               @click="loadActiveUsage"
             >
@@ -283,7 +283,7 @@
           </a>
           <button
             type="button"
-            class="text-[10px] text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+            class="btn-text text-[10px]"
             :title="t('admin.accounts.copyLink')"
             @click="copyValidationURL"
           >
@@ -396,7 +396,7 @@
       <div v-if="!loading" class="mt-1">
         <button
           type="button"
-          class="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[10px] font-medium text-blue-600 hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-900/30 transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+          class="btn-text inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[10px] disabled:cursor-not-allowed disabled:opacity-50"
           data-testid="antigravity-active-query"
           :disabled="activeQueryLoading"
           @click="loadActiveUsage"

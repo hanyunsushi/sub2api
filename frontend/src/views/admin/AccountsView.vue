@@ -497,7 +497,8 @@
           </template>
           <template #cell-actions="{ row }">
             <!-- 普通按钮 / 删除按钮：账号操作统一单行几何；嵌入不修改原handler和确认流程。 -->
-            <div class="account-card-actions flex flex-wrap items-center gap-2">
+            <!-- 纯文本按钮 / 删除按钮：同一记录的操作采用紧凑间距。 -->
+            <div class="compact-actions account-card-actions">
               <button @click="openExternalQuotaProgressSettings(row)" class="btn btn-secondary btn-icon" :title="localText('额度条', 'Quota bar')" data-testid="account-external-quota-progress-action"><Icon name="chart" size="sm" /></button>
               <button @click="handleEdit(row)" class="btn btn-secondary">
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" /></svg>

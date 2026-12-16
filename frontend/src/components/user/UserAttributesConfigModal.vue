@@ -67,17 +67,18 @@
           </div>
 
           <!-- Actions -->
-          <div class="flex items-center gap-1">
+          <!-- 纯文本按钮 / 删除按钮：同一记录的操作采用紧凑间距。 -->
+          <div class="compact-actions">
             <button
               @click="openEditModal(attr)"
-              class="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 hover:text-primary-600 dark:hover:bg-dark-700 dark:hover:text-primary-400"
+              class="btn-text rounded-lg p-1.5"
               :title="t('common.edit')"
             >
               <Icon name="edit" size="sm" />
             </button>
             <button
               @click="confirmDelete(attr)"
-              class="rounded-lg p-1.5 text-gray-500 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20 dark:hover:text-red-400"
+              class="btn-danger rounded-lg p-1.5"
               :title="t('common.delete')"
             >
               <Icon name="trash" size="sm" />
@@ -161,7 +162,7 @@
           <button
             type="button"
             @click="removeOption(index)"
-            class="rounded-lg p-1.5 text-gray-500 hover:bg-red-50 hover:text-red-600"
+            class="btn-danger rounded-lg p-1.5"
           >
             <Icon name="x" size="sm" :stroke-width="2" />
           </button>

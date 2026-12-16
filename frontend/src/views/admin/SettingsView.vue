@@ -590,7 +590,7 @@
                             1,
                           )
                         "
-                        class="btn btn-ghost btn-xs text-red-500 hover:text-red-700"
+                        class="btn btn-danger btn-xs"
                       >
                         <svg
                           class="h-4 w-4"
@@ -743,7 +743,7 @@
                         v-for="preset in betaPresets[rule.beta_token]"
                         :key="preset.label"
                         type="button"
-                        class="btn btn-secondary inline-flex items-center gap-1 rounded-md border border-primary-200 bg-primary-50 px-2.5 py-1 text-xs font-medium text-primary-700 transition-colors hover:bg-primary-100 dark:border-primary-800 dark:bg-primary-900/30 dark:text-primary-300 dark:hover:bg-primary-900/50"
+                        class="btn btn-secondary inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs"
                         @click="applyBetaPreset(rule, preset)"
                         :title="preset.description"
                       >
@@ -780,7 +780,7 @@
                       <button
                         type="button"
                         @click="rule.model_whitelist!.splice(index, 1)"
-                        class="btn btn-danger shrink-0 rounded p-1 text-red-400 transition-colors hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20"
+                        class="btn btn-danger shrink-0 rounded p-1"
                       >
                         <svg
                           class="h-4 w-4"
@@ -805,7 +805,7 @@
                         if (!rule.model_whitelist) rule.model_whitelist = [];
                         rule.model_whitelist.push('');
                       "
-                      class="btn btn-secondary mb-2 inline-flex items-center gap-1 text-xs text-primary-600 transition-colors hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300"
+                      class="btn btn-secondary mb-2 inline-flex items-center gap-1 text-xs"
                     >
                       <svg
                         class="h-3.5 w-3.5"
@@ -834,7 +834,7 @@
                         v-for="pattern in commonModelPatterns"
                         :key="pattern"
                         type="button"
-                        class="btn btn-secondary rounded border border-gray-200 px-2 py-0.5 text-xs text-gray-600 transition-colors hover:border-primary-300 hover:bg-primary-50 hover:text-primary-700 dark:border-dark-600 dark:text-gray-400 dark:hover:border-primary-700 dark:hover:bg-primary-900/30 dark:hover:text-primary-300"
+                        class="btn btn-secondary rounded px-2 py-0.5 text-xs"
                         @click="addQuickPattern(rule, pattern)"
                       >
                         {{ pattern }}
@@ -942,7 +942,7 @@
                   <button
                     type="button"
                     @click="removeOpenAIFastPolicyRule(ruleIndex)"
-                    class="btn btn-danger rounded p-1 text-red-400 transition-colors hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20"
+                    class="btn btn-danger rounded p-1"
                     :title="t('admin.settings.openaiFastPolicy.removeRule')"
                   >
                     <svg
@@ -1144,7 +1144,7 @@
                       @click="
                         removeOpenAIFastPolicyModelPattern(rule, patternIdx)
                       "
-                      class="btn btn-danger shrink-0 rounded p-1 text-red-400 transition-colors hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20"
+                      class="btn btn-danger shrink-0 rounded p-1"
                     >
                       <svg
                         class="h-4 w-4"
@@ -1165,7 +1165,7 @@
                   <button
                     type="button"
                     @click="addOpenAIFastPolicyModelPattern(rule)"
-                    class="btn btn-secondary mb-2 inline-flex items-center gap-1 text-xs text-primary-600 transition-colors hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300"
+                    class="btn btn-secondary mb-2 inline-flex items-center gap-1 text-xs"
                   >
                     <svg
                       class="h-3.5 w-3.5"
@@ -1324,7 +1324,7 @@
                       <!-- 删除按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
                       <button
                         type="button"
-                        class="btn btn-danger rounded-full text-gray-500 hover:bg-gray-200 hover:text-gray-700 dark:text-gray-300 dark:hover:bg-dark-500 dark:hover:text-white"
+                        class="btn btn-danger rounded-full"
                         @click="
                           removeRegistrationEmailSuffixWhitelistTag(suffix)
                         "
@@ -1646,7 +1646,7 @@
                       <!-- 删除按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
                       <button
                         type="button"
-                        class="btn btn-danger rounded-full text-gray-500 hover:bg-gray-200 hover:text-gray-700 dark:text-gray-300 dark:hover:bg-dark-500 dark:hover:text-white"
+                        class="btn btn-danger rounded-full"
                         :aria-label="t('admin.settings.apiKeyAcl.removeForwardedClientIpHeader', { header })"
                         @click="removeForwardedClientIpHeader(header)"
                       >
@@ -4187,7 +4187,7 @@
                         <div class="settings-inline-fields min-w-0 flex items-end">
                           <button
                             type="button"
-                            class="btn btn-secondary w-full text-red-600 hover:text-red-700 dark:text-red-400"
+                            class="btn btn-danger w-full"
                             @click="
                               removeAuthSourceDefaultSubscription(
                                 authSource.source,
@@ -4415,7 +4415,7 @@
                     </label>
                     <button
                       type="button"
-                      class="btn btn-secondary btn-sm shrink-0 text-red-600 hover:text-red-700 dark:text-red-400"
+                      class="btn btn-danger btn-sm shrink-0"
                       @click="removeCodexFingerprintRow(i)"
                     >
                       {{ t("admin.settings.gatewayForwarding.codexRemoveRow") }}
@@ -4490,7 +4490,7 @@
                     />
                     <button
                       type="button"
-                      class="btn btn-secondary btn-sm shrink-0 text-red-600 hover:text-red-700 dark:text-red-400"
+                      class="btn btn-danger btn-sm shrink-0"
                       @click="removeCodexBlacklistRow(i)"
                     >
                       {{ t("admin.settings.gatewayForwarding.codexRemoveRow") }}
@@ -4559,7 +4559,7 @@
                     </label>
                     <button
                       type="button"
-                      class="btn btn-secondary btn-sm shrink-0 text-red-600 hover:text-red-700 dark:text-red-400"
+                      class="btn btn-danger btn-sm shrink-0"
                       @click="removeCodexWhitelistRow(i)"
                     >
                       {{ t("admin.settings.gatewayForwarding.codexRemoveRow") }}
@@ -5385,7 +5385,7 @@
                         <Toggle v-model="block.enabled" />
                         <button
                           type="button"
-                          class="btn btn-secondary btn-sm px-2 text-red-600 hover:text-red-700 dark:text-red-400"
+                          class="btn btn-danger btn-sm px-2"
                           @click="removeClaudeOAuthSystemPromptBlock(index)"
                         >
                           <Icon name="trash" size="xs" />
@@ -5866,7 +5866,7 @@
                     <!-- 删除按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
                     <button
                       type="button"
-                      class="btn btn-danger text-red-500 hover:text-red-700 text-xs"
+                      class="btn btn-danger text-xs"
                       @click.stop="removeWebSearchProvider(pIdx)"
                     >
                       {{
@@ -5910,7 +5910,7 @@
                           <!-- 普通按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
                           <button
                             type="button"
-                            class="btn btn-secondary rounded p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                            class="btn btn-secondary rounded p-1"
                             :title="
                               apiKeyVisible[pIdx]
                                 ? t(
@@ -5960,7 +5960,7 @@
                           <!-- 普通按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
                           <button
                             type="button"
-                            class="btn btn-secondary rounded p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                            class="btn btn-secondary rounded p-1"
                             :class="{
                               'opacity-30 cursor-not-allowed':
                                 !provider.api_key,
@@ -6387,7 +6387,7 @@
                       <!-- 删除按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
                       <button
                         type="button"
-                        class="btn btn-danger rounded p-1 text-red-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20"
+                        class="btn btn-danger rounded p-1"
                         @click="removeEndpoint(index)"
                       >
                         <svg
@@ -6470,7 +6470,7 @@
                 <!-- 普通按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
                 <button
                   type="button"
-                  class="btn btn-secondary mt-3 flex w-full items-center justify-center gap-2 rounded-lg border-2 border-dashed border-gray-300 px-4 py-2.5 text-sm text-gray-500 transition-colors hover:border-primary-400 hover:text-primary-600 dark:border-dark-600 dark:text-gray-400 dark:hover:border-primary-500 dark:hover:text-primary-400"
+                  class="btn btn-secondary mt-3 flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm"
                   @click="addEndpoint"
                 >
                   <svg
@@ -6626,7 +6626,7 @@
                     <button
                       v-if="index > 0"
                       type="button"
-                      class="btn btn-secondary rounded p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-dark-700"
+                      class="btn btn-secondary rounded p-1"
                       :title="t('admin.settings.customMenu.moveUp')"
                       @click="moveMenuItem(index, -1)"
                     >
@@ -6649,7 +6649,7 @@
                     <button
                       v-if="index < form.custom_menu_items.length - 1"
                       type="button"
-                      class="btn btn-secondary rounded p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-dark-700"
+                      class="btn btn-secondary rounded p-1"
                       :title="t('admin.settings.customMenu.moveDown')"
                       @click="moveMenuItem(index, 1)"
                     >
@@ -6671,7 +6671,7 @@
                     <!-- 删除按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
                     <button
                       type="button"
-                      class="btn btn-danger rounded p-1 text-red-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20"
+                      class="btn btn-danger rounded p-1"
                       :title="t('admin.settings.customMenu.remove')"
                       @click="removeMenuItem(index)"
                     >
@@ -6783,7 +6783,7 @@
               <!-- 普通按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
               <button
                 type="button"
-                class="btn btn-secondary flex w-full items-center justify-center gap-2 rounded-lg border-2 border-dashed border-gray-300 py-3 text-sm text-gray-500 transition-colors hover:border-primary-400 hover:text-primary-600 dark:border-dark-600 dark:text-gray-400 dark:hover:border-primary-500 dark:hover:text-primary-400"
+                class="btn btn-secondary flex w-full items-center justify-center gap-2 rounded-lg py-3 text-sm"
                 @click="addMenuItem"
               >
                 <svg
@@ -6954,7 +6954,7 @@
                       <!-- 删除按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
                       <button
                         type="button"
-                        class="btn btn-danger rounded-md p-2 text-red-400 transition hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-red-900/20"
+                        class="btn btn-danger rounded-md p-2 transition disabled:cursor-not-allowed disabled:opacity-40"
                         :disabled="
                           form.login_agreement_enabled &&
                           form.login_agreement_documents.length <= 1
@@ -7554,15 +7554,16 @@
                           <span v-else class="text-gray-400">{{ t('admin.settings.features.affiliate.customUsers.useGlobal') }}</span>
                         </td>
                         <td class="px-3 py-2 text-sm">
-                          <div class="settings-inline-fields min-w-0 flex items-center gap-2">
+                          <!-- 纯文本按钮 / 删除按钮：同一记录的操作采用紧凑间距。 -->
+                          <div class="compact-actions settings-inline-fields min-w-0">
                             <!-- 普通按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
-                            <button type="button" class="btn btn-secondary hover:underline" @click="openAffiliateModal(entry)">
+                            <button type="button" class="btn btn-secondary" @click="openAffiliateModal(entry)">
                               {{ t('common.edit') }}
                             </button>
                             <!-- 删除按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
                             <button
                               type="button"
-                              class="btn btn-danger text-red-600 hover:underline"
+                              class="btn btn-danger"
                               @click="askResetAffiliateUser(entry)"
                             >
                               {{ t('common.delete') }}
@@ -7628,7 +7629,7 @@
                   <!-- 普通按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
                   <button
                     type="button"
-                    class="btn btn-secondary text-lg leading-none text-gray-400 hover:text-red-600"
+                    class="btn btn-secondary text-lg leading-none"
                     :title="t('admin.settings.features.affiliate.modal.changeUser')"
                     @click="clearSelectedAffiliateUser"
                   >

@@ -271,3 +271,11 @@
 /* 日期范围选择器：长日期换行时触发器与占位根同步增高，32/44px为最小高度，原单表面继续按真实尺寸变形。 */
 .root { height: auto; min-height: var(--control-height-md); }
 .root .trigger { height: auto; min-height: var(--control-height-md); padding-block: 6px; }
+
+/* 纯文本按钮：日历取消只改变文字色，保留日期选中面、快捷范围与键盘焦点。 */
+.root .ghost { color: var(--text-button-fg, #000); transition: color var(--button-hover-duration, .3s) ease; }
+.root .ghost:is(:hover, :active, :focus-visible) { background: transparent; transform: none; }
+.root .ghost:active { color: var(--text-2); }
+@media (hover: hover) {
+  .root .ghost:hover { color: var(--text-2); }
+}

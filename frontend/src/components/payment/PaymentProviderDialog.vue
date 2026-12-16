@@ -104,7 +104,7 @@
             </div>
             <button
               type="button"
-              class="rounded-lg border border-red-200 px-2.5 py-2 text-xs font-medium text-red-600 transition-colors hover:bg-red-50 dark:border-red-800/60 dark:text-red-300 dark:hover:bg-red-900/20"
+              class="btn-danger rounded-lg px-2.5 py-2 text-xs"
               @click="removeEasyPayCustomMethod(index)"
             >
               {{ t('common.delete') }}
@@ -124,7 +124,7 @@
             <template #trigger>
               <button
                 type="button"
-                class="btn-text btn-text--hover-surface inline-flex h-5 w-5 items-center justify-center text-[11px] font-semibold transition-colors"
+                class="btn-text inline-flex h-5 w-5 items-center justify-center text-[11px]"
                 :aria-label="t('admin.settings.payment.paymentGuideTrigger')"
                 :title="t('admin.settings.payment.paymentGuideTrigger')"
               >

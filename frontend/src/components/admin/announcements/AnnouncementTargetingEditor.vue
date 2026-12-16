@@ -77,7 +77,7 @@
 
           <button
             type="button"
-            class="btn btn-secondary"
+            class="btn btn-danger"
             @click="removeOrGroup(groupIndex)"
           >
             <Icon name="trash" size="sm" class="mr-1" />
@@ -133,7 +133,7 @@
               <div class="flex justify-end">
                 <button
                   type="button"
-                  class="btn btn-secondary"
+                  class="btn btn-danger"
                   @click="removeAndCondition(groupIndex, condIndex)"
                 >
                   <Icon name="trash" size="sm" class="mr-1" />

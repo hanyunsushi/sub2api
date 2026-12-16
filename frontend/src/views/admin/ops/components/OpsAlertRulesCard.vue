@@ -440,9 +440,10 @@ function cancelDelete() {
               <span class="text-xs text-gray-700 dark:text-gray-200">
                 {{ row.enabled ? t('common.enabled') : t('common.disabled') }}
               </span>
-              <div class="flex items-center gap-2">
-                <button class="btn btn-sm btn-secondary" @click="openEdit(row)">{{ t('common.edit') }}</button>
-                <button class="btn btn-sm btn-danger" @click="requestDelete(row)">{{ t('common.delete') }}</button>
+              <!-- 纯文本按钮 / 删除按钮：同一记录的操作采用紧凑间距。 -->
+              <div class="compact-actions">
+                <button class="btn btn-secondary btn-sm" @click="openEdit(row)">{{ t('common.edit') }}</button>
+                <button class="btn btn-danger btn-sm" @click="requestDelete(row)">{{ t('common.delete') }}</button>
               </div>
             </div>
             <div v-if="row.updated_at" class="text-[10px] text-gray-400">
@@ -493,8 +494,11 @@ function cancelDelete() {
                 {{ row.enabled ? t('common.enabled') : t('common.disabled') }}
               </td>
               <td class="whitespace-nowrap px-4 py-3 text-right text-xs">
-                <button class="btn btn-sm btn-secondary" @click="openEdit(row)">{{ t('common.edit') }}</button>
-                <button class="ml-2 btn btn-sm btn-danger" @click="requestDelete(row)">{{ t('common.delete') }}</button>
+                <!-- 纯文本按钮 / 删除按钮：同一记录的操作采用紧凑间距。 -->
+                <div class="compact-actions justify-end">
+                  <button class="btn btn-secondary btn-sm" @click="openEdit(row)">{{ t('common.edit') }}</button>
+                  <button class="btn btn-danger btn-sm" @click="requestDelete(row)">{{ t('common.delete') }}</button>
+                </div>
               </td>
             </tr>
           </tbody>

@@ -21,7 +21,7 @@ export function consoleDistribution<T extends DistributionData>(source: T, other
     })),
   }
 }
-const BODY_FONT = 'Inter, "Resource Han Rounded CN", sans-serif'
+const BODY_FONT = 'Inter, "IBM Plex Sans SC", sans-serif'
 const NUMERIC_FONT = '"Courier Prime", monospace'
 const subscriptions = new WeakMap<Chart, () => void>()
 
@@ -40,9 +40,14 @@ export const consoleChartPlugin: Plugin = {
     media.addEventListener('change', updateMotion)
     subscriptions.set(chart, () => media.removeEventListener('change', updateMotion))
     // Canvas也必须在本应用自托管字体实际就绪后重算度量。
-    void document.fonts?.load(`12px ${NUMERIC_FONT}`).then(() => {
-      if (subscriptions.has(chart)) chart.update('none')
-    }).catch(() => {})
+    if (document.fonts) {
+      void Promise.allSettled([
+        document.fonts.load(`12px ${NUMERIC_FONT}`),
+        document.fonts.load(`12px ${BODY_FONT}`, '中文')
+      ]).then(() => {
+        if (subscriptions.has(chart)) chart.update('none')
+      })
+    }
   },
   beforeUpdate(chart) {
     chart.options.font = { ...chart.options.font, family: BODY_FONT, size: 12, lineHeight: '16px' }

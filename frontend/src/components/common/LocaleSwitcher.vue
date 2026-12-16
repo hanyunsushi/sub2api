@@ -5,7 +5,7 @@
       @click="toggleDropdown"
       :aria-expanded="isOpen" aria-haspopup="menu"
       :disabled="switching"
-      class="flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-dark-700"
+      class="btn-text flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm"
       :title="currentLocale?.name"
     >
       <span class="kreepai-locale-label">{{ currentLocale?.code.toUpperCase() }}</span>

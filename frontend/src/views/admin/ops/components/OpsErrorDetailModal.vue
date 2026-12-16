@@ -168,7 +168,7 @@
                 <span class="min-w-0 flex-1 break-all font-mono text-sm font-medium text-gray-900 dark:text-white">{{ header.value }}</span>
                 <button
                   type="button"
-                  class="btn-text btn-text--hover-surface flex-shrink-0 px-2 py-1 text-[10px] font-bold transition-colors"
+                  class="btn-text flex-shrink-0 px-2 py-1 text-[10px]"
                   @click="copyReportedHeader(header.name, header.value)"
                 >
                   {{ t('admin.ops.errorDetail.reportedHeaders.copy') }}
@@ -219,7 +219,7 @@
                 <!-- 普通按钮：沿用原回调与禁用条件，复用共享交互样式。 -->
                 <button
                   type="button"
-                  class="btn btn-secondary inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 text-[10px] font-bold text-primary-700 hover:bg-primary-50 disabled:cursor-not-allowed disabled:opacity-60 dark:text-primary-200 dark:hover:bg-dark-700"
+                  class="btn btn-secondary inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 text-[10px] disabled:cursor-not-allowed disabled:opacity-60"
                   :disabled="!getUpstreamResponsePreview(ev)"
                   :title="getUpstreamResponsePreview(ev) ? '' : t('common.noData')"
                   @click="toggleUpstreamDetail(ev.id)"

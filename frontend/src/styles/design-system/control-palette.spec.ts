@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import postcss from 'postcss'
@@ -19,6 +19,38 @@ describe('shared Kreepai control palette', () => {
     expect(tokens.get('--kreepai-control-ink')).toBe('#000')
     expect(tokens.get('--accent')).toBe('#0088ff')
     expect(scoped).toMatch(/\.kreepai-header-controls[^{}]*svg:is\(\[data-icon-variant=filled\], \[data-icon-variant=fill\]\)\s*\{\s*color: var\(--accent\)/)
+  })
+
+  it('keeps the same body font and normal-weight action labels in both entry points', () => {
+    const faces = read('src/styles/design-system/fonts.css')
+    const body = "'Inter', 'IBM Plex Sans SC'"
+    expect(css).toContain(`--ff-body: ${body}, sans-serif`)
+    expect(read('tailwind.config.js')).toContain(body)
+    expect(read('src/styles/design-system/chart-style.ts')).toContain('IBM Plex Sans SC')
+    expect(css).toContain("--ff-heading: 'Fraunces', 'Source Han Serif SC'")
+    expect(css).toContain("'Kreepai Brand Caption', var(--ff-body)")
+    expect(read('public/licenses/ibm-plex-sans-sc.txt')).toContain('SIL OPEN FONT LICENSE')
+    for (const weight of ['Regular', 'Medium', 'SemiBold', 'Bold']) {
+      const asset = `fonts/ibm-plex-sans-sc/IBMPlexSansSC-${weight}.woff2`
+      expect(faces).toContain(asset)
+      expect(existsSync(resolve('src/styles/design-system', asset))).toBe(true)
+    }
+    for (const sheet of [css, scopeMicrofrontendCss(css, 'kreepai')]) {
+      expect(sheet).toContain('--button-font-weight: 400;')
+      expect(sheet).toMatch(/:where\(button,[^{}]+:where\(span,[^{}]+\{\s*font-weight: var\(--button-font-weight\) !important;/)
+    }
+  })
+
+  it('opts into compact row actions without changing standalone buttons and touch targets', () => {
+    const scoped = scopeMicrofrontendCss(css, 'kreepai')
+    expect(scoped).toMatch(/:scope\.kreepai-design-system \.compact-actions \{[^}]+flex-wrap: wrap;[^}]+gap: 4px;/)
+    expect(scoped).toMatch(/\.compact-actions > :is\([^)]*\.btn-danger\):not\(\.btn-icon\) \{[^}]+padding-inline: 4px;/)
+    expect(scoped).toMatch(/@media \(pointer: coarse\) \{\s*:scope\.kreepai-design-system \.compact-actions > :is\(button, \.btn\) \{ min-width: 44px; min-height: 44px;/)
+    for (const file of ['views/admin/AccountsView', 'views/admin/ProxiesView', 'views/user/KeysView', 'components/admin/monitor/MonitorActionsCell']) {
+      const template = read(`src/${file}.vue`)
+      expect(template).toContain('class="compact-actions')
+      expect(template).toContain('btn-danger')
+    }
   })
 
   it('reserves blue surfaces and growing rings for the explicit non-arc emphasis variant', () => {

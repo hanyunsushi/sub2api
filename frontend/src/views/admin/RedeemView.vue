@@ -186,7 +186,7 @@
               <button
                 v-if="row.status === 'unused'"
                 @click="handleDelete(row)"
-                class="flex flex-col items-center gap-0.5 rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20 dark:hover:text-red-400"
+                class="btn-danger flex flex-col items-center gap-0.5 rounded-lg p-1.5"
               >
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
@@ -215,7 +215,7 @@
           <div class="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              class="btn-text text-xs font-medium"
+              class="btn-text text-xs"
               @click="clearSelectedCodes"
             >
               {{ t('admin.redeem.clearSelection') }}
@@ -561,7 +561,7 @@
             </div>
             <button
               @click="closeResultDialog"
-              class="rounded-lg p-1.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-dark-700 dark:hover:text-gray-300"
+              class="btn-text rounded-lg p-1.5"
             >
               <Icon name="x" size="md" :stroke-width="2" />
             </button>

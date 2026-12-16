@@ -42,7 +42,7 @@ export default {
       },
       // 数字展示 / 字体：Tailwind工具与共享token使用同一字族，不保留系统字体分支。
       fontFamily: {
-        sans: ['Inter', 'Resource Han Rounded CN', 'sans-serif'],
+        sans: ['Inter', 'IBM Plex Sans SC', 'sans-serif'],
         display: ['Fraunces', 'Source Han Serif SC', 'serif'],
         mono: ['Courier Prime', 'ui-monospace', 'monospace']
       },

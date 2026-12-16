@@ -28,7 +28,7 @@
     </button>
     <button
       type="button"
-      class="text-gray-400 hover:text-primary-600 dark:hover:text-primary-400"
+      class="btn-text"
       :title="t('usage.ipGeo.refreshTitle')"
       @click="handleRefresh"
     >
