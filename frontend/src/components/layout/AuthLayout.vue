@@ -25,7 +25,7 @@
             <slot />
             <div v-if="$slots.footer" class="kreepai-auth-footer"><slot name="footer" /></div>
           </div>
-          <span v-if="isLoading" class="kreepai-auth-loading" role="status" :aria-label="t('common.loading')"><span class="dot-matrix-loader" aria-hidden="true" /></span>
+          <span v-if="isLoading && showLoading" class="kreepai-auth-loading" role="status" :aria-label="t('common.loading')"><span class="dot-matrix-loader" aria-hidden="true" /></span>
         </div>
       </div>
     </main>
@@ -42,6 +42,8 @@ import { pageLoading } from '@/utils/page-loading'
 import AuthModeNavigation from './AuthModeNavigation.vue'
 const withinAuthShell = inject(embeddedAuthShellKey, false)
 if (!withinAuthShell) provide(embeddedAuthShellKey, true)
+// 仅由 App 持有的常驻表单绘制。回调、验证等页面由路由点阵统一反馈。
+defineProps<{ showLoading?: boolean }>()
 const navigationLoading = useNavigationLoadingState()
 const isLoading = computed(() => navigationLoading.isLoading.value || pageLoading.value)
 const isNavigating = computed(() => navigationLoading.isNavigating.value || pageLoading.value)

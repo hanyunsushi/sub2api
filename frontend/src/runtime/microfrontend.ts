@@ -14,6 +14,7 @@ import './page-layout.css'
 export interface KreepaiMicrofrontendContext {
   onVersionStatus?: (status: {state: 'checking'|'current'|'available'|'error';latest?: string}) => void
   onVersion?: (version: string) => void
+  beginPageLoading?: () => () => void
   onPageLayout?: (layout: 'page' | 'content') => void
   onSession?: (session: ConsoleSession) => void
   onNavigation?: (items: ConsoleNavigationItem[]) => void
@@ -69,7 +70,7 @@ export async function mount(container: HTMLElement, context: KreepaiMicrofronten
       import('@/stores/auth'), import('@/stores/subscriptions'),
     ])
     const router = routerModule.default
-    app = createApp(Root)
+    app = createApp(Root, { beginPageLoading: context.beginPageLoading })
     app.use(pinia)
     const auth = authModule.useAuthStore(pinia)
     const appStore = appModule.useAppStore(pinia)

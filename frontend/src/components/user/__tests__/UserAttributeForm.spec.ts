@@ -3,6 +3,8 @@ import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import UserAttributeForm from '../UserAttributeForm.vue'
 
 const mocks = vi.hoisted(() => ({ listEnabledDefinitions: vi.fn() }))
+vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (key: string) => key }) }))
+
 vi.mock('@/api/admin', () => ({ adminAPI: { userAttributes: mocks } }))
 enableAutoUnmount(afterEach)
 

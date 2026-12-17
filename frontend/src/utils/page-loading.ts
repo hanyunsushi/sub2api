@@ -2,6 +2,8 @@ import { nextTick, onScopeDispose, ref, watch } from 'vue'
 
 // 加载反馈：只收集当前页面准备期的请求，后续轮询和操作不重启切屏。
 export const pageLoading = ref(true)
+export const isAuthFormRoute = (name: unknown) => ['Login', 'Register', 'ForgotPassword'].includes(String(name))
+export const switchingAuthForm = ref(false)
 export const pageLoadingTarget = ref<HTMLElement | null>(null)
 export const setPageLoadingTarget = (target: HTMLElement | null) => { pageLoadingTarget.value = target }
 let token = 0
@@ -16,7 +18,8 @@ function notify() {
   pending.forEach(resolve => resolve())
 }
 
-export function beginPageLoad(target: HTMLElement | null = null) {
+export function beginPageLoad(target: HTMLElement | null = null, formOnly = false) {
+  switchingAuthForm.value = formOnly
   if (token > 0) requests = new Set()
   token++
   pageLoadingTarget.value = target
@@ -106,10 +109,8 @@ export function usePageLoadingPosition(fallbackRegion: () => HTMLElement | null 
     if (!target || !target.isConnected) return fallbackRegion()
     if (!target.getClientRects().length) return fallbackRegion()
     if (target.classList.contains('settings-main')) return target
-    if (target.closest('.layout-content')) return target.closest<HTMLElement>('.layout-content')
-    if (target.classList.contains('route-page-shell')) return target.closest<HTMLElement>('.layout-content') || target
-    if (target.classList.contains('kreepai-route-shell')) return fallbackRegion()
-    return target
+    // 独立页面的内容高度会随请求变化，认证表单由 AuthLayout 单独定位。
+    return target.closest<HTMLElement>('.kreepai-layout-content, .layout-content') || fallbackRegion()
   }
   function measure() {
     const viewport = window.visualViewport
@@ -121,30 +122,35 @@ export function usePageLoadingPosition(fallbackRegion: () => HTMLElement | null 
     position.value = loadingRegionCenter(target?.getBoundingClientRect() ?? null, bounds, headerBottom)
   }
   function schedule() { if (!frame) frame = requestAnimationFrame(() => { frame = 0; measure() }) }
+  let observation = 0
   function stop() {
+    observation++
     observer?.disconnect(); observer = undefined
     cancelAnimationFrame(frame); frame = 0
-    window.removeEventListener('resize', schedule)
+    window.removeEventListener('resize', measure)
     document.removeEventListener('scroll', schedule, true)
-    window.visualViewport?.removeEventListener('resize', schedule)
+    window.visualViewport?.removeEventListener('resize', measure)
     window.visualViewport?.removeEventListener('scroll', schedule)
   }
   const unwatch = watch([pageLoading, pageLoadingTarget], () => {
     stop()
     if (!pageLoading.value) return
     measure()
-    // 加载反馈：首次手机布局在同一轮Vue更新后复核，侧栏尺寸变化在绘制前直接重算。
-    void nextTick(() => { if (pageLoading.value) measure() })
-    const target = region()
-    if (target) {
+    // 加载反馈：布局提交后绑定真实容器，过期任务和已卸载的组件不能重新安装观察器。
+    const revision = observation
+    void nextTick(() => {
+      if (revision !== observation || !pageLoading.value) return
+      measure()
+      const target = region()
+      if (!target) return
       observer = new ResizeObserver(measure)
       observer.observe(target)
       const header = target.closest('.kreepai-layout-main, .app-main')?.querySelector<HTMLElement>(':scope > header')
       if (header) observer.observe(header)
-    }
-    window.addEventListener('resize', schedule, { passive: true })
+    })
+    window.addEventListener('resize', measure, { passive: true })
     document.addEventListener('scroll', schedule, { passive: true, capture: true })
-    window.visualViewport?.addEventListener('resize', schedule, { passive: true })
+    window.visualViewport?.addEventListener('resize', measure, { passive: true })
     window.visualViewport?.addEventListener('scroll', schedule, { passive: true })
   }, { immediate: true, flush: 'sync' })
   onScopeDispose(() => { unwatch(); stop() })

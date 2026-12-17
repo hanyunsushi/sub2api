@@ -1,29 +1,7 @@
 <template>
   <!-- 提示信息：空数据与加载、错误保持分离；默认文案和调用方动作保留。 -->
   <div class="empty-state min-w-0 max-w-full [overflow-wrap:anywhere]">
-    <!-- 卡片SVG / 图标底框：中性空态插图，不用成功或警告颜色暗示业务结果。 -->
-    <div
-      class="empty-state-illustration mb-5 flex h-20 w-20 items-center justify-center rounded-2xl bg-gray-100 dark:bg-dark-800"
-    >
-      <slot name="icon">
-        <component v-if="icon" :is="icon" class="empty-state-icon h-10 w-10" aria-hidden="true" />
-        <svg
-          v-else
-          class="empty-state-icon h-10 w-10"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-          stroke-width="1.5"
-          aria-hidden="true"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"
-          />
-        </svg>
-      </slot>
-    </div>
+    <EmptyIllustration />
 
     <!-- 提示信息：标题是空态正文，不继承页面标题的字体与层级。 -->
     <h3 class="empty-state-title" role="status">
@@ -55,6 +33,7 @@
 </template>
 
 <script setup lang="ts">
+import EmptyIllustration from '@/components/common/EmptyIllustration.vue'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Component } from 'vue'
@@ -93,25 +72,6 @@ defineEmits(['action'])
   min-height: 180px;
   padding: 26px;
   color: var(--text-3);
-}
-
-/* 卡片SVG：空态共用用户提供的透明SVG，文案与原操作不变。 */
-:root.kreepai-design-system .empty-state-illustration {
-  width: min(160px, 100%);
-  height: 100px;
-  margin-bottom: 9px;
-  background: url('../../assets/illustrations/kreeper-placeholder-transparent.svg') center / contain no-repeat;
-  opacity: 1;
-  filter: none;
-}
-
-:root.kreepai-design-system .empty-state-illustration > * { visibility: hidden; }
-
-:root.kreepai-design-system .empty-state-icon {
-  width: 40px;
-  height: 40px;
-  margin: 0;
-  color: inherit;
 }
 
 /* 提示信息：仅空态文案使用正文字体；按钮继续由共享视觉层负责。 */

@@ -2,8 +2,9 @@
   <div
     class="flex min-h-screen items-center justify-center bg-white px-4 dark:bg-dark-950"
   >
-    <!-- 展示卡片：404 只保留数字、说明与原有导航动作，不用渐变、光晕或装饰性图标框。 -->
+    <!-- 展示卡片：404 保留错误码、说明与原有导航动作，不用渐变、光晕或装饰性图标框。 -->
     <div class="card w-full max-w-md p-8 text-center">
+      <EmptyIllustration />
       <!-- 数字展示：错误码使用等宽数字角色，颜色只表达页面层级。 -->
       <div class="mb-8">
         <span class="font-mono text-8xl font-bold leading-none text-gray-200 dark:text-dark-800">404</span>
@@ -48,6 +49,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
+import EmptyIllustration from '@/components/common/EmptyIllustration.vue'
 import Icon from '@/components/icons/Icon.vue'
 
 const { t } = useI18n()

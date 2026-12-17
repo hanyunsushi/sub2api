@@ -433,8 +433,9 @@
             </table>
           </div>
 
-          <div v-if="tabLoading" class="empty-state py-10 text-sm text-gray-400">{{ t('common.loading') }}</div>
+          <div v-if="tabLoading" class="empty-state py-10"><LoadingSpinner /></div>
           <div v-else-if="activeRowsEmpty" class="empty-state py-10">
+            <EmptyIllustration />
             <p class="empty-state-title text-base">
               {{
                 bootstrapActive
@@ -457,6 +458,7 @@
 </template>
 
 <script setup lang="ts">
+import EmptyIllustration from '@/components/common/EmptyIllustration.vue'
 import { useI18n } from 'vue-i18n'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'

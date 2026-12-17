@@ -137,7 +137,7 @@
         v-else-if="plans.length === 0"
         class="rounded-xl border border-dashed border-gray-300 py-10 text-center dark:border-dark-600"
       >
-        <Icon name="calendar" size="lg" class="mx-auto mb-2 text-gray-400" :stroke-width="1.5" />
+        <EmptyIllustration />
         <p class="text-sm text-gray-500 dark:text-gray-400">
           {{ t('admin.scheduledTests.noPlans') }}
         </p>
@@ -464,6 +464,7 @@
 </template>
 
 <script setup lang="ts">
+import EmptyIllustration from '@/components/common/EmptyIllustration.vue'
 import { ref, reactive, watch, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import BaseDialog from '@/components/common/BaseDialog.vue'

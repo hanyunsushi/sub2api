@@ -459,7 +459,7 @@
         v-else-if="!loading"
         class="flex flex-col items-center justify-center py-12 text-gray-500 dark:text-gray-400"
       >
-        <Icon name="chartBar" size="xl" class="mb-4 h-12 w-12" />
+        <EmptyIllustration />
         <p class="text-sm">{{ t('admin.accounts.stats.noData') }}</p>
       </div>
     </div>
@@ -478,6 +478,7 @@
 </template>
 
 <script setup lang="ts">
+import EmptyIllustration from '@/components/common/EmptyIllustration.vue'
 // 数字展示 / 组件绘制动画：两种入口共用图表字体与低动态，状态编码/业务数据保持。
 import { consoleChartPlugins } from '@/styles/design-system/chart-style'
 const designChartPlugins = consoleChartPlugins()

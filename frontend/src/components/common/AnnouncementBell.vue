@@ -73,10 +73,7 @@
             <div class="max-h-[65vh] overflow-y-auto">
               <!-- Loading -->
               <div v-if="loading" class="flex items-center justify-center py-16">
-                <div class="relative">
-                  <LoadingSpinner />
-                  <div class="absolute inset-0 h-12 w-12 animate-pulse rounded-full border-4 border-blue-400/30"></div>
-                </div>
+                <LoadingSpinner />
               </div>
 
               <!-- Announcements List -->
@@ -159,16 +156,7 @@
 
               <!-- Empty State -->
               <div v-else class="flex flex-col items-center justify-center py-16">
-                <div class="relative mb-4">
-                  <div class="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-gray-100 to-gray-200 dark:from-dark-700 dark:to-dark-600">
-                    <Icon name="inbox" size="xl" class="text-gray-400 dark:text-gray-500" />
-                  </div>
-                  <div class="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-green-500 text-white">
-                    <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 20 20">
-                      <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                    </svg>
-                  </div>
-                </div>
+                <EmptyIllustration />
                 <p class="text-sm font-medium text-gray-900 dark:text-white">{{ t('announcements.empty') }}</p>
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ t('announcements.emptyDescription') }}</p>
               </div>
@@ -312,6 +300,7 @@
 </template>
 
 <script setup lang="ts">
+import EmptyIllustration from '@/components/common/EmptyIllustration.vue'
 import SfIcon from '@/components/icons/SfIcon.vue'
 // 加载反馈：保留原请求条件，统一默认点阵。
 import LoadingSpinner from '@/components/common/LoadingSpinner.vue'

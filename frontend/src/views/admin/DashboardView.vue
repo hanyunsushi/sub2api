@@ -346,8 +346,9 @@
               <Line :plugins="embeddedChartPlugins" role="img" aria-label="用户用量趋势图" v-else-if="userTrendChartData" :data="userTrendChartData" :options="lineOptions" />
               <div
                 v-else
-                class="flex h-full items-center justify-center text-sm text-gray-500 dark:text-gray-400"
+                class="flex h-full flex-col items-center justify-center text-sm text-gray-500 dark:text-gray-400"
               >
+                <EmptyIllustration />
                 {{ t('admin.dashboard.noDataAvailable') }}
               </div>
             </div>
@@ -359,6 +360,7 @@
 </template>
 
 <script setup lang="ts">
+import EmptyIllustration from '@/components/common/EmptyIllustration.vue'
 import RefreshButton from '@/components/common/RefreshButton.vue'
 import RouteSwitch from '@/components/common/RouteSwitch.vue'
 import { consoleChartPlugins, consoleSeriesColors } from '@/styles/design-system/chart-style'

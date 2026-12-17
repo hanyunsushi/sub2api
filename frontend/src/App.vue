@@ -2,7 +2,7 @@
 import { isMicrofrontend } from '@/runtime/environment'
 import { RouterView, useRouter, useRoute } from 'vue-router'
 import { computed, onMounted, onBeforeUnmount, watch, nextTick, ref } from 'vue'
-import { pageLoading, pageLoadingTarget, cancelPageLoad } from '@/utils/page-loading'
+import { pageLoading, pageLoadingTarget, cancelPageLoad, isAuthFormRoute, switchingAuthForm } from '@/utils/page-loading'
 import { runShift5Enter, resetShift5Transition } from '@/utils/shift5'
 import '@/styles/design-system/motion.css'
 import Toast from '@/components/common/Toast.vue'
@@ -20,9 +20,16 @@ import { updateFavicon } from '@/utils/branding'
 import { FeatureFlags, isFeatureFlagEnabled } from '@/utils/featureFlags'
 import { resolveSiteBillingMode } from '@/utils/siteBillingMode'
 
+const props = defineProps<{ beginPageLoading?: () => () => void }>()
 const router = useRouter()
 const route = useRoute()
-const embeddedAuthShell = computed(() => ['Login', 'Register', 'ForgotPassword'].includes(String(route.name)))
+const embeddedAuthShell = computed(() => isAuthFormRoute(route.name))
+// 加载反馈：认证模式切换保留右侧表单目标，跨壳导航始终交由宿主。
+const hostLoading = computed(() => !!props.beginPageLoading && pageLoading.value &&
+  !switchingAuthForm.value && !pageLoadingTarget.value?.matches('.settings-main'))
+watch(hostLoading, (active, _, cleanup) => {
+  if (active && props.beginPageLoading) cleanup(props.beginPageLoading())
+}, { immediate: true })
 const routeShell = ref<HTMLElement | null>(null)
 let shellMounted = false
 async function enterRoute() {
@@ -192,11 +199,11 @@ onMounted(async () => {
   <AppSidebar v-if="isMicrofrontend()" headless />
   <!-- 顶栏：公开路由复用应用语言菜单，后台原顶栏独占同一挂载点。 -->
   <ConsolePublicHeader v-if="isMicrofrontend()" />
-  <NavigationProgress v-if="!embeddedAuthShell" />
+  <NavigationProgress v-if="!embeddedAuthShell && !hostLoading" />
   <PageScrollbar v-if="!isMicrofrontend()" />
   <div ref="routeShell" class="kreepai-route-shell" :class="{ 'is-preparing': pageLoading && !pageLoadingTarget?.classList.contains('settings-main') }">
   <!-- 展示信息模块：认证模式只切换右侧原表单，左侧说明和品牌始终保留。 -->
-  <AuthLayout v-if="embeddedAuthShell"><RouterView /></AuthLayout>
+  <AuthLayout v-if="embeddedAuthShell" :show-loading="!hostLoading"><RouterView /></AuthLayout>
   <RouterView v-else />
   </div>
   <Toast />

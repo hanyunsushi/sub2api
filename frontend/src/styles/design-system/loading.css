@@ -43,6 +43,9 @@
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
 }
+/* 加载反馈：内容等待使用中性色，按钮内跟随按钮前景。 */
+.n-base-loading { color: var(--kreepai-control-ink, #000) !important; }
+.n-button .n-base-loading { color: inherit !important; }
 /* 加载反馈：保留Naive的占位、禁用与可访问语义，只替换默认转圈图形。 */
 .n-base-loading > .n-base-loading__transition-wrapper { display: none !important; }
 .n-base-loading:has(> .n-base-loading__placeholder)::before { display: none; }
@@ -56,7 +59,7 @@
   top: 50dvh;
   left: 50%;
   z-index: 10000;
-  color: var(--accent);
+  color: var(--kreepai-control-ink, #000);
   transform: translate(-50%, -50%);
   pointer-events: none;
 }

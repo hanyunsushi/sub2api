@@ -139,7 +139,7 @@
 
           <template #empty>
             <div class="flex flex-col items-center py-8">
-              <Icon name="shield" size="xl" class="mb-4 h-12 w-12 text-gray-300 dark:text-dark-600" />
+              <EmptyIllustration />
               <p class="text-sm font-medium text-gray-500 dark:text-gray-400">{{ t('admin.audit.empty') }}</p>
             </div>
           </template>
@@ -346,6 +346,7 @@
 </template>
 
 <script setup lang="ts">
+import EmptyIllustration from '@/components/common/EmptyIllustration.vue'
 import DateRangeFields from '@/components/common/DateRangeFields.vue'
 import LoadingSpinner from '@/components/common/LoadingSpinner.vue'
 import RouteSwitch from '@/components/common/RouteSwitch.vue'

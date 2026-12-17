@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { beginPageLoad, cancelPageLoad, currentPageLoad, finishPageLoad, pageLoading, trackPageRequest, waitForPageRequests } from '../page-loading'
+import { beginPageLoad, cancelPageLoad, currentPageLoad, finishPageLoad, pageLoading, isAuthFormRoute, switchingAuthForm, trackPageRequest, waitForPageRequests } from '../page-loading'
 afterEach(() => cancelPageLoad())
 describe('page readiness', () => {
   it('waits for the complete request before revealing', async () => {
@@ -34,4 +34,16 @@ describe('page readiness', () => {
     expect(await waitForPageRequests(token)).toBe(true)
     expect(finishPageLoad(token)).toBe(true)
   })
+})
+
+it('keeps auth switches local and restores page ownership on a new mount', () => {
+  expect(isAuthFormRoute('Login')).toBe(true)
+  expect(isAuthFormRoute('Register')).toBe(true)
+  expect(isAuthFormRoute('OidcCallback')).toBe(false)
+  const previous = beginPageLoad(null, true)
+  expect(switchingAuthForm.value).toBe(true)
+  beginPageLoad()
+  expect(switchingAuthForm.value).toBe(false)
+  expect(finishPageLoad(previous)).toBe(false)
+  expect(pageLoading.value).toBe(true)
 })

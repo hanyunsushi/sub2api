@@ -14,7 +14,7 @@ import { getSetupStatus } from '@/api/setup'
 import { resolveCompletedSetupRedirectPath } from './setupRedirect'
 import { resolveRouteDocumentTitle } from './title'
 import { isMicrofrontend } from '@/runtime/environment'
-import { beginPageLoad, cancelPageLoad, currentPageLoad } from '@/utils/page-loading'
+import { beginPageLoad, cancelPageLoad, currentPageLoad, isAuthFormRoute } from '@/utils/page-loading'
 import { prepareShift5Route, resetShift5Transition } from '@/utils/shift5'
 
 /**
@@ -816,7 +816,7 @@ router.beforeEach(async (to, _from, next) => {
   // 加载反馈 / 组件绘制动画：先等待权限、懒加载及初始请求，再由目标正文统一揭示。
   resetShift5Transition()
   prepareShift5Route('content')
-  pageLoads.set(to, beginPageLoad())
+  pageLoads.set(to, beginPageLoad(null, isAuthFormRoute(_from.name) && isAuthFormRoute(to.name)))
   // 开始导航加载状态
   navigationLoading.startNavigation()
 

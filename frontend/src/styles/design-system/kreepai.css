@@ -345,7 +345,7 @@
 /* 加载反馈：只准备右侧表单，点阵与内容同一区域，左侧说明不参与加载。 */
 :root.kreepai-design-system .kreepai-auth-pane { position: relative; }
 :root.kreepai-design-system .kreepai-auth-pending { visibility: hidden; }
-:root.kreepai-design-system .kreepai-auth-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--accent); pointer-events: none; }
+:root.kreepai-design-system .kreepai-auth-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--kreepai-control-ink); pointer-events: none; }
 /* 二级切换路由：认证专项中性基线与2px活动底线，不使用卡片或侧边标记。 */
 :root.kreepai-design-system .kreepai-auth-mode-nav { display: flex; gap: 20px; margin-bottom: 24px; border-bottom: 1px solid var(--border); }
 :root.kreepai-design-system .kreepai-auth-mode-nav a { position: relative; padding: 0 0 10px; color: var(--text-3); font-size: 14px; text-decoration: none; }
@@ -717,4 +717,10 @@
 :root.kreepai-design-system .kreepai-anchored-info[data-kreepai-floating] {
   border: 1px solid var(--border); border-radius: 18px; background: var(--card);
   box-shadow: 0 4px 24px rgba(0,0,0,.05); padding: 12px;
+}
+
+/* 下拉菜单：标签、说明与选中项使用正文字重，触发器沿用自身按钮规格。 */
+:root.kreepai-design-system :is(.dropdown, .dropdown-item, .select-dropdown, .select-dropdown-portal, [role="menu"], [role="listbox"]),
+:root.kreepai-design-system :is(.dropdown, .dropdown-item, .select-dropdown, .select-dropdown-portal, [role="menu"], [role="listbox"]) :not(svg, svg *) {
+  font-weight: var(--text-button-font-weight, 400) !important;
 }
