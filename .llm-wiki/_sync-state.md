@@ -1,8 +1,14 @@
 ---
 title: Sub2API Wiki 同步状态
-updated: 2026-12-16
-head_commit: 358def3fe45d4ff806f29c464c3954e5b518f447
+updated: 2026-12-17
+head_commit: 242f1f5b647bdb62b0a8ecbfb1eab33cc8fe80f8
 ---
+
+## 页面加载、占位图与菜单文字
+
+[设计系统接入](modules/embedded-design-system.md)记录加载、空状态和下拉菜单实现。发布源码 `242f1f5b647bdb62b0a8ecbfb1eab33cc8fe80f8`，Console 版本 `console-20261217-loading-a`。
+
+保留上游 0.2.29。独立站 7 条路由及 1,112 个旧资源通过校验。公网 390px 与 1280px 两种宽度下，嵌入和独立首页语言菜单选项计算字重均为 400。嵌入首页首次并行采样超时，等到正文就绪后复测通过。
 
 ## 按钮字重与公共顶栏
 

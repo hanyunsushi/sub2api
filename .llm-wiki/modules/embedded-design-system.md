@@ -1,6 +1,6 @@
 ---
 title: Kreepai Shared Design System
-updated: 2026-12-16
+updated: 2026-12-17
 sources:
   - frontend/src/components/icons/
   - frontend/public/licenses/sf-symbols.txt
@@ -31,6 +31,12 @@ sources:
   - frontend/src/views/user/MCPView.vue
   - frontend/src/views/auth/MCPOAuthAuthorizeView.vue
 ---
+
+## 页面加载、占位图与菜单文字
+
+入口 `frontend/src/App.vue`。`App.vue` 在嵌入整页准备时调用宿主回调。路由守卫在开始等待时判断是否从一个认证模式切换到另一个。常驻 `AuthLayout` 只为局部表单绘制点阵，回调页不会同时叠加全局与表单指示。支付、验证和公告复用 `LoadingSpinner`。表格、统计、无结果及错误面板用 `EmptyIllustration`，保留操作与状态文案。
+
+浅色页面点阵为黑色，按钮内继承文字色。下拉菜单和选择列表内的标签、分组、说明与选中项均为 400，嵌套文字同样适用。触发器按按钮类别使用 400 或 500。SVG 的轮廓和填充状态沿用原组件。
 
 # Shared visual layer
 
