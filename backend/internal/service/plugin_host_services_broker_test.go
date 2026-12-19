@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"os"
 	"sync"
 	"testing"
 	"time"
@@ -70,10 +71,25 @@ type noHostServicesPlugin struct {
 
 func dispenseTransportClient(t *testing.T, impl pluginv1.TransportPluginServer) *pluginv1.TransportClient {
 	t.Helper()
-	client, _ := hcplugin.TestPluginGRPCConn(t, false, map[string]hcplugin.Plugin{
+	// The unimplemented RPC can return before the reverse broker finishes
+	// accepting. Keep every socket in a private directory short enough for
+	// Unix socket paths even when the test name is long.
+	dir, err := os.MkdirTemp("", "b")
+	require.NoError(t, err)
+	t.Cleanup(func() { assert.NoError(t, os.RemoveAll(dir)) })
+	t.Setenv("TMPDIR", dir)
+
+	client, server := hcplugin.TestPluginGRPCConn(t, false, map[string]hcplugin.Plugin{
 		pluginv1.TransportPluginName: &pluginv1.GRPCPlugin{Impl: impl},
 	})
-	t.Cleanup(func() { _ = client.Close() })
+	t.Cleanup(func() {
+		_ = client.Close()
+		select {
+		case <-server.DoneCh:
+		case <-time.After(5 * time.Second):
+			t.Error("test plugin server did not stop")
+		}
+	})
 	dispensed, err := client.Dispense(pluginv1.TransportPluginName)
 	require.NoError(t, err)
 	tc, ok := dispensed.(*pluginv1.TransportClient)

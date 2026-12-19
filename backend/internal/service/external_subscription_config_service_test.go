@@ -2185,3 +2185,26 @@ func (s *externalSubscriptionConfigRepoStub) Delete(_ context.Context, key strin
 	delete(s.values, key)
 	return nil
 }
+
+func TestExternalSubscriptionRefreshReservedOncePerSnapshot(t *testing.T) {
+	svc := &ExternalSubscriptionConfigService{}
+	row := ExternalSubscriptionProviderStatus{MatchKeywords: []string{"first"}}
+	svc.setCachedStatuses("a", []ExternalSubscriptionProviderStatus{row})
+	svc.statusCache.expiresAt = time.Now().Add(-time.Second)
+	first, owner := svc.staleStatusesForRefresh("a")
+	require.NotNil(t, owner)
+	first[0].MatchKeywords[0] = "local"
+	for i := 0; i < 100; i++ {
+		next, other := svc.staleStatusesForRefresh("a")
+		require.Nil(t, other)
+		require.Equal(t, "first", next[0].MatchKeywords[0])
+	}
+	svc.setCachedStatuses("b", []ExternalSubscriptionProviderStatus{row})
+	svc.statusCache.expiresAt = time.Now().Add(-time.Second)
+	none, old := svc.staleStatusesForRefresh("a")
+	require.Nil(t, none)
+	require.Nil(t, old)
+	_, nextOwner := svc.staleStatusesForRefresh("b")
+	require.NotNil(t, nextOwner)
+	require.NotSame(t, owner, nextOwner)
+}

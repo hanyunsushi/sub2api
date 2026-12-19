@@ -6,13 +6,24 @@ import (
 	"bytes"
 	"crypto/sha256"
 	"fmt"
+	"io"
 	"os"
 	"testing"
 
 	"github.com/stretchr/testify/require"
 )
 
+func isolateBackupParts(t *testing.T) string {
+	t.Helper()
+	dir := t.TempDir()
+	for _, key := range []string{"TMPDIR", "TMP", "TEMP"} {
+		t.Setenv(key, dir)
+	}
+	return dir
+}
+
 func TestSplitBackupFile_ReassemblesExactBytes(t *testing.T) {
+	isolateBackupParts(t)
 	src := writeBackupArchiveFixture(t, []byte("0123456789abcdefg"))
 	parts, err := splitBackupFile(src, 5)
 	require.NoError(t, err)
@@ -28,6 +39,22 @@ func TestSplitBackupFile_ReassemblesExactBytes(t *testing.T) {
 		got.Write(data)
 	}
 	require.Equal(t, []byte("0123456789abcdefg"), got.Bytes())
+}
+
+func TestSplitBackupFile_RemovesAllPartsOnShortRead(t *testing.T) {
+	path := writeBackupArchiveFixture(t, []byte("0123456789"))
+	dir := isolateBackupParts(t)
+	src, err := os.Open(path)
+	require.NoError(t, err)
+	// Simulate a source shorter than its reported size during the second part.
+	_, err = src.Seek(1, io.SeekStart)
+	require.NoError(t, err)
+	parts, err := splitBackupSource(src, 5)
+	require.ErrorIs(t, err, io.EOF)
+	require.Nil(t, parts)
+	files, err := os.ReadDir(dir)
+	require.NoError(t, err)
+	require.Empty(t, files)
 }
 
 func TestSplitBackupFile_RejectsInvalidInput(t *testing.T) {

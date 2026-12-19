@@ -146,6 +146,7 @@ type externalSubscriptionStatusCache struct {
 	fingerprint string
 	expiresAt   time.Time
 	staleUntil  time.Time
+	refreshing  bool
 	statuses    []ExternalSubscriptionProviderStatus
 }
 
@@ -271,8 +272,10 @@ func (s *ExternalSubscriptionConfigService) GetStatuses(ctx context.Context, opt
 		if cached := s.getFreshCachedStatuses(fingerprint); cached != nil {
 			return cached, nil
 		}
-		if cached := s.getStaleCachedStatuses(fingerprint); cached != nil {
-			s.refreshStatusesCacheAsync(fingerprint, stored)
+		if cached, refresh := s.staleStatusesForRefresh(fingerprint); cached != nil {
+			if refresh != nil {
+				s.refreshStatusesCacheAsync(fingerprint, stored, refresh)
+			}
 			return cached, nil
 		}
 	}
@@ -291,10 +294,13 @@ func (s *ExternalSubscriptionConfigService) GetStatuses(ctx context.Context, opt
 	return cloneExternalSubscriptionProviderStatuses(value.([]ExternalSubscriptionProviderStatus)), nil
 }
 
-func (s *ExternalSubscriptionConfigService) refreshStatusesCacheAsync(fingerprint string, stored []externalSubscriptionStoredProvider) {
+func (s *ExternalSubscriptionConfigService) refreshStatusesCacheAsync(fingerprint string, stored []externalSubscriptionStoredProvider, cache *externalSubscriptionStatusCache) {
 	stored = cloneExternalSubscriptionStoredProviders(stored)
 	go func() {
 		defer func() {
+			s.statusCacheMu.Lock()
+			cache.refreshing = false
+			s.statusCacheMu.Unlock()
 			if rec := recover(); rec != nil {
 				slog.Error("external_subscription: background status refresh panic", "panic", rec)
 			}
@@ -1183,13 +1189,22 @@ func (s *ExternalSubscriptionConfigService) getFreshCachedStatuses(fingerprint s
 	return cloneExternalSubscriptionProviderStatuses(s.statusCache.statuses)
 }
 
-func (s *ExternalSubscriptionConfigService) getStaleCachedStatuses(fingerprint string) []ExternalSubscriptionProviderStatus {
+// Reserve one refresh per snapshot before cloning provider configuration or starting a goroutine.
+// Foreground requests still share the same singleflight operation with the background refresh.
+func (s *ExternalSubscriptionConfigService) staleStatusesForRefresh(fingerprint string) ([]ExternalSubscriptionProviderStatus, *externalSubscriptionStatusCache) {
 	s.statusCacheMu.Lock()
-	defer s.statusCacheMu.Unlock()
-	if s.statusCache == nil || s.statusCache.fingerprint != fingerprint || time.Now().After(s.statusCache.staleUntil) {
-		return nil
+	cache := s.statusCache
+	if cache == nil || cache.fingerprint != fingerprint || time.Now().After(cache.staleUntil) {
+		s.statusCacheMu.Unlock()
+		return nil, nil
 	}
-	return cloneExternalSubscriptionProviderStatuses(s.statusCache.statuses)
+	var refresh *externalSubscriptionStatusCache
+	if !cache.refreshing && time.Now().After(cache.expiresAt) {
+		cache.refreshing = true
+		refresh = cache
+	}
+	s.statusCacheMu.Unlock()
+	return cloneExternalSubscriptionProviderStatuses(cache.statuses), refresh
 }
 
 func (s *ExternalSubscriptionConfigService) getAnyCachedStatuses(fingerprint string) []ExternalSubscriptionProviderStatus {
