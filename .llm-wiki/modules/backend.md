@@ -1,6 +1,6 @@
 ---
 title: Backend Module
-updated: 2026-11-02
+updated: 2026-12-19
 sources:
   - backend/cmd/server/
   - backend/internal/handler/
@@ -76,6 +76,12 @@ The backend is a Go HTTP service using Gin for routing, Ent for PostgreSQL persi
 - Channel monitoring keeps normal probes and quota monitoring with one `account_id`. Multi-account monitor bindings and monitor-driven account auto-scheduling are retired. Migration `241_remove_channel_monitor_account_auto_schedule.sql` removes the retired columns; historical migrations `151` and `152` remain unchanged.
 
 Local external-subscription services, account usage-window integration, entity branding and provider logo handling remain part of the development customization boundary. Normal account scheduling is official; the retired schedule lock and monitor-driven auto-scheduling must not be classified as active local behavior. The frontend is restored to official presentation with functional extensions. The custom-menu DTO matches the official fields, including `hide_open_button`; the local `open_mode` field, shared SVG-icon routes, settings, parser and mutation services are removed. Historical menu-mode/library values are left inert in stored settings; official title and safe favicon injection retain site branding. Dynamic PWA icons/manifests and the obsolete appearance-theme API, fields and defaults are removed. Logo CDN/shared preset settings are returned by public/admin DTOs and HTML injection. Account construction uses the official typed signature; the dedicated external-quota setter remains. The current boundary is catalogued in the customization inventory.
+
+## 外部订阅余额的后台刷新
+
+`ExternalSubscriptionConfigService.staleStatusesForRefresh` 在互斥锁内对当前快照保留一次刷新资格。其他读取者仍拿到独立的深拷贝。刷新完成或异常退出只释放原快照的标记。手动强制刷新保留原有 singleflight 路径。`ModelWhitelistSelector.vue` 用集合判断选中和新加入的模型，已选数组顺序及原来的重复项保持不变。独立站的滚动条观察应用根节点，并在失焦、取消、卸载时结束拖动。
+
+备份分卷由 `splitBackupSource` 接管输入流。临时文件创建后立即登记，分卷中途失败或源文件关闭失败时，按本次创建的路径清除所有已写分卷。成功时由原上传调用负责收回。测试使用独立的临时目录，覆盖第 2 卷读取提前结束的场景。测试辅助函数 `dispenseTransportClient` 使用短路径私有目录，在客户端关闭后等待测试服务器退出，随后只清理本次创建的套接字目录。
 
 ## See Also
 

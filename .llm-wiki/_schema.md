@@ -1,7 +1,7 @@
 ---
 title: Sub2API Wiki Schema
-updated: 2026-12-17
-last_synced_commit: 242f1f5b647bdb62b0a8ecbfb1eab33cc8fe80f8
+updated: 2026-12-19
+last_synced_commit: 6aa6d91e7ea780922b80d54b8ca1a350a2298696
 commit_policy: committed-base-plus-reviewed-publication
 publication_scope: containing-commit
 authority_entry: ../agent.md

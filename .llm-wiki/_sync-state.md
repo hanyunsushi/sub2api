@@ -1,8 +1,12 @@
 ---
 title: Sub2API Wiki 同步状态
-updated: 2026-12-17
-head_commit: 242f1f5b647bdb62b0a8ecbfb1eab33cc8fe80f8
+updated: 2026-12-19
+head_commit: 6aa6d91e7ea780922b80d54b8ca1a350a2298696
 ---
+
+## 2026-12-19 优化与生产核验
+
+保留 0.2.29 上游版本。前端 3,528 项测试通过，Go 单元测试覆盖 60 个有测试的包。独立站 7 条路由和 1,237 个旧静态文件逐项核验通过。 源码 `6aa6d91e7e`。 Console 版本 `console-20261219-optimize-a`。 [实现说明](modules/backend.md)
 
 ## 页面加载、占位图与菜单文字
 
